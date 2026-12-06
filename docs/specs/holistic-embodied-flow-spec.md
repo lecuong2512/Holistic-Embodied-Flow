@@ -5,7 +5,7 @@
 `Holistic Embodied Flow (HEF)` is an independent research framework targeting Q1/Q2 computer graphics and embodied AI venues (*Engineering Applications of Artificial Intelligence*, *Computers & Graphics*, *The Visual Computer*). All modules, checkpoints, and naming use `HEF` / `HolisticFlowDiT` / `EmbodiedDirectorSLM` with **no version-suffix naming (`v2`)**.
 
 **Boundary with Main Companion Application (`MIRAI`):**
-- **Research Repository (`Holistic-Embodied-Flow`):** Houses the full reproducible training pipeline, clip-locked `Train/Val/Test/OOD` splits, 6-variant ablation suite, baseline evaluators (`MIRAI-Base`, `EMAGE`, `NVIDIA SOMA`), open-license VRM User Study renderer, **and** the fine-tuned **Embodied Director SLM (`Qwen3-0.6B / 1.7B`)** replacing prompt engineering.
+- **Research Repository (`Holistic-Embodied-Flow`):** Houses the full reproducible training pipeline, clip-locked `Train/Val/Test/OOD` splits, 6-variant ablation suite, baseline evaluators (`MIRAI-Base`, `EMAGE`, `NVIDIA SOMA`), open-license VRM User Study renderer, **and** the multi-teacher distilled **Embodied Director LLM/SLM ladder (`Qwen4-35B-A3B` + `Gemma-4-31B-it` Teachers $\rightarrow$ `Qwen3.5-9B / 4B / 2B / 0.8B` & `Gemma-4-E4B-it` Students)** replacing prompt engineering.
 - **Main Application (`MIRAI`):** Does **not** load the local Director SLM (preserving strict local VRAM budget alongside STT/TTS/Vision); it consumes only the exported lightweight `.onnx` `HolisticFlowDiT` weights + direct `61D` facial bone/mesh driver + fluid $C^2$/SDF retargeting runtime.
 
 ---
@@ -37,13 +37,18 @@ $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{RF}} + \lambda_{\text{FK}}\mat
 
 ---
 
-## 4. Promptless Embodied Director SLM (`EmbodiedDirectorSLM`)
+## 4. Multi-Teacher Distilled Embodied Director LLM/SLM (`EmbodiedDirector`)
 
-- **Base Backbones Evaluated:** `Qwen/Qwen3-0.6B` (ultra-lightweight) and `Qwen/Qwen3-1.7B` (high-nuance).
+- **Frontier Open-Weight Teacher Ensemble (Colab High-VRAM GPU, Apache 2.0 Un-Gated):**
+  - **`Qwen/Qwen4-35B-A3B`** (hybrid Gated-DeltaNet + Sparse-Attention MoE, `35B` total / `3.8B` active) and **`google/gemma-4-31B-it`** (or **`Qwen/Qwen3.8-27B`**) perform deep pragmatic & affective subtext reasoning (irony, bashfulness, turn-taking cadence, asymmetric gesture phrasing) before emitting candidate `HEF-DSL` trajectories.
+  - **Kinematic & Eyelid Rejection Sampling:** Candidate plans are audited deterministically (enforcing inward palm normals on self-contact, open-eye sparkle vs. full closed-eye laugh bifurcation, left/right arm phase asymmetry, and silent lips while listening) to construct gold SFT targets and hard-negative DPO pairs.
+- **Modern Cross-Family Student Scaling Ladder:**
+  - **Primary High-Nuance Students:** **`Qwen/Qwen3.5-9B`**, **`Qwen/Qwen3.5-4B`**, and **`google/gemma-4-E4B-it`** (cross-family architectural validation).
+  - **Edge Scaling Baselines:** **`Qwen/Qwen3.5-2B`** and **`Qwen/Qwen3.5-0.8B`** (quantifying sub-billion vs. mid-scale Pareto trade-offs on multi-turn subtext & OOD styles).
 - **Training Stages:**
-  1. **Stage 1 (Assistant-Only LoRA SFT):** Maps `[USER] <utterance> [SPEAKER] <reply> [DUR] <sec>` directly to compact `HEF-Plan` beats (left/right anatomical zone, elbow style, inward/supinated palm normal, prosodic beat pulse, head/eye gaze angles, FACS valence/arousal/eyelid mode) with `0`-token system prompt overhead.
-  2. **Stage 2 (Kinematic-Preference DPO):** Pairs physically valid, asymmetric, inward-palm plans (`chosen`) against symmetric robotic holds, outward wrist flips, or uncanny half-lid plans (`rejected`).
-- **Evaluation:** Compared head-to-head against Zero-Shot Prompted LLMs (`1,400+` prompt tokens) on JSON/DSL validity (%), Semantic-Gesture Recall, Token Cost, and Latency (`ms/turn`).
+  1. **Stage 1 (Reasoning-Stripped Distillation SFT):** Distills Teacher reasoning outcomes directly into zero-prompt `[USER] <utterance> [SPEAKER] <reply> [DUR] <sec> -> HEF-DSL` without runtime `<think>` token latency.
+  2. **Stage 2 (Kinematic-Preference DPO):** Aligns Students on `(chosen, rejected)` pairs to eliminate static pose holds, outward wrist flips, and uncanny half-closed eyes.
+- **Evaluation:** Benchmarked against Zero-Shot Prompted Frontier LLMs (`1,400+` prompt tokens) and undistilled SFT across Schema Validity (%), Subtext-Gesture F1, Diversity, Token Cost, and Latency (`ms/turn`).
 
 ---
 

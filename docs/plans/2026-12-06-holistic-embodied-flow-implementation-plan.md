@@ -6,7 +6,7 @@
 
 **Architecture:** Multimodal causal conditioning (`16` past holistic frames + `32` audio prosody/formant frames + `32` semantic-spatial intent frames emitted either by the fine-tuned `EmbodiedDirectorSLM` in the research repo or structured Cloud LLM output in the main `MIRAI` app) drives a shared AdaLN-Zero + RoPE `HolisticFlowDiT` backbone distilled to `2` ODE steps. Geometric Forward Kinematics ($\mathcal{L}_{\text{FK}}$), inward palm-normal supervision ($\mathcal{L}_{\text{palm}}$), and a Bimodal Eyelid Aperture Barrier ($\mathcal{L}_{\text{lid}}$) eliminate static pose stiffness, wrist flips, and uncanny half-closed smile eyes at the source, followed by toggleable per-avatar runtime mesh/capsule SDF clearance and $C^2$ muscle/biomechanical filtering.
 
-**Tech Stack:** Python 3.11, PyTorch 2.x (AMP bf16/fp16), HuggingFace Transformers + SafeTensors (`Qwen/Qwen3-0.6B` & `Qwen/Qwen3-1.7B` PEFT-compatible LoRA + DPO), ONNX / ONNX Runtime (CPU, CUDA, WebAssembly SIMD), NumPy/SciPy, Trimesh (VRM mesh SDF & penetration audit), Pytest, TypeScript / Three.js / `@pixiv/three-vrm` (lightweight web runtime handoff).
+**Tech Stack:** Python 3.11, PyTorch 2.x (AMP bf16/fp16), HuggingFace Transformers + SafeTensors (Frontier Open-Weight Teachers: `Qwen/Qwen4-35B-A3B` & `google/gemma-4-31B-it` / `Qwen/Qwen3.8-27B`; Distilled Cross-Family Students: `Qwen/Qwen3.5-9B`, `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, and scaling baselines `Qwen/Qwen3.5-2B` / `0.8B` via QLoRA SFT + Kinematic DPO), ONNX / ONNX Runtime (CPU, CUDA, WebAssembly SIMD), NumPy/SciPy, Trimesh (VRM mesh SDF & penetration audit), Pytest, TypeScript / Three.js / `@pixiv/three-vrm` (lightweight web runtime handoff).
 
 **Spec:** `docs/specs/holistic-embodied-flow-spec.md`
 
@@ -14,7 +14,7 @@
 
 - **Naming Rule:** Strictly NO `v2` suffix in repository name (`Holistic-Embodied-Flow`), package name (`hef`), model names (`HolisticFlowDiT`, `EmbodiedDirectorSLM`), or exported ONNX files (`holistic_embodied_flow.onnx`).
 - **Zero Data Leakage Rule:** `Train (80%) / Val (10%) / InDomain_Test (10%)` + `OOD_Test (Unseen Speaker & Unseen Style)` MUST be partitioned at the `source_clip_id` level (`seed = 2026`, `manifests/split_manifest.json`) **before** any sliding-window extraction. `Train ∩ Val = Train ∩ Test = Train ∩ OOD = ∅` is enforced by automated unit tests.
-- **SLM Isolation Rule:** The fine-tuned `EmbodiedDirectorSLM` (`Qwen3-0.6B` / `Qwen3-1.7B`) lives and runs **exclusively** inside `Holistic-Embodied-Flow` for research experiments and Q1/Q2 benchmarking; it MUST NOT be bundled or loaded into the main `MIRAI` application (`Ai_Aigent_3D_2`).
+- **SLM/LLM Director Isolation Rule:** The distilled `EmbodiedDirector` models (`Qwen4-35B-A3B` / `Gemma-4-31B-it` Teachers and `Qwen3.5-9B / 4B / 2B / 0.8B` + `Gemma-4-E4B-it` Students) live and run **exclusively** inside `Holistic-Embodied-Flow` for research experiments and Q1/Q2 benchmarking; they MUST NOT be bundled or loaded into the main `MIRAI` application (`Ai_Aigent_3D_2`).
 - **Direct Facial Bone & Mesh Rule:** Zero lookup into static emotion preset tables (`CALIBRATED_UE_EXPR_OVERRIDES` / monolithic `Fcl_ALL_Joy`). The `61D` face head directly controls `52` anatomical FACS/ARKit micro-mesh channels + `9D` `Jaw/LeftEye/RightEye` bone rotations with strict separation of open-eye Duchenne cheek lift (`cheekSquint`) vs. closed-eye lid arch (`eyeHappyArch`).
 - **Open-License Avatar Rule:** All paper benchmark tables, penetration metrics, rendered comparison grids, and blind A/B User Study videos in `Holistic-Embodied-Flow` MUST use open-license / self-owned VRM avatars (`MIRAI.vrm` + CC0 open VRoid avatars) with zero commercial game assets.
 
@@ -32,8 +32,9 @@
 - `src/hef/models/holistic_flow_dit.py` — Coupled & Decoupled (`A1`) AdaLN-Zero + RoPE `HolisticFlowDiT` + 2-Step Rectified Flow Consistency Distillation + ONNX exporter.
 - `src/hef/models/rvq_mlp_baseline.py` — Paper 1 discrete RVQ / 156-DoF MLP-PPO baseline (`A3`) adapted to train/evaluate on the identical `split_manifest.json`.
 - `src/hef/director_slm/dsl_grammar.py` — Compact promptless `HEF-DSL` serializer, parser, GBNF grammar, and physical constraint validator.
-- `src/hef/director_slm/sft_dpo_dataset.py` — Builds split-aligned SFT & Kinematic-Preference DPO pairs (`chosen` vs `rejected` static-hold / flipped-wrist / half-lid plans).
-- `src/hef/director_slm/train_director_lora.py` — Self-contained `PeftCompatibleLoRALinear` SFT + DPO trainer for `Qwen/Qwen3-0.6B` & `Qwen/Qwen3-1.7B` with VRAM/latency profiler.
+- `src/hef/director_slm/teacher_distill.py` — Runs `Qwen/Qwen4-35B-A3B` & `google/gemma-4-31B-it` (or `Qwen/Qwen3.8-27B`) on Colab high-VRAM GPU with subtext `<think>` reasoning + physics/eyelid rejection sampling to synthesize gold `Train` distillation targets (strictly on `Train` split only — zero `Val/Test/OOD` contamination!).
+- `src/hef/director_slm/sft_dpo_dataset.py` — Builds split-aligned reasoning-stripped SFT & Kinematic-Preference DPO pairs (`chosen` vs `rejected` static-hold / flipped-wrist / half-lid plans).
+- `src/hef/director_slm/train_director_lora.py` — Self-contained `PeftCompatibleLoRALinear` QLoRA SFT + DPO trainer supporting cross-family 2026 Students (`Qwen/Qwen3.5-9B`, `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `Qwen/Qwen3.5-2B`, `Qwen/Qwen3.5-0.8B`) with VRAM/latency Pareto profiler.
 - `src/hef/retarget/avatar_sdf_and_ik.py` — Open-VRM surface envelope scanner, closed-form 2-bone analytical Arm/Inward-Palm IK, $C^2$ 5-tier biomechanical spring-cascade, and direct `52-mesh + 9-bone` VRM driver (`--post raw | c2_sdf`).
 - `src/hef/eval/metrics_suite.py` — Unified international metrics (`MPJPE`, `Joint MAE`, `Jerk`, `Foot Skate`, `Mesh Penetration % & mm`, `FGD`, `BC`, `Diversity`, `Face 3D MAE`, `LVD`, `AV-Sync`, `Uncanny Half-Lid %`, `Expression Jitter`, `RTF/Latency`).
 - `src/hef/eval/run_benchmarks.py` — Runs `HEF (A0..A5)`, `MIRAI-Base`, `EMAGE`, and `NVIDIA SOMA` across `InDomain_Test` & `OOD_Test` and exports CSV/JSON/LaTeX tables.
@@ -322,21 +323,24 @@ git commit -m "feat(models): add coupled/decoupled HolisticFlowDiT, 2-step disti
 
 ---
 
-### Task 4: Promptless `EmbodiedDirectorSLM` (`Qwen3-0.6B` & `Qwen3-1.7B` LoRA SFT + Kinematic-Preference DPO — Research Repo Only)
+### Task 4: Multi-Teacher Knowledge Distillation (`Qwen4-35B-A3B` / `Gemma-4-31B-it`) -> Cross-Family `EmbodiedDirector` (`Qwen3.5-9B / 4B / 2B / 0.8B` & `Gemma-4-E4B-it` QLoRA SFT + DPO — Research Repo Only)
 
 **Files:**
 - Create: `src/hef/director_slm/__init__.py`
 - Create: `src/hef/director_slm/dsl_grammar.py`
+- Create: `src/hef/director_slm/teacher_distill.py`
 - Create: `src/hef/director_slm/sft_dpo_dataset.py`
 - Create: `src/hef/director_slm/train_director_lora.py`
 - Test: `tests/test_director_slm.py`
 
 **Interfaces:**
-- Consumes: Turn dialogue context `(user_text: str, speaker_text: str, duration_sec: float)` with **zero** verbose system prompt (`<= 20` control prefix tokens).
+- Consumes:
+  - High-capacity Teacher models on Colab GPU: `Qwen/Qwen4-35B-A3B` (or `Qwen/Qwen4-35B-A3B-FP8`) and `google/gemma-4-31B-it` / `Qwen/Qwen3.8-27B` generating subtext-aware trajectories on `Train` split clips only.
+  - Turn dialogue context `(user_text: str, speaker_text: str, duration_sec: float)` with **zero** verbose system prompt (`<= 20` control prefix tokens) at Student inference time.
 - Produces:
   - Compact `HEF-DSL` output serialized/parsed losslessly into `sem_cond: np.ndarray [T, 32]` + `intent_ids: np.ndarray [T]`
-  - `PeftCompatibleLoRALinear` SFT + DPO trainer supporting `--base_model Qwen/Qwen3-0.6B | Qwen/Qwen3-1.7B`
-  - Benchmark table comparing **Prompted Cloud LLM (`~1,420` prompt tokens)** vs. **Promptless `EmbodiedDirectorSLM-0.6B` & `1.7B` (`18` prefix tokens)** (`Ablation A5`).
+  - `PeftCompatibleLoRALinear` QLoRA SFT + Kinematic-DPO trainer across the 2026 Student scaling ladder: `Qwen/Qwen3.5-9B`, `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `Qwen/Qwen3.5-2B`, and `Qwen/Qwen3.5-0.8B`
+  - Scaling & Distillation Pareto Benchmark (`Ablation A5`): **Prompted Frontier LLM (`~1,420` prompt tokens)** vs. **Undistilled SFT** vs. **Teacher-Distilled + Kinematic-DPO Students (`0.8B` -> `2B` -> `4B` -> `9B` & `Gemma-4-E4B`)**.
 
 - [ ] **Step 1: Write failing tests for `HEF-DSL` roundtrip compilation, physical inward-palm enforcement, and DPO preference margin (`tests/test_director_slm.py`)**
 
@@ -400,9 +404,9 @@ def test_kinematic_dpo_pair_penalizes_flipped_palm_and_half_lid():
 Run: `PYTHONPATH=src pytest tests/test_director_slm.py -v`
 Expected: `ModuleNotFoundError: No module named 'hef.director_slm.dsl_grammar'`
 
-- [ ] **Step 3: Implement `dsl_grammar.py`, `sft_dpo_dataset.py`, and `train_director_lora.py`**
+- [ ] **Step 3: Implement `dsl_grammar.py`, `teacher_distill.py`, `sft_dpo_dataset.py`, and `train_director_lora.py`**
 
-Implement lossless `HEF-DSL` grammar, continuous `compile_hef_plan_to_sem_cond_30hz` (generating curved stroke/retraction conditioning envelopes rather than step-hold blocks!), split-respecting SFT + DPO dataset generator (`Train/Val/Test/OOD`), and two-stage LoRA SFT + DPO training script (`Qwen3-0.6B` & `Qwen3-1.7B`).
+Implement lossless `HEF-DSL` grammar, continuous `compile_hef_plan_to_sem_cond_30hz`, `teacher_distill.py` (`Qwen4-35B-A3B` / `Gemma-4-31B-it` CoT subtext analysis + kinematic/eyelid rejection sampling strictly on `Train` split), reasoning-stripped SFT + Kinematic-Preference DPO dataset builder, and multi-scale QLoRA SFT + DPO trainer (`Qwen3.5-9B / 4B / 2B / 0.8B` & `Gemma-4-E4B-it`).
 
 - [ ] **Step 4: Run pytest to verify Task 4 tests pass**
 
@@ -413,7 +417,7 @@ Expected: `2 passed`
 
 ```bash
 git add src/hef/director_slm tests/test_director_slm.py
-git commit -m "feat(director-slm): add promptless HEF-DSL compiler and Qwen3 LoRA SFT+DPO trainer"
+git commit -m "feat(director): add Qwen4/Gemma4 teacher distillation and Qwen3.5/Gemma4 student SFT+DPO trainer"
 ```
 
 ---
