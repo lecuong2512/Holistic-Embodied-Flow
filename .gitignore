@@ -1,0 +1,33 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Datasets, Checkpoints & Large Binaries (tracked via SHA-256 manifests, not raw GB blobs)
+data/raw/
+data/processed/*.npz
+data/processed/*.pt
+checkpoints/
+runs/
+outputs/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx.data
+
+# Keep exported lightweight ONNX / JSON manifests & split manifests tracked!
+!manifests/*.json
+!configs/*.yaml
+!configs/*.json
+!exports/*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
