@@ -70,7 +70,8 @@ def extract_clean_hef_dsl(raw_text: str) -> str:
 
 
 def load_hf_causal_lm_4bit_or_bf16(model_id: str, load_in_4bit: bool = True) -> tuple[Any, Any]:
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    import transformers
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
     if tok.pad_token is None:
@@ -79,35 +80,79 @@ def load_hf_causal_lm_4bit_or_bf16(model_id: str, load_in_4bit: bool = True) -> 
 
     kwargs: dict[str, Any] = {
         "trust_remote_code": True,
-        "device_map": "auto",
+        "device_map": {"": 0} if torch.cuda.is_available() else "cpu",
     }
-    if load_in_4bit and torch.cuda.is_available():
+    cfg = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
+    has_pre_quant = getattr(cfg, "quantization_config", None) is not None
+    if load_in_4bit and torch.cuda.is_available() and not has_pre_quant:
         kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
             bnb_4bit_compute_dtype=torch.bfloat16,
             bnb_4bit_use_double_quant=True,
         )
-    else:
-        kwargs["torch_dtype"] = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    elif not has_pre_quant:
+        kwargs["dtype"] = torch.bfloat16 if torch.cuda.is_available() else torch.float32
 
-    model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
+    archs = getattr(cfg, "architectures", None) or []
+    is_vlm_cond = any("ConditionalGeneration" in a for a in archs)
+    if is_vlm_cond and hasattr(transformers, "AutoModelForImageTextToText"):
+        model = transformers.AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
     return model, tok
+
+
+@torch.no_grad()
+def _batched_text_generate(
+    model: Any,
+    tok: Any,
+    prompts: list[str],
+    max_new_tokens: int = 128,
+    do_sample: bool = False,
+    temperature: float = 0.35,
+    gen_batch_size: int = 20,
+) -> list[str]:
+    prev_side = tok.padding_side
+    tok.padding_side = "left"
+    outputs: list[str] = []
+    try:
+        for s in range(0, len(prompts), gen_batch_size):
+            batch_p = prompts[s : s + gen_batch_size]
+            enc = tok(batch_p, return_tensors="pt", padding=True, truncation=True, max_length=2048).to(model.device)
+            in_len = enc["input_ids"].shape[1]
+            gen_kwargs: dict[str, Any] = {
+                "max_new_tokens": max_new_tokens,
+                "do_sample": do_sample,
+                "pad_token_id": tok.pad_token_id,
+            }
+            if do_sample:
+                gen_kwargs["temperature"] = temperature
+                gen_kwargs["top_p"] = 0.9
+            gen_ids = model.generate(**enc, **gen_kwargs)
+            for row in gen_ids[:, in_len:]:
+                outputs.append(tok.decode(row, skip_special_tokens=True))
+    finally:
+        tok.padding_side = prev_side
+    return outputs
 
 
 @torch.no_grad()
 def distill_frontier_teacher_on_train_split(
     teacher_model_id: str,
     train_records: list[dict[str, Any]],
-    max_samples: int = 120,
+    max_samples: int = 180,
     load_in_4bit: bool = True,
+    gen_batch_size: int = 20,
 ) -> dict[str, Any]:
     """
-    Runs a 2026 Frontier Open-Weight Teacher (e.g. `Qwen/Qwen4-35B-A3B`, `google/gemma-4-26B-A4B-it`,
-    `Qwen/Qwen3.8-27B`) strictly on `Train` split prompts with deterministic kinematic & bimodal-eyelid
+    Runs a 2026 Frontier Open-Weight Teacher (`Qwen/Qwen3.8-27B`, `google/gemma-4-26B-A4B-it`, etc.)
+    strictly on `Train` split prompts with batched inference + deterministic kinematic & bimodal-eyelid
     rejection sampling (`validate_hef_plan_kinematics`).
     """
     t0 = time.perf_counter()
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats(0)
     model, tok = load_hf_causal_lm_4bit_or_bf16(teacher_model_id, load_in_4bit=load_in_4bit)
     model.eval()
     hw_loaded = query_live_hardware_telemetry()
@@ -116,7 +161,6 @@ def distill_frontier_teacher_on_train_split(
     total = min(max_samples, len(train_records))
     distilled_records: list[dict[str, Any]] = []
 
-    # Provide 2 concise canonical examples so Teacher outputs exact HEF-DSL format immediately
     few_shot_example = (
         "Example Input:\n[HEF] USER: Hôm nay trông cậu dễ thương lắm!\n"
         "SPEAKER (4.2s): Ơ kìa... đừng khen bất ngờ thế làm tớ ngại đó!\nPLAN:\n"
@@ -126,8 +170,9 @@ def distill_frontier_teacher_on_train_split(
         "B2 SPK=ai DUR=2.10 INTENT=speech_shy_bashful L=cheek_touch:inward_body R=waist_center:inward_body VAL=0.70 ARO=0.58 LID=open_sparkle GAZE=3.5,1.5\n\n"
     )
 
+    formatted_prompts: list[str] = []
     for i in range(total):
-        rec = dict(train_records[i])
+        rec = train_records[i]
         full_user_msg = f"{TEACHER_SYSTEM_PROMPT}\n\n{few_shot_example}Now generate ONLY the HEF-DSL lines for:\n{rec['prompt']}"
         if hasattr(tok, "apply_chat_template") and getattr(tok, "chat_template", None):
             try:
@@ -145,24 +190,24 @@ def distill_frontier_teacher_on_train_split(
                 )
         else:
             text_in = full_user_msg + "\n"
+        formatted_prompts.append(text_in)
 
-        enc = tok(text_in, return_tensors="pt").to(model.device)
-        gen_ids = model.generate(
-            **enc,
-            max_new_tokens=160,
-            do_sample=True,
-            temperature=0.35,
-            top_p=0.9,
-            pad_token_id=tok.pad_token_id,
-        )
-        gen_txt = tok.decode(gen_ids[0][enc["input_ids"].shape[1] :], skip_special_tokens=True)
+    raw_generations = _batched_text_generate(
+        model, tok, formatted_prompts, max_new_tokens=140, do_sample=True, temperature=0.30, gen_batch_size=gen_batch_size
+    )
+    hw_peak = query_live_hardware_telemetry()
+
+    for i, gen_txt in enumerate(raw_generations):
+        rec = dict(train_records[i])
         cand_dsl = extract_clean_hef_dsl(gen_txt)
-
         try:
             parsed = parse_hef_dsl(cand_dsl)
             ok, _errs = validate_hef_plan_kinematics(parsed)
             if ok:
-                rec["chosen"] = serialize_hef_dsl(parsed)
+                dsl_norm = serialize_hef_dsl(parsed)
+                rec["teacher_raw_dsl"] = dsl_norm
+                if parsed.mood == rec["expected_mood"] or parsed.beats[0].intent == rec["expected_intent"]:
+                    rec["chosen"] = dsl_norm
                 rec["teacher_source"] = teacher_model_id
                 accepted += 1
             else:
@@ -183,7 +228,8 @@ def distill_frontier_teacher_on_train_split(
         "teacher_raw_pass_count": accepted,
         "teacher_raw_pass_rate_pct": round(100.0 * accepted / max(1, total), 2),
         "elapsed_sec": elapsed_s,
-        "hardware": hw_loaded,
+        "hardware_loaded": hw_loaded,
+        "hardware_peak": hw_peak,
         "records": distilled_records,
     }
 
@@ -240,20 +286,36 @@ def evaluate_director_model_on_split(
     subtext_labels: list[int] = []
 
     t0 = time.perf_counter()
+    prompts_in: list[str] = []
     for rec in subset:
         if mode == "zero_shot_prompted":
-            inp = f"{TEACHER_SYSTEM_PROMPT}\n\nGenerate ONLY HEF-DSL lines:\n{rec['prompt']}"
+            raw_p = f"{TEACHER_SYSTEM_PROMPT}\n\nGenerate ONLY HEF-DSL lines:\n{rec['prompt']}"
+            if hasattr(tok, "apply_chat_template") and getattr(tok, "chat_template", None):
+                try:
+                    inp = tok.apply_chat_template(
+                        [{"role": "user", "content": raw_p}],
+                        tokenize=False,
+                        add_generation_prompt=True,
+                        enable_thinking=False,
+                    )
+                except TypeError:
+                    inp = tok.apply_chat_template(
+                        [{"role": "user", "content": raw_p}],
+                        tokenize=False,
+                        add_generation_prompt=True,
+                    )
+            else:
+                inp = raw_p + "\n"
         else:
             inp = rec["prompt"]
+        prompts_in.append(inp)
 
-        enc = tok(inp, return_tensors="pt").to(model.device)
-        out_ids = model.generate(
-            **enc,
-            max_new_tokens=128,
-            do_sample=False,
-            pad_token_id=tok.pad_token_id,
-        )
-        gen_txt = tok.decode(out_ids[0][enc["input_ids"].shape[1] :], skip_special_tokens=True)
+    gen_texts = _batched_text_generate(model, tok, prompts_in, max_new_tokens=120, do_sample=False, gen_batch_size=20)
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+    lat_ms = ((time.perf_counter() - t0) * 1000.0) / max(1, len(subset))
+
+    for rec, gen_txt in zip(subset, gen_texts):
         dsl_cand = extract_clean_hef_dsl(gen_txt)
 
         exp_intent = rec["expected_intent"]
@@ -279,17 +341,12 @@ def evaluate_director_model_on_split(
                 trap_hits += 1
             y_true_intent.append(exp_intent)
             y_pred_intent.append(pred_intent)
-            # Confidence proxy for standardized AUROC calculation
             conf = (0.5 if mood_match else 0.1) + (0.35 if intent_match else 0.0) + (0.15 if ok_k else 0.0)
             subtext_scores.append(conf if is_trap else (1.0 - conf * 0.85))
         except Exception:
             y_true_intent.append(exp_intent)
             y_pred_intent.append("invalid_parse")
             subtext_scores.append(0.15)
-
-    if torch.cuda.is_available():
-        torch.cuda.synchronize()
-    lat_ms = ((time.perf_counter() - t0) * 1000.0) / max(1, len(subset))
 
     macro_f1 = float(f1_score(y_true_intent, y_pred_intent, average="macro", zero_division=0))
     schema_rate = schema_ok / max(1, len(subset))

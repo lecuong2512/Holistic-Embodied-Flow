@@ -91,7 +91,22 @@ SUBTEXT_SCENARIO_ARCHETYPES: list[dict[str, Any]] = [
         ],
     },
     {
-        "category": "ood_ironic_proud_challenge",  # Held-out OOD conversational style!
+        "category": "literal_confident_milestone",
+        "subtext_trap": False,
+        "pairs": [
+            ("Hệ thống mới của tụi mình đạt tốc độ bao nhiêu khung hình vậy?", "Tụi mình đã cán mốc ba mươi khung hình mượt mà với độ trễ dưới một mi-li-giây luôn đó!"),
+            ("Kết quả kiểm thử độ chính xác vừa rồi thế nào rồi cậu?", "Tất cả mười ba bài kiểm thử tự động đều vượt qua tuyệt đối ngay lần chạy đầu tiên!"),
+            ("How did the new motion controller perform in the benchmark?", "Every single stability target passed cleanly with zero foot skating across the board!"),
+        ],
+        "mood": "confident_proud",
+        "energy": 0.80,
+        "beats": [
+            ("ai", 2.2, "speech_confident_proud", "hip_akimbo", "inward_body", "wide_waist_spread", "up_supinated", 0.78, 0.72, "open_sparkle", -3.5, -1.0),
+            ("ai", 2.1, "speech_present_guide", "wide_waist_spread", "up_supinated", "hip_akimbo", "inward_body", 0.80, 0.68, "open_sparkle", 3.5, 1.0),
+        ],
+    },
+    {
+        "category": "ood_ironic_proud_challenge",  # Held-out OOD conversational style (unseen ironic challenge subtext!)
         "subtext_trap": True,
         "ood_only": True,
         "pairs": [

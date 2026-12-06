@@ -187,15 +187,17 @@ def train_hef_variant(
         model: nn.Module = RVQMlpBaseline(hidden_dim=512, code_dim=192, num_quantizers=4).to(device)
     else:
         model = HolisticFlowDiT(d_model=d_model, depth=depth, n_heads=n_heads, coupled=coupled).to(device)
+        model.fit_normalizer(train_tensors["holistic"])
 
-    ds = TensorDataset(
-        train_tensors["holistic"],
-        train_tensors["audio_cond"],
-        train_tensors["sem_cond"],
-        train_tensors["palm_mask"],
-        train_tensors["intent_id"],
-    )
-    loader = DataLoader(ds, batch_size=batch_size, shuffle=True, drop_last=False)
+    ds_hol = train_tensors["holistic"].to(device)
+    ds_aud = train_tensors["audio_cond"].to(device)
+    ds_sem = train_tensors["sem_cond"].to(device)
+    ds_pmask = train_tensors["palm_mask"].to(device)
+    ds_iid = train_tensors["intent_id"].to(device)
+    n_train = ds_hol.shape[0]
+
+    with torch.no_grad():
+        gt_fk_all = fk(ds_hol[:, 16:, :312].float()) if geom_loss else None
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4, betas=(0.9, 0.98))
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, epochs), eta_min=lr * 0.05)
@@ -208,13 +210,20 @@ def train_hef_variant(
         model.train()
         ep_losses = {"total": 0.0, "flow": 0.0, "fk": 0.0, "palm": 0.0, "lid": 0.0, "skate": 0.0}
         n_steps = 0
+        perm = torch.randperm(n_train, device=device)
 
-        for hol, aud, sem, pmask, iid in loader:
-            hol = hol.to(device, non_blocking=True)
-            aud = aud.to(device, non_blocking=True)
-            sem = sem.to(device, non_blocking=True)
-            pmask = pmask.to(device, non_blocking=True)
-            iid = iid.to(device, non_blocking=True)
+        for s_idx in range(0, n_train, batch_size):
+            b_idx = perm[s_idx : s_idx + batch_size]
+            hol = ds_hol[b_idx]
+            aud = ds_aud[b_idx]
+            sem = ds_sem[b_idx]
+            pmask = ds_pmask[b_idx]
+            iid = ds_iid[b_idx]
+            fk_targ_b = (
+                {k: v[b_idx] for k, v in gt_fk_all.items()}
+                if gt_fk_all is not None
+                else None
+            )
 
             x_past = hol[:, :16, :]
             x_gt = hol[:, 16:, :]
@@ -223,28 +232,33 @@ def train_hef_variant(
             with torch.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_bf16):
                 if arch == "rvq_mlp_baseline":
                     x_pred, vq_loss = model(x_past, aud, sem, iid)
-                    g_dict = compute_holistic_geometric_losses(x_pred.float(), x_gt.float(), pmask.float(), fk, enable_geom=geom_loss)
+                    g_dict = compute_holistic_geometric_losses(
+                        x_pred.float(), x_gt.float(), pmask.float(), fk, enable_geom=geom_loss, precomputed_fk_targ=fk_targ_b
+                    )
                     loss_flow = vq_loss.float()
                     loss_total = loss_flow + g_dict["total_geom"]
                 else:
                     B = x_gt.shape[0]
-                    z0 = torch.randn_like(x_gt)
-                    # Logit-normal / uniform tau sampling biased slightly toward clean data for crisp kinematics
+                    past_last_n = model.normalize_state(x_past[:, -1:, :]).expand(B, 32, HOLISTIC_DIM)
+                    x_gt_n = model.normalize_state(x_gt)
+                    z0 = 0.65 * past_last_n + 0.35 * torch.randn_like(x_gt_n)
                     tau = torch.rand(B, device=device, dtype=torch.float32)
                     tau_exp = tau.view(B, 1, 1)
-                    x_tau = (1.0 - tau_exp) * z0 + tau_exp * x_gt
-                    v_target = x_gt - z0
+                    x_tau = (1.0 - tau_exp) * z0 + tau_exp * x_gt_n
+                    v_target = x_gt_n - z0
 
-                    # Classifier-free / conditioning robustness dropout (8%)
-                    sem_in = sem * (torch.rand(B, 1, 1, device=device) > 0.08).to(sem.dtype)
+                    # Classifier-free / conditioning robustness dropout (5%)
+                    sem_in = sem * (torch.rand(B, 1, 1, device=device) > 0.05).to(sem.dtype)
                     v_pred = model(x_tau, tau, x_past, aud, sem_in, iid)
                     loss_flow = F.mse_loss(v_pred.float(), v_target.float())
 
-                    # Single-step Euler clean state estimate x1_hat = x_tau + (1 - tau) * v_pred
-                    x1_hat = x_tau.float() + (1.0 - tau_exp) * v_pred.float()
-                    # Weight geometric loss stronger as tau -> 1 (cleaner regime)
+                    # Single-step Euler clean state estimate x1_hat in physical 381D space
+                    x1_hat_n = x_tau.float() + (1.0 - tau_exp) * v_pred.float()
+                    x1_hat = model.denormalize_state(x1_hat_n)
                     geom_w = (0.35 + 0.65 * tau).mean()
-                    g_dict = compute_holistic_geometric_losses(x1_hat, x_gt.float(), pmask.float(), fk, enable_geom=geom_loss)
+                    g_dict = compute_holistic_geometric_losses(
+                        x1_hat, x_gt.float(), pmask.float(), fk, enable_geom=geom_loss, precomputed_fk_targ=fk_targ_b
+                    )
                     loss_total = loss_flow + geom_w * g_dict["total_geom"]
 
             loss_total.backward()
@@ -311,25 +325,32 @@ def train_hef_variant(
             model.train()
             d_loss_sum = 0.0
             d_steps = 0
-            for hol, aud, sem, pmask, iid in loader:
-                hol = hol.to(device)
-                aud = aud.to(device)
-                sem = sem.to(device)
-                pmask = pmask.to(device)
-                iid = iid.to(device)
+            perm_d = torch.randperm(n_train, device=device)
+            for s_idx in range(0, n_train, batch_size):
+                b_idx = perm_d[s_idx : s_idx + batch_size]
+                hol = ds_hol[b_idx]
+                aud = ds_aud[b_idx]
+                sem = ds_sem[b_idx]
+                pmask = ds_pmask[b_idx]
+                iid = ds_iid[b_idx]
+                fk_targ_b = (
+                    {k: v[b_idx] for k, v in gt_fk_all.items()}
+                    if gt_fk_all is not None
+                    else None
+                )
                 x_past = hol[:, :16, :]
                 x_gt = hol[:, 16:, :]
                 z0 = torch.randn_like(x_gt)
 
                 with torch.no_grad(), torch.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_bf16):
-                    x_teacher_10 = sample_rectified_flow_ode(teacher, x_past, aud, sem, iid, steps=10, z_init=z0)
+                    x_teacher_8 = sample_rectified_flow_ode(teacher, x_past, aud, sem, iid, steps=8, z_init=z0)
 
                 d_opt.zero_grad(set_to_none=True)
                 with torch.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_bf16):
                     x_student_2 = sample_rectified_flow_ode(model, x_past, aud, sem, iid, steps=2, z_init=z0)
-                    loss_distill = F.smooth_l1_loss(x_student_2.float(), x_teacher_10.float(), beta=0.03)
+                    loss_distill = F.smooth_l1_loss(x_student_2.float(), x_teacher_8.float(), beta=0.03)
                     g_dict = compute_holistic_geometric_losses(
-                        x_student_2.float(), x_gt.float(), pmask.float(), fk, enable_geom=geom_loss
+                        x_student_2.float(), x_gt.float(), pmask.float(), fk, enable_geom=geom_loss, precomputed_fk_targ=fk_targ_b
                     )
                     loss_tot = loss_distill + 0.55 * g_dict["total_geom"]
                 loss_tot.backward()

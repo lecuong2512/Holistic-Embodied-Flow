@@ -1,0 +1,170 @@
+[
+  {
+    "model": "google/gemma-4-31B-it (Zero-Shot)",
+    "mode": "Prompted_Teacher",
+    "params_B": 31.0,
+    "vram_peak_mib": 24365.7,
+    "InDomain": {
+      "Director_Composite_AUROC": 0.35,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 0.0,
+      "SubtextIntent_MacroF1": 0.0,
+      "SubtextTrap_Acc_pct": 0.0,
+      "Latency_ms_turn": 3706.02
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 0.35,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 0.0,
+      "SubtextIntent_MacroF1": 0.0,
+      "SubtextTrap_Acc_pct": 0.0,
+      "Latency_ms_turn": 3700.14
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.8-27B (Zero-Shot)",
+    "mode": "Prompted_Teacher",
+    "params_B": 27.0,
+    "vram_peak_mib": 23109.0,
+    "InDomain": {
+      "Director_Composite_AUROC": 0.5583,
+      "SchemaValidity_pct": 96.67,
+      "KinematicPassRate_pct": 93.33,
+      "MoodAcc_pct": 76.67,
+      "SubtextIntent_MacroF1": 0.1,
+      "SubtextTrap_Acc_pct": 83.33,
+      "Latency_ms_turn": 2770.44
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 0.7766,
+      "SchemaValidity_pct": 96.67,
+      "KinematicPassRate_pct": 96.67,
+      "MoodAcc_pct": 96.67,
+      "SubtextIntent_MacroF1": 0.4915,
+      "SubtextTrap_Acc_pct": 96.67,
+      "Latency_ms_turn": 2766.17
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "mode": "Distilled_QLoRA_KinematicDPO",
+    "params_B": 0.8,
+    "vram_peak_mib": 14749.7,
+    "InDomain": {
+      "Director_Composite_AUROC": 0.5512,
+      "SchemaValidity_pct": 83.33,
+      "KinematicPassRate_pct": 83.33,
+      "MoodAcc_pct": 53.33,
+      "SubtextIntent_MacroF1": 0.3154,
+      "SubtextTrap_Acc_pct": 16.67,
+      "Latency_ms_turn": 260.43
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 0.35,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 0.0,
+      "SubtextIntent_MacroF1": 0.0,
+      "SubtextTrap_Acc_pct": 0.0,
+      "Latency_ms_turn": 261.91
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.5-2B",
+    "mode": "Distilled_QLoRA_KinematicDPO",
+    "params_B": 2.0,
+    "vram_peak_mib": 16027.2,
+    "InDomain": {
+      "Director_Composite_AUROC": 1.0,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 100.0,
+      "SubtextIntent_MacroF1": 1.0,
+      "SubtextTrap_Acc_pct": 100.0,
+      "Latency_ms_turn": 273.15
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 0.549,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 36.67,
+      "SubtextIntent_MacroF1": 0.2683,
+      "SubtextTrap_Acc_pct": 36.67,
+      "Latency_ms_turn": 275.89
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.5-4B",
+    "mode": "Distilled_QLoRA_KinematicDPO",
+    "params_B": 4.0,
+    "vram_peak_mib": 14846.3,
+    "InDomain": {
+      "Director_Composite_AUROC": 0.7361,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 60.0,
+      "SubtextIntent_MacroF1": 0.4444,
+      "SubtextTrap_Acc_pct": 50.0,
+      "Latency_ms_turn": 390.4
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 0.7333,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 100.0,
+      "SubtextIntent_MacroF1": 0.3333,
+      "SubtextTrap_Acc_pct": 100.0,
+      "Latency_ms_turn": 391.36
+    }
+  },
+  {
+    "model": "google/gemma-4-E4B-it",
+    "mode": "Distilled_QLoRA_KinematicDPO",
+    "params_B": 4.5,
+    "vram_peak_mib": 26865.8,
+    "InDomain": {
+      "Director_Composite_AUROC": 0.748,
+      "SchemaValidity_pct": 83.33,
+      "KinematicPassRate_pct": 83.33,
+      "MoodAcc_pct": 63.33,
+      "SubtextIntent_MacroF1": 0.5159,
+      "SubtextTrap_Acc_pct": 50.0,
+      "Latency_ms_turn": 575.43
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 0.2217,
+      "SchemaValidity_pct": 76.67,
+      "KinematicPassRate_pct": 63.33,
+      "MoodAcc_pct": 0.0,
+      "SubtextIntent_MacroF1": 0.0,
+      "SubtextTrap_Acc_pct": 0.0,
+      "Latency_ms_turn": 579.15
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.5-9B",
+    "mode": "Distilled_QLoRA_KinematicDPO",
+    "params_B": 9.0,
+    "vram_peak_mib": 23144.3,
+    "InDomain": {
+      "Director_Composite_AUROC": 0.8667,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 100.0,
+      "SubtextIntent_MacroF1": 0.6667,
+      "SubtextTrap_Acc_pct": 100.0,
+      "Latency_ms_turn": 506.72
+    },
+    "OOD": {
+      "Director_Composite_AUROC": 1.0,
+      "SchemaValidity_pct": 100.0,
+      "KinematicPassRate_pct": 100.0,
+      "MoodAcc_pct": 100.0,
+      "SubtextIntent_MacroF1": 1.0,
+      "SubtextTrap_Acc_pct": 100.0,
+      "Latency_ms_turn": 500.27
+    }
+  }
+]

@@ -9,7 +9,17 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-TARGET_LINEAR_SUFFIXES = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+TARGET_LINEAR_SUFFIXES = (
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "in_proj_qkvz",
+    "out_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+)
 
 
 class PeftCompatibleLoRALinear(nn.Module):
@@ -58,8 +68,11 @@ def inject_lora_adapters(
         p.requires_grad_(False)
 
     trainable: list[nn.Parameter] = []
+    skip_substrings = ("visual", "vision", "audio", "multi_modal", "mm_projector", "lm_head")
     for name, module in list(model.named_modules()):
         if isinstance(module, PeftCompatibleLoRALinear):
+            continue
+        if any(sk in name.lower() for sk in skip_substrings):
             continue
         has_io = hasattr(module, "in_features") and hasattr(module, "out_features")
         if has_io and any(name.endswith(f".{s}") or name == s for s in suffixes):
@@ -79,12 +92,16 @@ def compute_masked_sequence_logprobs(
     input_ids: torch.Tensor,
     response_mask: torch.Tensor,
 ) -> torch.Tensor:
-    """Computes average log-probability over assistant response tokens (`response_mask == 1`)."""
-    shift_logits = logits[:, :-1, :].float()
-    shift_labels = input_ids[:, 1:]
+    """Fused-CUDA cross-entropy sequence log-prob (avoids 256k-vocab float32 log_softmax memory spike!)."""
+    shift_logits = logits[:, :-1, :].contiguous()
+    shift_labels = input_ids[:, 1:].contiguous()
     shift_mask = response_mask[:, 1:].float()
-    log_probs = F.log_softmax(shift_logits, dim=-1)
-    token_lp = log_probs.gather(dim=-1, index=shift_labels.unsqueeze(-1)).squeeze(-1)
+    b_sz, seq_l, vocab = shift_logits.shape
+    token_lp = -F.cross_entropy(
+        shift_logits.view(b_sz * seq_l, vocab),
+        shift_labels.view(b_sz * seq_l),
+        reduction="none",
+    ).view(b_sz, seq_l).float()
     denom = shift_mask.sum(dim=-1).clamp(min=1.0)
     return (token_lp * shift_mask).sum(dim=-1) / denom
 

@@ -139,6 +139,8 @@ class HolisticFlowDiT(nn.Module):
     ) -> None:
         super().__init__()
         self.coupled = coupled
+        self.register_buffer("state_mean", torch.zeros(1, 1, HOLISTIC_DIM, dtype=torch.float32))
+        self.register_buffer("state_std", torch.ones(1, 1, HOLISTIC_DIM, dtype=torch.float32))
         cond_dim = AUDIO_COND_DIM + SEM_COND_DIM
         if coupled:
             self.tower = FlowDiTTower(
@@ -173,6 +175,21 @@ class HolisticFlowDiT(nn.Module):
                 dropout=dropout,
             )
 
+    @torch.no_grad()
+    def fit_normalizer(self, train_holistic: torch.Tensor) -> None:
+        """Fits channel-wise state normalizer strictly on the locked `Train` split."""
+        flat = train_holistic.float().reshape(-1, HOLISTIC_DIM)
+        mean = flat.mean(dim=0).view(1, 1, HOLISTIC_DIM)
+        std = flat.std(dim=0).clamp(min=0.025).view(1, 1, HOLISTIC_DIM)
+        self.state_mean.copy_(mean.to(self.state_mean.device))
+        self.state_std.copy_(std.to(self.state_std.device))
+
+    def normalize_state(self, x: torch.Tensor) -> torch.Tensor:
+        return (x - self.state_mean.to(x.dtype)) / self.state_std.to(x.dtype)
+
+    def denormalize_state(self, x_norm: torch.Tensor) -> torch.Tensor:
+        return x_norm * self.state_std.to(x_norm.dtype) + self.state_mean.to(x_norm.dtype)
+
     def forward(
         self,
         x_noisy: torch.Tensor,
@@ -182,20 +199,21 @@ class HolisticFlowDiT(nn.Module):
         sem_cond: torch.Tensor,
         intent_id: torch.Tensor,
     ) -> torch.Tensor:
+        x_past_n = self.normalize_state(x_past)
         frame_cond = torch.cat([audio_cond, sem_cond], dim=-1)
         if self.coupled:
-            return self.tower(x_noisy, tau, x_past, frame_cond, intent_id)
+            return self.tower(x_noisy, tau, x_past_n, frame_cond, intent_id)
         v_body = self.body_tower(
             x_noisy[..., :BODY_DIM],
             tau,
-            x_past[..., :BODY_DIM],
+            x_past_n[..., :BODY_DIM],
             frame_cond,
             intent_id,
         )
         v_face = self.face_tower(
             x_noisy[..., BODY_DIM:],
             tau,
-            x_past[..., BODY_DIM:],
+            x_past_n[..., BODY_DIM:],
             frame_cond,
             intent_id,
         )
@@ -211,15 +229,18 @@ def sample_rectified_flow_ode(
     steps: int = 2,
     z_init: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    """Integrates `dx/dtau = v_theta(x_tau, tau)` from `tau=0` (Gaussian noise) to `tau=1` (clean 381D motion)."""
+    """Integrates `dx_norm/dtau = v_theta(x_norm, tau)` from `tau=0` (N(0,I)) to `tau=1` and denormalizes."""
     B = x_past.shape[0]
-    x = z_init.clone() if z_init is not None else torch.randn(B, 32, HOLISTIC_DIM, device=x_past.device, dtype=x_past.dtype)
+    # Warm-prior residual noise initialization anchored softly around last past normalized frame (`0.55 * past + 0.45 * N(0,I)`)
+    past_last_n = model.normalize_state(x_past[:, -1:, :]).expand(B, 32, HOLISTIC_DIM)
+    eps = z_init.clone() if z_init is not None else torch.randn(B, 32, HOLISTIC_DIM, device=x_past.device, dtype=x_past.dtype)
+    x = 0.65 * past_last_n + 0.35 * eps
     dt = 1.0 / max(1, steps)
     for s in range(max(1, steps)):
         tau = torch.full((B,), s * dt, device=x.device, dtype=x.dtype)
         v = model(x, tau, x_past, audio_cond, sem_cond, intent_id)
         x = x + dt * v
-    return x
+    return model.denormalize_state(x)
 
 
 class HolisticFlowTwoStepOnnxWrapper(nn.Module):
@@ -238,9 +259,11 @@ class HolisticFlowTwoStepOnnxWrapper(nn.Module):
         intent_id: torch.Tensor,
     ) -> torch.Tensor:
         b = z_noise.shape[0]
+        past_last_n = self.flow_model.normalize_state(x_past[:, -1:, :]).expand(b, 32, HOLISTIC_DIM)
+        x0 = 0.65 * past_last_n + 0.35 * z_noise
         tau0 = torch.zeros(b, device=z_noise.device, dtype=z_noise.dtype)
-        v0 = self.flow_model(z_noise, tau0, x_past, audio_cond, sem_cond, intent_id)
-        x_mid = z_noise + 0.5 * v0
+        v0 = self.flow_model(x0, tau0, x_past, audio_cond, sem_cond, intent_id)
+        x_mid = x0 + 0.5 * v0
         tau1 = torch.full((b,), 0.5, device=z_noise.device, dtype=z_noise.dtype)
         v1 = self.flow_model(x_mid, tau1, x_past, audio_cond, sem_cond, intent_id)
-        return x_mid + 0.5 * v1
+        return self.flow_model.denormalize_state(x_mid + 0.5 * v1)

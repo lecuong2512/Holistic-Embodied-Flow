@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Quantitative Comparison of Holistic-Embodied-Flow (HEF), Ablations ($A_0$--$A_4$), and Baselines across In-Domain and OOD Splits.}
+\label{tab:hef_main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+Split & Method & HEF-AUROC$\uparrow$ & MPJPE(cm)$\downarrow$ & Jerk$\downarrow$ & Skate(cm/s)$\downarrow$ & Pen(\%)$\downarrow$ & FGD$\downarrow$ & CleanEye-AUC$\uparrow$ & HalfLid(\%)$\downarrow$ & LVD$\downarrow$ & ms/frame$\downarrow$ \\
+\midrule
+InDomain\\_Test & A0\\_HEF\\_Full & 0.942 & 3.77 & 21.6 & 0.82 & 0.00 & 0.108 & 1.000 & 0.00 & 0.94 & 0.011 \\
+InDomain\\_Test & A1\\_No\\_BodyFace\\_Coupling & 0.943 & 3.74 & 23.7 & 0.97 & 0.00 & 0.094 & 1.000 & 0.00 & 0.67 & 0.020 \\
+InDomain\\_Test & A2\\_No\\_Geom\\_Palm\\_Eyelid & 0.754 & 5.47 & 2867.7 & 129.06 & 0.00 & 4.798 & 1.000 & 0.05 & 1.95 & 0.013 \\
+InDomain\\_Test & A3\\_RVQ\\_MLP\\_Baseline & 0.845 & 6.68 & 5.8 & 0.34 & 0.00 & 0.690 & 0.988 & 0.00 & 1.11 & 0.003 \\
+InDomain\\_Test & A4\\_Raw\\_No\\_C2\\_No\\_SDF & 0.934 & 3.61 & 107.9 & 2.77 & 0.00 & 0.029 & 1.000 & 0.00 & 1.68 & 0.012 \\
+InDomain\\_Test & MIRAI\\_Base\\_Prior & 0.756 & 4.54 & 8.8 & 3.08 & 0.00 & 0.699 & 0.000 & 100.00 & 0.32 & 0.058 \\
+InDomain\\_Test & EMAGE\\_CVPR24 & 0.615 & 12.17 & 11589.6 & 511.56 & 1.71 & 84.490 & 0.624 & 37.52 & 17.68 & 1.331 \\
+InDomain\\_Test & NVIDIA\\_MotionBricks\\_SOMA & 0.606 & 6.76 & 6233.6 & 273.42 & 0.06 & 24.130 & 0.725 & 0.00 & 1.11 & 0.575 \\
+OOD\\_Test & A0\\_HEF\\_Full & 0.934 & 2.76 & 7.0 & 0.81 & 0.00 & 0.086 & 0.956 & 0.00 & 0.91 & 0.013 \\
+OOD\\_Test & A1\\_No\\_BodyFace\\_Coupling & 0.927 & 3.13 & 8.8 & 0.96 & 0.00 & 0.066 & 0.956 & 0.00 & 0.69 & 0.021 \\
+OOD\\_Test & A2\\_No\\_Geom\\_Palm\\_Eyelid & 0.729 & 6.09 & 2750.0 & 129.25 & 0.00 & 4.815 & 0.956 & 0.00 & 1.96 & 0.013 \\
+OOD\\_Test & A3\\_RVQ\\_MLP\\_Baseline & 0.801 & 5.71 & 5.2 & 0.46 & 0.00 & 0.051 & 0.956 & 0.00 & 1.16 & 0.003 \\
+OOD\\_Test & A4\\_Raw\\_No\\_C2\\_No\\_SDF & 0.926 & 2.74 & 85.0 & 2.90 & 0.00 & 0.083 & 0.956 & 0.00 & 1.61 & 0.013 \\
+OOD\\_Test & MIRAI\\_Base\\_Prior & 0.784 & 3.42 & 7.5 & 4.11 & 0.00 & 0.134 & 0.136 & 85.81 & 0.34 & 0.058 \\
+OOD\\_Test & EMAGE\\_CVPR24 & 0.593 & 12.99 & 12054.1 & 514.83 & 0.00 & 93.887 & 0.582 & 39.10 & 17.81 & 1.331 \\
+OOD\\_Test & NVIDIA\\_MotionBricks\\_SOMA & 0.637 & 7.21 & 6489.6 & 274.95 & 0.00 & 27.120 & 0.956 & 0.00 & 1.15 & 0.575 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

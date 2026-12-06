@@ -1,0 +1,1229 @@
+{
+  "version": "hef_split_manifest_v1",
+  "seed": 2026,
+  "ood_speakers": [
+    "beat_miranda"
+  ],
+  "ood_styles": [
+    "100style_cat",
+    "zeroeggs_pensive"
+  ],
+  "summary": {
+    "Train": {
+      "num_clips": 88,
+      "total_frames": 24335,
+      "total_seconds_30hz": 811.17
+    },
+    "Val": {
+      "num_clips": 12,
+      "total_frames": 2057,
+      "total_seconds_30hz": 68.57
+    },
+    "InDomain_Test": {
+      "num_clips": 12,
+      "total_frames": 2504,
+      "total_seconds_30hz": 83.47
+    },
+    "OOD_Test": {
+      "num_clips": 6,
+      "total_frames": 1410,
+      "total_seconds_30hz": 47.0
+    }
+  },
+  "splits": {
+    "Train": [
+      {
+        "clip_id": "001_vmd_02_wave_hello",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 159,
+        "sha256": "3f4bea2b1a9a3381f133d64a9881bc8dbd503fdb2b383b9a95ec97a2cda705ef",
+        "raw_path": "02_wave_hello.vmd"
+      },
+      {
+        "clip_id": "002_vmd_03_arms_crossed",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 241,
+        "sha256": "809981bd7937bead46dd0c51870ddbb9cf9f6f2457e7357ac2273201a40051da",
+        "raw_path": "03_arms_crossed.vmd"
+      },
+      {
+        "clip_id": "004_vmd_05_walk_loop",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 295,
+        "sha256": "92d92e98dfd615306d1dc2884533c944b78bf348b439eef11fc1855e7af084e4",
+        "raw_path": "05_walk_loop.vmd"
+      },
+      {
+        "clip_id": "005_vmd_06_walk_forward",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 175,
+        "sha256": "c070ce6cb2f73fadae582d5902059e43217fca4894cd8bff45341c9be6a8a103",
+        "raw_path": "06_walk_forward.vmd"
+      },
+      {
+        "clip_id": "006_vmd_07_nod_yes",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "empathetic_nod",
+        "intent_tag": "listening_backchannel_nod",
+        "num_frames": 236,
+        "sha256": "525debed090811ca5747d29c7b518f12d03690b0f6b4bf4bf575d75051d8076f",
+        "raw_path": "07_nod_yes.vmd"
+      },
+      {
+        "clip_id": "007_vmd_08_shake_no",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 177,
+        "sha256": "6a139b3f775ee5064192f4710a307a10e9adb1b0bcd35a3f44091b642c3f4392",
+        "raw_path": "08_shake_no.vmd"
+      },
+      {
+        "clip_id": "008_bandai_dataset-1_bow_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 218,
+        "sha256": "53b21bd4e09000cd54dd74363e06c2fe8e2dbcd4da85762b8456c9694cd1f284",
+        "raw_path": "dataset-1_bow_feminine_001.bvh"
+      },
+      {
+        "clip_id": "009_bandai_dataset-1_bow_happy_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 138,
+        "sha256": "9319d58ede18bd5d9ab8da33a67e47065992d7e56321afd1613ed95e6593216e",
+        "raw_path": "dataset-1_bow_happy_001.bvh"
+      },
+      {
+        "clip_id": "012_bandai_dataset-1_bow_proud_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 137,
+        "sha256": "d7e7523ffcc32624b466371f79afade7a6768af4e48e80b847ea88210fa3fb31",
+        "raw_path": "dataset-1_bow_proud_001.bvh"
+      },
+      {
+        "clip_id": "013_bandai_dataset-1_bow_not-confident_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 145,
+        "sha256": "2e24c191c2634c190c9047d623f882b757e23d0e8b0c066fff61e650c6e76eae",
+        "raw_path": "dataset-1_bow_not-confident_001.bvh"
+      },
+      {
+        "clip_id": "014_bandai_dataset-1_bye_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 328,
+        "sha256": "fd773587fab9950d54ea410956c2b4457942176e2886166fb20caec661a47f8f",
+        "raw_path": "dataset-1_bye_feminine_001.bvh"
+      },
+      {
+        "clip_id": "015_bandai_dataset-1_bye_happy_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 223,
+        "sha256": "1dae0e2fb403a11ed7b7cd6f7c61d0d00a2e9a9a46d6347bd59f65e075378af8",
+        "raw_path": "dataset-1_bye_happy_001.bvh"
+      },
+      {
+        "clip_id": "016_bandai_dataset-1_bye_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 111,
+        "sha256": "f1606cdd9abfbb5e80bb0abe114ff9205b08fdc2f017004ab6ef8023c1d7909f",
+        "raw_path": "dataset-1_bye_normal_001.bvh"
+      },
+      {
+        "clip_id": "017_bandai_dataset-1_bye_active_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 185,
+        "sha256": "6df86f13b2b8aa752e688d8e3d8382e7d6fd5ebcdf00075115ee778d25ee1e82",
+        "raw_path": "dataset-1_bye_active_001.bvh"
+      },
+      {
+        "clip_id": "018_bandai_dataset-1_byebye_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 84,
+        "sha256": "b22a4d7bb6f49220b98757a7c35bbf408e72ddb1944e706d91070634a7ad27d3",
+        "raw_path": "dataset-1_byebye_feminine_001.bvh"
+      },
+      {
+        "clip_id": "019_bandai_dataset-1_byebye_happy_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 220,
+        "sha256": "8d9feff252f8c069ff639dbab38fbdded3b82784cd81259ce1d2208959a5295d",
+        "raw_path": "dataset-1_byebye_happy_001.bvh"
+      },
+      {
+        "clip_id": "021_bandai_dataset-1_guide_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 300,
+        "sha256": "78ab1ed55370f67241301e9b615f6c9a8650d5b867f500035d3c3059b9c4c068",
+        "raw_path": "dataset-1_guide_feminine_001.bvh"
+      },
+      {
+        "clip_id": "022_bandai_dataset-1_guide_happy_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 105,
+        "sha256": "31df28b9da31cd7a6f68f5093dc61f3cd0f1da33197aebee375bb3e8f6e9208f",
+        "raw_path": "dataset-1_guide_happy_001.bvh"
+      },
+      {
+        "clip_id": "024_bandai_dataset-1_guide_active_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 140,
+        "sha256": "20b449c63ec8271ceec8aa66891da33fde34e20823e465cd46ba8229b9eda48b",
+        "raw_path": "dataset-1_guide_active_001.bvh"
+      },
+      {
+        "clip_id": "027_bandai_dataset-1_respond_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 106,
+        "sha256": "42ae2b5fea97a67e46bd3621baa83f70463f64f3f06a2b8908855b785f01de38",
+        "raw_path": "dataset-1_respond_normal_001.bvh"
+      },
+      {
+        "clip_id": "028_bandai_dataset-1_dance-short_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 1901,
+        "sha256": "8987df2354b0cd261b05c96a53219569b08a31cb6473b1ad623999287ebb3f49",
+        "raw_path": "dataset-1_dance-short_normal_001.bvh"
+      },
+      {
+        "clip_id": "029_bandai_dataset-1_dance-long_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 4751,
+        "sha256": "37d99d79ee010fa0214e55e5091b0de005d783f018c92412f432638ce94cacc4",
+        "raw_path": "dataset-1_dance-long_normal_001.bvh"
+      },
+      {
+        "clip_id": "030_bandai_dataset-1_walk_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 277,
+        "sha256": "483f7172ab334503c46e386521d86ccce8a3a1152e5e36a74a22ad2634c2657a",
+        "raw_path": "dataset-1_walk_feminine_001.bvh"
+      },
+      {
+        "clip_id": "031_bandai_dataset-1_walk_happy_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 213,
+        "sha256": "181afdb15668f65bff81dcd6342b505bdfc92eec70500f679e6d5ba44709af7d",
+        "raw_path": "dataset-1_walk_happy_001.bvh"
+      },
+      {
+        "clip_id": "032_bandai_dataset-1_walk_active_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 146,
+        "sha256": "ce83c861418a2d52edd0aa890dd5fd7865b8bacc119bda80dc1ab351155e7b93",
+        "raw_path": "dataset-1_walk_active_001.bvh"
+      },
+      {
+        "clip_id": "033_bandai_dataset-1_walk_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 195,
+        "sha256": "5c0d168ba9df3ac830f4d1887f99bba20ba07d821bf7fbb807d79dff1c4b4688",
+        "raw_path": "dataset-1_walk_normal_001.bvh"
+      },
+      {
+        "clip_id": "034_bandai_dataset-1_walk_proud_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 331,
+        "sha256": "81ae493ac0c5079eecaddde01bc512943d6ef5bce264fff5004a52c2eb58ab69",
+        "raw_path": "dataset-1_walk_proud_001.bvh"
+      },
+      {
+        "clip_id": "035_bandai_dataset-1_walk_not-confident_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 481,
+        "sha256": "9d73d220d80e947623a4f1a5d7f590e49e43a3199d6e1b9a1d3a5cd45fd727a0",
+        "raw_path": "dataset-1_walk_not-confident_001.bvh"
+      },
+      {
+        "clip_id": "036_bandai_dataset-1_walk-left_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 217,
+        "sha256": "1cb0c5a8c89296d28ea58dc55c54c5d4b511bfb36aa9346d1642e97147a02aac",
+        "raw_path": "dataset-1_walk-left_feminine_001.bvh"
+      },
+      {
+        "clip_id": "037_bandai_dataset-1_walk-right_feminine_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 221,
+        "sha256": "05377359b7e97d9fbceb9fc798209fdb294005b8082433fe667840d698da13e0",
+        "raw_path": "dataset-1_walk-right_feminine_001.bvh"
+      },
+      {
+        "clip_id": "038_bandai_dataset-2_wave-right-hand_feminine_011",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 255,
+        "sha256": "ef4eae8c6d51bb5a5bd613165de86e09a5402d4cad3cf496ef6b34e194e65f1e",
+        "raw_path": "dataset-2_wave-right-hand_feminine_011.bvh"
+      },
+      {
+        "clip_id": "039_bandai_dataset-2_wave-right-hand_active_003",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 204,
+        "sha256": "52b1d99f60276fbba9aa78a36c0502168c9f8524c19135086e3497203f76904f",
+        "raw_path": "dataset-2_wave-right-hand_active_003.bvh"
+      },
+      {
+        "clip_id": "040_bandai_dataset-2_wave-right-hand_youthful_005",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 242,
+        "sha256": "0c4c66cd7ed107d9cc5517867d30c5d1e661acf7ed743999ce2dbfe67af8edbf",
+        "raw_path": "dataset-2_wave-right-hand_youthful_005.bvh"
+      },
+      {
+        "clip_id": "042_bandai_dataset-2_wave-left-hand_feminine_010",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 259,
+        "sha256": "238d333ac40e1f64c03ee0248c4c569591c505f81c548f52b3417854e09d44fd",
+        "raw_path": "dataset-2_wave-left-hand_feminine_010.bvh"
+      },
+      {
+        "clip_id": "043_bandai_dataset-2_wave-left-hand_youthful_013",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 258,
+        "sha256": "62ab38dfe3d3d5d4d5bdba0a473d8ea9f4a73e98182d0389540831d9c51da58d",
+        "raw_path": "dataset-2_wave-left-hand_youthful_013.bvh"
+      },
+      {
+        "clip_id": "044_bandai_dataset-2_wave-left-hand_active_003",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 190,
+        "sha256": "a58274b4fdbce9584e1150649380b46d2125f4c19ad081a12bd29be0ca7e06b0",
+        "raw_path": "dataset-2_wave-left-hand_active_003.bvh"
+      },
+      {
+        "clip_id": "046_bandai_dataset-2_wave-both-hands_active_025",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 197,
+        "sha256": "2dc599220e3b706f676559587ea052c99e691df5b12c47f2874969e55bdd22e1",
+        "raw_path": "dataset-2_wave-both-hands_active_025.bvh"
+      },
+      {
+        "clip_id": "047_bandai_dataset-2_wave-both-hands_youthful_001",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 257,
+        "sha256": "07b9fb753f07fbb65e69a17c310896f3cde165024653c6d74952ef1670028644",
+        "raw_path": "dataset-2_wave-both-hands_youthful_001.bvh"
+      },
+      {
+        "clip_id": "048_bandai_dataset-2_raise-up-both-hands_feminine_022",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 101,
+        "sha256": "4bca1b9bf8fdb12810ddd35d1f3d98d66cb9c88e896652bfff233b2b7f32523c",
+        "raw_path": "dataset-2_raise-up-both-hands_feminine_022.bvh"
+      },
+      {
+        "clip_id": "049_bandai_dataset-2_raise-up-both-hands_active_043",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 60,
+        "sha256": "8052b780cdbaff9f596076f1e828dd7ba3129280e2abb6176c3ec1a165279fa5",
+        "raw_path": "dataset-2_raise-up-both-hands_active_043.bvh"
+      },
+      {
+        "clip_id": "050_bandai_dataset-2_raise-up-both-hands_youthful_051",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 96,
+        "sha256": "e71991ca24f1f97ca3909781c16c62d51cccec158c29d598598f40377be748f5",
+        "raw_path": "dataset-2_raise-up-both-hands_youthful_051.bvh"
+      },
+      {
+        "clip_id": "051_bandai_dataset-2_raise-up-right-hand_feminine_056",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 109,
+        "sha256": "534222d3c1eb0a90ad9f79db70350611fecb81bc223af18e6269c42f00fc5779",
+        "raw_path": "dataset-2_raise-up-right-hand_feminine_056.bvh"
+      },
+      {
+        "clip_id": "054_bandai_dataset-2_raise-up-left-hand_feminine_055",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 102,
+        "sha256": "59856040589ea14123b2b6edd951a4f6812d674d15050f06fc4610ccf3d85273",
+        "raw_path": "dataset-2_raise-up-left-hand_feminine_055.bvh"
+      },
+      {
+        "clip_id": "055_bandai_dataset-2_raise-up-left-hand_youthful_059",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 109,
+        "sha256": "da6f20bb5e67ae29425b1d3cd588531004a51a3df8c7af09a9117893fabd65d1",
+        "raw_path": "dataset-2_raise-up-left-hand_youthful_059.bvh"
+      },
+      {
+        "clip_id": "056_bandai_dataset-2_walk-turn-left_feminine_001",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 159,
+        "sha256": "4943d2d21f2f1f964d460b8e391012f1b50dbeee54f27318cbd7da6473a80a86",
+        "raw_path": "dataset-2_walk-turn-left_feminine_001.bvh"
+      },
+      {
+        "clip_id": "057_bandai_dataset-2_walk-turn-right_feminine_001",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 175,
+        "sha256": "676e472572edd484c7194b8fe534659077ceaca120c242b166399ef6f2313e55",
+        "raw_path": "dataset-2_walk-turn-right_feminine_001.bvh"
+      },
+      {
+        "clip_id": "059_lafan1_dance2_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "a310824e9db32fc0dc23a1894b41083f08427ccf9012ae5a35f6ea5733f4ed94",
+        "raw_path": "lafan1_dance2_subject1.bvh"
+      },
+      {
+        "clip_id": "060_lafan1_ground1_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "63105a637fb4792f9b06aec66234612351d6e5a899f9e39db0db7bc3d1a23a2e",
+        "raw_path": "lafan1_ground1_subject1.bvh"
+      },
+      {
+        "clip_id": "061_lafan1_ground2_subject2",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "4d69114e2feda1c15962497f3d9d6e1518d3df085af4db2d09a5cc2c0007efef",
+        "raw_path": "lafan1_ground2_subject2.bvh"
+      },
+      {
+        "clip_id": "062_lafan1_multipleActions1_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "962fca02419c4163623f89c8319b39d46b234357ca6ce8666384b8bcf4a6173c",
+        "raw_path": "lafan1_multipleActions1_subject1.bvh"
+      },
+      {
+        "clip_id": "063_lafan1_multipleActions1_subject2",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "b8d107af2fc254e47275523bd7bcb789b86bc819a249288acf6deeb12d092bad",
+        "raw_path": "lafan1_multipleActions1_subject2.bvh"
+      },
+      {
+        "clip_id": "064_lafan1_walk1_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "dc5b3729168b07638e9339e34411730aae97cf85501cf8ad0101bb5f0e495ffd",
+        "raw_path": "lafan1_walk1_subject1.bvh"
+      },
+      {
+        "clip_id": "066_lafan1_walk1_subject5",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "11dc086734e07979e46538ec9479af8035587d8184d4521c54c03db7fe363a76",
+        "raw_path": "lafan1_walk1_subject5.bvh"
+      },
+      {
+        "clip_id": "067_lafan1_walk2_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "6ec0c384168c64512cbd0527d335e61b7fbfdd5d2f16970031779b3db14e00dd",
+        "raw_path": "lafan1_walk2_subject1.bvh"
+      },
+      {
+        "clip_id": "068_lafan1_walk2_subject3",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "156c2cce27a669e4835631a7269f9fbde180489fef010772d22badabeb57de9c",
+        "raw_path": "lafan1_walk2_subject3.bvh"
+      },
+      {
+        "clip_id": "069_lafan1_walk3_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "a62cd1bf09184588858c92d4c3973ab891ebe32233343ca1cac983e0d4d33dd9",
+        "raw_path": "lafan1_walk3_subject1.bvh"
+      },
+      {
+        "clip_id": "070_lafan1_walk3_subject2",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "43d10b97142f4623754baa1b64d34112718ba19725b2b73e86ac42af344ac528",
+        "raw_path": "lafan1_walk3_subject2.bvh"
+      },
+      {
+        "clip_id": "071_zeroeggs_001_Neutral_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "9bc51aa4188d70aacbc475bf3fb68794a36ca728bae912045b2888394fed68dc",
+        "raw_path": "001_Neutral_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "072_zeroeggs_002_Neutral_1_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "58272c0975c33e43d04f1e7477d577eb0a0d2672a04fd67cae0b7d9feecea21b",
+        "raw_path": "002_Neutral_1_x_1_0.bvh"
+      },
+      {
+        "clip_id": "074_zeroeggs_007_Sad_1_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "4449681d89c8da264f1e3f030c4755bde15bcdeb0bb7181b0cb8c16f465140bb",
+        "raw_path": "007_Sad_1_x_1_0.bvh"
+      },
+      {
+        "clip_id": "075_zeroeggs_011_Happy_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 240,
+        "sha256": "5bef11379c48c64602f4a8cf02b2ee755027493f1ea8743cf4cbfd2d96afa9c9",
+        "raw_path": "011_Happy_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "076_zeroeggs_012_Happy_1_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 240,
+        "sha256": "fe70c8456f503ccf7727732cedcb56934d9edc41ff2114fd0b9013cd8c6b8320",
+        "raw_path": "012_Happy_1_x_1_0.bvh"
+      },
+      {
+        "clip_id": "077_zeroeggs_016_Relaxed_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "calm_relaxed",
+        "intent_tag": "listening_idle_calm",
+        "num_frames": 240,
+        "sha256": "d2ca7f3624d316c0f199d1057b8440a3ea4a2a5c2932fedec35f5627239dd599",
+        "raw_path": "016_Relaxed_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "078_zeroeggs_017_Relaxed_1_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "calm_relaxed",
+        "intent_tag": "listening_idle_calm",
+        "num_frames": 240,
+        "sha256": "4fc34da06caf05b4453cb5d04a24eacdc22c9ae45c9547dd9c011ff2707ed9d7",
+        "raw_path": "017_Relaxed_1_x_1_0.bvh"
+      },
+      {
+        "clip_id": "080_zeroeggs_030_Agreement_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "empathetic_nod",
+        "intent_tag": "listening_backchannel_nod",
+        "num_frames": 240,
+        "sha256": "18daee3046be54e8e4a5f21edea4e0b3760e2a2bdddb6368c615d75afc93bd85",
+        "raw_path": "030_Agreement_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "082_zeroeggs_032_Agreement_1_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "empathetic_nod",
+        "intent_tag": "listening_backchannel_nod",
+        "num_frames": 240,
+        "sha256": "a31d12a0b0bcaf528e0661fffd9083d4d530a3907fcf6e12221e5fc1166f063b",
+        "raw_path": "032_Agreement_1_x_1_0.bvh"
+      },
+      {
+        "clip_id": "083_zeroeggs_034_Disagreement_1_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "empathetic_nod",
+        "intent_tag": "listening_backchannel_nod",
+        "num_frames": 240,
+        "sha256": "105570ec5864c7e7d8d0ec38676a44754d16782121b62cd26474fd74aba03af3",
+        "raw_path": "034_Disagreement_1_x_1_0.bvh"
+      },
+      {
+        "clip_id": "084_zeroeggs_036_Flirty_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "d48ccc24c5a317126ddbbf48a85217a3577aa69ca804968ee1fa6bac4487782f",
+        "raw_path": "036_Flirty_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "087_zeroeggs_057_Laughing_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "laugh_expressive",
+        "intent_tag": "gesture_cover_laugh",
+        "num_frames": 240,
+        "sha256": "d4a5f45eabad89512045b1189d333085a8bdba09710558f4ccddf737b60de565",
+        "raw_path": "057_Laughing_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "088_zeroeggs_065_Speech_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "d87ca41bd9a0a162048b93eb09a762be0c1d84d76cf548877225aaa1480d97b3",
+        "raw_path": "065_Speech_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "089_beat_6_carla_0_100_100",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_carla",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "7871835e1230d1aa10d3fa6b612b1019dec338d152fbdc872348b20715ea025c",
+        "raw_path": "6_carla_0_100_100.bvh"
+      },
+      {
+        "clip_id": "090_beat_6_carla_0_1_1",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_carla",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "b030765369aea6e2afd7749d6f00a30b19f86cd74cd34a6fbcd4b35cb35babde",
+        "raw_path": "6_carla_0_1_1.bvh"
+      },
+      {
+        "clip_id": "091_beat_6_carla_0_2_2",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_carla",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "6ab599fd46bf251dadd7ebb227249c4e4745fad985444e62bbbdf7eef907d275",
+        "raw_path": "6_carla_0_2_2.bvh"
+      },
+      {
+        "clip_id": "092_beat_6_carla_0_65_65",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_carla",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "413b3436f52f1ac12be3744f80250cf3090b56c83a10705edc55263050f39aed",
+        "raw_path": "6_carla_0_65_65.bvh"
+      },
+      {
+        "clip_id": "093_beat_6_carla_0_73_73",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_carla",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "6a308f5dddb7bf2ae010e44594035dddaac0611ec965a3f80754138188477b1c",
+        "raw_path": "6_carla_0_73_73.bvh"
+      },
+      {
+        "clip_id": "094_beat_6_carla_0_81_81",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_carla",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "f6fc8501eb0afced59d156af53ef16a209f2ad2fc2b78185c6c37bde4fb6bcb3",
+        "raw_path": "6_carla_0_81_81.bvh"
+      },
+      {
+        "clip_id": "095_beat_7_sophie_0_100_100",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_sophie",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "d7dadb08bf213a148e4e0fecd4ed445d333c9b7310ffa468748b3f9e52e3c031",
+        "raw_path": "7_sophie_0_100_100.bvh"
+      },
+      {
+        "clip_id": "096_beat_7_sophie_0_1_1",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_sophie",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "1d12621759ef4a74bd76134b0f4260b7eff7a28fe00bdd76df249cb476030274",
+        "raw_path": "7_sophie_0_1_1.bvh"
+      },
+      {
+        "clip_id": "098_beat_7_sophie_0_65_65",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_sophie",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "36a70bbc78f8607b20bbac1a76116bee29f45cac8b8831505fef9671ec4af6bc",
+        "raw_path": "7_sophie_0_65_65.bvh"
+      },
+      {
+        "clip_id": "099_beat_7_sophie_0_81_81",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_sophie",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "78f8a0b23eed61007df5219165b2d348104e3d6ddb3613f0e846eb15967e9c51",
+        "raw_path": "7_sophie_0_81_81.bvh"
+      },
+      {
+        "clip_id": "100_beat_8_catherine_0_100_100",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_catherine",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "18c64de3749b5b2dcb0085685f788396bf2a65c8677315291ed9f169a1f201c8",
+        "raw_path": "8_catherine_0_100_100.bvh"
+      },
+      {
+        "clip_id": "101_beat_8_catherine_0_1_1",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_catherine",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "36886e9260fcdf6c775dad29a81ecf10028ea09140f0edd98e97378611395c79",
+        "raw_path": "8_catherine_0_1_1.bvh"
+      },
+      {
+        "clip_id": "110_100style_Elated_SW",
+        "source": "100STYLE_Expressive_Mocap",
+        "speaker_id": "100style_actor",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 240,
+        "sha256": "bc25e9ee03fb5bab5b4ad58a2fcbde0bacd3706e9f672e08708d698c5e022c29",
+        "raw_path": "100style_Elated_SW.bvh"
+      },
+      {
+        "clip_id": "112_soma_sit_chair_idle",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "calm_relaxed",
+        "intent_tag": "listening_idle_calm",
+        "num_frames": 120,
+        "sha256": "779f80da9f0a40d023af3a65e2f7b8617ba44f37bdd8ac9a3c32f044795428d2",
+        "raw_path": "112_soma_sit_chair_idle"
+      },
+      {
+        "clip_id": "113_soma_stand_up_chair",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "seated_posture",
+        "intent_tag": "posture_sit_idle_talk",
+        "num_frames": 89,
+        "sha256": "19a178765b0bcf7f2415effb63f7a68663073684a3a08aaaa7ee43b5057f715b",
+        "raw_path": "113_soma_stand_up_chair"
+      },
+      {
+        "clip_id": "114_soma_crouch_idle",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "calm_relaxed",
+        "intent_tag": "listening_idle_calm",
+        "num_frames": 120,
+        "sha256": "2837bcf1d95c9197e99d728c725d62294cd326ebaf632623315f7fd554db0222",
+        "raw_path": "114_soma_crouch_idle"
+      },
+      {
+        "clip_id": "115_soma_walk_natural",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 33,
+        "sha256": "d6281bb30e618813bfbfbf07e5551060ae8dc46957213fe3727c3784e4014f4e",
+        "raw_path": "115_soma_walk_natural"
+      },
+      {
+        "clip_id": "116_soma_sidestep_left",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 44,
+        "sha256": "b409586038703b0683912ab7b80ce40cc3a9bba1bebfa1508a4b899e0244a248",
+        "raw_path": "116_soma_sidestep_left"
+      }
+    ],
+    "Val": [
+      {
+        "clip_id": "000_vmd_01_idle_breathing",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "calm_relaxed",
+        "intent_tag": "listening_idle_calm",
+        "num_frames": 211,
+        "sha256": "02ab392c7b21f929007ab4347cc3f9ed17e8d2b2143cf7f3dafbae53ff37e5f0",
+        "raw_path": "01_idle_breathing.vmd"
+      },
+      {
+        "clip_id": "011_bandai_dataset-1_bow_active_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 128,
+        "sha256": "0eb3dba6c4800f95267a7b376e4a236e068b451549291977d5755e652b785eea",
+        "raw_path": "dataset-1_bow_active_001.bvh"
+      },
+      {
+        "clip_id": "023_bandai_dataset-1_guide_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 86,
+        "sha256": "7831f770a34f23466e3218b0a7646f82d630425e1620a3dff800668d7f7715c8",
+        "raw_path": "dataset-1_guide_normal_001.bvh"
+      },
+      {
+        "clip_id": "025_bandai_dataset-1_guide_proud_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 113,
+        "sha256": "291492a5a38038fddc8c6d672226d432c1864d3dcd04fe3cebab20a2fe2686ee",
+        "raw_path": "dataset-1_guide_proud_001.bvh"
+      },
+      {
+        "clip_id": "041_bandai_dataset-2_wave-right-hand_normal_018",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 234,
+        "sha256": "2421110836947d05381564dc8faf040f2ada5760cca5209517bf8bb6240bcc82",
+        "raw_path": "dataset-2_wave-right-hand_normal_018.bvh"
+      },
+      {
+        "clip_id": "052_bandai_dataset-2_raise-up-right-hand_active_028",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 56,
+        "sha256": "ea947d84732b14d83f42f5318988864d95e56338bbb05a5c4668529d8db97fba",
+        "raw_path": "dataset-2_raise-up-right-hand_active_028.bvh"
+      },
+      {
+        "clip_id": "058_lafan1_dance1_subject1",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "59d0ab9cf7b90c4e077485c21709c07e4a276ef478dd0eae4465260b4debd417",
+        "raw_path": "lafan1_dance1_subject1.bvh"
+      },
+      {
+        "clip_id": "079_zeroeggs_026_Angry_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "38e2a4088f090eaeb9cbc3059573d1cdf756326915276159d2498c58ab1205aa",
+        "raw_path": "026_Angry_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "086_zeroeggs_045_Distracted_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "6c6dd65a6f1a1c4fb7ab175eca5029ca40e6da4b71bc08859c35df32a38e284c",
+        "raw_path": "045_Distracted_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "102_beat_8_catherine_0_65_65",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_catherine",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "bc1fc3509652fc40368be20de757261f2d77565ddd4a6d82514e9edb65e5a0f0",
+        "raw_path": "8_catherine_0_65_65.bvh"
+      },
+      {
+        "clip_id": "109_100style_Elated_ID",
+        "source": "100STYLE_Expressive_Mocap",
+        "speaker_id": "100style_actor",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 240,
+        "sha256": "04283d7d2c53b8f7470552aefc2808fede1c5a8fbf4a2ca782d5e8d762d8e08f",
+        "raw_path": "100style_Elated_ID.bvh"
+      },
+      {
+        "clip_id": "117_soma_sidestep_right",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 44,
+        "sha256": "77ce47634fbfd5d4794fe5c7b75c4d01aed7f6b6804f71af718695a374ce310b",
+        "raw_path": "117_soma_sidestep_right"
+      }
+    ],
+    "InDomain_Test": [
+      {
+        "clip_id": "003_vmd_04_read_book",
+        "source": "Mornye_Native_MMD_VMD",
+        "speaker_id": "vmd_stylized",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 331,
+        "sha256": "f3fcd4aab0fbd7c64ea4cb2245db5747109bcd570d384ceac389df9cab2c6fc3",
+        "raw_path": "04_read_book.vmd"
+      },
+      {
+        "clip_id": "010_bandai_dataset-1_bow_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 138,
+        "sha256": "b785ef9eb8461a608859eba3836f0d7e19fae0fb4200afaffde4b9a4bdffb109",
+        "raw_path": "dataset-1_bow_normal_001.bvh"
+      },
+      {
+        "clip_id": "020_bandai_dataset-1_byebye_active_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 229,
+        "sha256": "07b689b335c92f81a3ed0375e16bff340a49e2a8f75abaa6f29c0459faf0bceb",
+        "raw_path": "dataset-1_byebye_active_001.bvh"
+      },
+      {
+        "clip_id": "026_bandai_dataset-1_call_normal_001",
+        "source": "bandai/dataset-1",
+        "speaker_id": "bandai_actor1",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 171,
+        "sha256": "642c1db460aff56524eed0b11459070bcd6c3e1bca79f6e0af68b3ebb21a56c3",
+        "raw_path": "dataset-1_call_normal_001.bvh"
+      },
+      {
+        "clip_id": "045_bandai_dataset-2_wave-both-hands_feminine_011",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "greeting_wave",
+        "intent_tag": "gesture_wave_hello",
+        "num_frames": 260,
+        "sha256": "e6fc3cd3e08402c649312794eaae5c8892d96256e56be750d58581aa59ccabdf",
+        "raw_path": "dataset-2_wave-both-hands_feminine_011.bvh"
+      },
+      {
+        "clip_id": "053_bandai_dataset-2_raise-up-right-hand_youthful_060",
+        "source": "bandai/dataset-2",
+        "speaker_id": "bandai_actor2",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 99,
+        "sha256": "0beef47473884e2b5817da5ee299901ffe85d47c1c897898d2971a933a7a862e",
+        "raw_path": "dataset-2_raise-up-right-hand_youthful_060.bvh"
+      },
+      {
+        "clip_id": "065_lafan1_walk1_subject2",
+        "source": "Ubisoft_LaForge_LAFAN1",
+        "speaker_id": "lafan_actor",
+        "style_tag": "locomotion_fluid",
+        "intent_tag": "loco_walk_forward",
+        "num_frames": 240,
+        "sha256": "4a2ca98b9bd6489142e2e6e5c217ca3efa4c5a6502854a9ce70b726ca1be5300",
+        "raw_path": "lafan1_walk1_subject2.bvh"
+      },
+      {
+        "clip_id": "073_zeroeggs_006_Sad_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "feminine_expressive",
+        "intent_tag": "speech_warm_empathetic",
+        "num_frames": 240,
+        "sha256": "bc20b0df7e5b10f62e43ad785c942b65436ab3efc0c8de3df797eab01e06ee25",
+        "raw_path": "006_Sad_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "081_zeroeggs_031_Disagreement_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "empathetic_nod",
+        "intent_tag": "listening_backchannel_nod",
+        "num_frames": 240,
+        "sha256": "03ce1963b99ee4d3807fc92699c949f1f886949c683a54f6c5a47134302c4dfd",
+        "raw_path": "031_Disagreement_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "097_beat_7_sophie_0_2_2",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_sophie",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "20ca54dc09cc8be919690c0a519ffedb8aa598a5c706d418941f4321443f3d5f",
+        "raw_path": "7_sophie_0_2_2.bvh"
+      },
+      {
+        "clip_id": "108_100style_Elated_FW",
+        "source": "100STYLE_Expressive_Mocap",
+        "speaker_id": "100style_actor",
+        "style_tag": "cheerful_happy",
+        "intent_tag": "speech_cheerful_happy",
+        "num_frames": 240,
+        "sha256": "f7c7188253970f42d348f0acc7a26859e3210028f9f2440bbbedfd1af63e2abb",
+        "raw_path": "100style_Elated_FW.bvh"
+      },
+      {
+        "clip_id": "111_soma_sit_down_chair",
+        "source": "soma_posture",
+        "speaker_id": "soma_actor",
+        "style_tag": "seated_posture",
+        "intent_tag": "posture_sit_idle_talk",
+        "num_frames": 91,
+        "sha256": "bd991817e331db4223802a9e763260f97a593db6e959545bd9df0a9728de83cc",
+        "raw_path": "111_soma_sit_down_chair"
+      }
+    ],
+    "OOD_Test": [
+      {
+        "clip_id": "085_zeroeggs_039_Pensive_0_x_1_0",
+        "source": "Ubisoft_LaForge_ZeroEGGS",
+        "speaker_id": "zeroeggs_actor",
+        "style_tag": "zeroeggs_pensive",
+        "intent_tag": "speech_pensive_thinking",
+        "num_frames": 240,
+        "sha256": "71d86946b3a183ea828cde7e3ed7a0db389eabde97b7d8c98adc2473ccd06043",
+        "raw_path": "039_Pensive_0_x_1_0.bvh"
+      },
+      {
+        "clip_id": "103_beat_9_miranda_0_100_100",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_miranda",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "22f0dc002cd9eced5702f999e8c59be875d29e043ab18cdce12126ebf1ff02de",
+        "raw_path": "9_miranda_0_100_100.bvh"
+      },
+      {
+        "clip_id": "104_beat_9_miranda_0_1_1",
+        "source": "BEAT_English_Female_Mocap",
+        "speaker_id": "beat_miranda",
+        "style_tag": "conversational_beat",
+        "intent_tag": "speech_natural_explain",
+        "num_frames": 225,
+        "sha256": "0c3896fad5208b5df553e692d37461f77972aed9729ae7225a42e195f2c917dc",
+        "raw_path": "9_miranda_0_1_1.bvh"
+      },
+      {
+        "clip_id": "105_100style_Cat_FW",
+        "source": "100STYLE_Expressive_Mocap",
+        "speaker_id": "100style_actor",
+        "style_tag": "100style_cat",
+        "intent_tag": "speech_playful_tease",
+        "num_frames": 240,
+        "sha256": "0465b3989ff988cbbde69c6098a84da45e0c763e6d913025986d07d4a1203d7f",
+        "raw_path": "100style_Cat_FW.bvh"
+      },
+      {
+        "clip_id": "106_100style_Cat_ID",
+        "source": "100STYLE_Expressive_Mocap",
+        "speaker_id": "100style_actor",
+        "style_tag": "100style_cat",
+        "intent_tag": "speech_playful_tease",
+        "num_frames": 240,
+        "sha256": "60814d4006e838511a10a43bae161decff7ace1de3ca3af65e97e596df1f273e",
+        "raw_path": "100style_Cat_ID.bvh"
+      },
+      {
+        "clip_id": "107_100style_Cat_SW",
+        "source": "100STYLE_Expressive_Mocap",
+        "speaker_id": "100style_actor",
+        "style_tag": "100style_cat",
+        "intent_tag": "speech_playful_tease",
+        "num_frames": 240,
+        "sha256": "cad61d9abe132aca0832a49fba46560d563269c0ebaaa6d34322dc6881194bbd",
+        "raw_path": "100style_Cat_SW.bvh"
+      }
+    ]
+  },
+  "window_counts": {
+    "Train": 6814,
+    "Val": 201,
+    "InDomain_Test": 258,
+    "OOD_Test": 148
+  }
+}

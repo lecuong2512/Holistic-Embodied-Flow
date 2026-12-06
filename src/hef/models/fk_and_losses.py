@@ -156,6 +156,7 @@ def compute_holistic_geometric_losses(
     fk: BatchedCanonicalFK52,
     enable_geom: bool = True,
     fps: float = 30.0,
+    precomputed_fk_targ: dict[str, torch.Tensor] | None = None,
 ) -> dict[str, torch.Tensor]:
     """
     Computes coupled Body+Face reconstruction + geometric FK, velocity/acceleration smoothness,
@@ -166,7 +167,7 @@ def compute_holistic_geometric_losses(
     targ_r6 = target_381d[..., :ROT6D_DIM]
     pred_root = pred_381d[..., ROT6D_DIM : ROT6D_DIM + 4]
     targ_root = target_381d[..., ROT6D_DIM : ROT6D_DIM + 4]
-    pred_foot_logits = pred_381d[..., ROT6D_DIM + 4 : BODY_DIM]
+    pred_foot_prob = pred_381d[..., ROT6D_DIM + 4 : BODY_DIM]
     targ_foot = torch.clamp(target_381d[..., ROT6D_DIM + 4 : BODY_DIM], 0.0, 1.0)
 
     pred_face_mesh = pred_381d[..., BODY_DIM : BODY_DIM + FACE_MESH_DIM]
@@ -174,9 +175,9 @@ def compute_holistic_geometric_losses(
     pred_face_bones = pred_381d[..., BODY_DIM + FACE_MESH_DIM :]
     targ_face_bones = target_381d[..., BODY_DIM + FACE_MESH_DIM :]
 
-    loss_rot6d = F.smooth_l1_loss(pred_r6, targ_r6, beta=0.05)
+    loss_rot6d = F.smooth_l1_loss(pred_r6, targ_r6, beta=0.04)
     loss_root = F.smooth_l1_loss(pred_root, targ_root, beta=0.02)
-    loss_contact = F.binary_cross_entropy_with_logits(pred_foot_logits, targ_foot)
+    loss_contact = F.smooth_l1_loss(pred_foot_prob, targ_foot, beta=0.04)
     loss_face_mesh = F.smooth_l1_loss(pred_face_mesh, targ_face_mesh, beta=0.03)
     loss_face_bones = F.smooth_l1_loss(pred_face_bones, targ_face_bones, beta=0.02)
 
@@ -196,7 +197,7 @@ def compute_holistic_geometric_losses(
         }
 
     fk_pred = fk(pred_r6)
-    fk_targ = fk(targ_r6)
+    fk_targ = precomputed_fk_targ if precomputed_fk_targ is not None else fk(targ_r6)
     p_pos = fk_pred["positions"]
     t_pos = fk_targ["positions"]
     # Up-weight wrists (9,13), elbows (8,12), head (5), and 30 fingers (22..51)
