@@ -1,0 +1,45 @@
+seed: 2026
+fps: 30
+past_frames: 16
+future_frames: 32
+window_frames: 48
+train_stride: 4
+eval_stride: 16
+
+state_dims:
+  rot6d: 312
+  root_vel: 4
+  foot_contacts: 4
+  body_total: 320
+  face_mesh_arkit52: 52
+  face_bones_9d: 9
+  face_total: 61
+  holistic_total: 381
+
+split_protocol:
+  train_ratio: 0.80
+  val_ratio: 0.10
+  indomain_test_ratio: 0.10
+  ood_speakers:
+    - "beat_miranda"
+  ood_styles:
+    - "zeroeggs_pensive"
+    - "100style_cat"
+
+model:
+  name: "HolisticFlowDiT"
+  d_model: 384
+  depth: 8
+  n_heads: 8
+  mlp_ratio: 4.0
+  dropout: 0.05
+  ode_steps_teacher: 10
+  ode_steps_distilled: 2
+
+training:
+  batch_size: 128
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  teacher_epochs: 45
+  distill_epochs: 20
+  amp_dtype: "bfloat16"

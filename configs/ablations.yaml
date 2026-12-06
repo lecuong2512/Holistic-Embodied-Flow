@@ -1,0 +1,54 @@
+ablations:
+  A0_HEF_Full:
+    description: "Coupled Body-Face 2-Step HolisticFlowDiT + FK/Palm/Bimodal-Lid Losses + Per-Avatar SDF & C2 Filter"
+    arch: "holistic_flow_dit"
+    coupled: true
+    geom_loss: true
+    ode_steps: 2
+    post_filter: "c2_sdf"
+    director_mode: "distilled_slm"
+
+  A1_No_BodyFace_Coupling:
+    description: "Disjoint BodyFlowDiT (320D) + FaceFlowDiT (61D) trained independently on identical split"
+    arch: "holistic_flow_dit"
+    coupled: false
+    geom_loss: true
+    ode_steps: 2
+    post_filter: "c2_sdf"
+    director_mode: "distilled_slm"
+
+  A2_No_Geom_Palm_Eyelid_Loss:
+    description: "Coupled FlowDiT trained without FK, Inward-Palm, Foot-Skate, or Bimodal Eyelid Barrier losses"
+    arch: "holistic_flow_dit"
+    coupled: true
+    geom_loss: false
+    ode_steps: 2
+    post_filter: "c2_sdf"
+    director_mode: "distilled_slm"
+
+  A3_RVQ_MLP_Baseline:
+    description: "Discrete RVQ + 156-DoF/61D MLP-PPO Baseline (Paper 1 architecture) on identical split"
+    arch: "rvq_mlp_baseline"
+    coupled: false
+    geom_loss: true
+    ode_steps: 1
+    post_filter: "c2_sdf"
+    director_mode: "distilled_slm"
+
+  A4_Raw_No_C2_No_SDF:
+    description: "Raw 2-Step HolisticFlowDiT output without C2 muscle/servo cascade or runtime avatar mesh SDF"
+    arch: "holistic_flow_dit"
+    coupled: true
+    geom_loss: true
+    ode_steps: 2
+    post_filter: "raw"
+    director_mode: "distilled_slm"
+
+  A5_Prompted_vs_Distilled_Director:
+    description: "Evaluates Zero-Shot Prompted LLM vs Teacher-Distilled + Kinematic-DPO Students driving A0"
+    arch: "holistic_flow_dit"
+    coupled: true
+    geom_loss: true
+    ode_steps: 2
+    post_filter: "c2_sdf"
+    director_mode: "prompted_vs_slm_ladder"
