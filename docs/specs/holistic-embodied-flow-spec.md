@@ -2,7 +2,7 @@
 
 ## 1. Problem Formulation & Scope Separation
 
-`Holistic Embodied Flow (HEF)` is an independent research framework targeting Q1/Q2 computer graphics and embodied AI venues (*Engineering Applications of Artificial Intelligence*, *Computers & Graphics*, *The Visual Computer*). All modules, checkpoints, and naming use `HEF` / `HolisticFlowDiT` / `EmbodiedDirectorSLM` with **no version-suffix naming (`v2`)**.
+`Holistic Embodied Flow (HEF)` is an independent research framework targeting Q1/Q2 computer graphics and embodied AI venues (*Engineering Applications of Artificial Intelligence*, *Computers & Graphics*, *The Visual Computer*). All modules, checkpoints, and naming use `HEF` / `HolisticFlowDiT` / `EmbodiedDirectorSLM` with **zero legacy version-number suffixes**.
 
 **Boundary with Main Companion Application (`MIRAI`):**
 - **Research Repository (`Holistic-Embodied-Flow`):** Houses the full reproducible training pipeline, clip-locked `Train/Val/Test/OOD` splits, 6-variant ablation suite, baseline evaluators (`MIRAI-Base`, `EMAGE`, `NVIDIA SOMA`), open-license VRM User Study renderer, **and** the multi-teacher distilled **Embodied Director LLM/SLM ladder (`Qwen4-35B-A3B` + `Gemma-4-31B-it` Teachers $\rightarrow$ `Qwen3.5-9B / 4B / 2B / 0.8B` & `Gemma-4-E4B-it` Students)** replacing prompt engineering.

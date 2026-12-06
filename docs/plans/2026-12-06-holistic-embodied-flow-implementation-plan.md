@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- **Naming Rule:** Strictly NO `v2` suffix in repository name (`Holistic-Embodied-Flow`), package name (`hef`), model names (`HolisticFlowDiT`, `EmbodiedDirectorSLM`), or exported ONNX files (`holistic_embodied_flow.onnx`).
+- **Naming Rule:** Strictly zero legacy version-number suffixes in repository name (`Holistic-Embodied-Flow`), package name (`hef`), model names (`HolisticFlowDiT`, `EmbodiedDirectorSLM`), or exported ONNX files (`holistic_embodied_flow.onnx`).
 - **Zero Data Leakage Rule:** `Train (80%) / Val (10%) / InDomain_Test (10%)` + `OOD_Test (Unseen Speaker & Unseen Style)` MUST be partitioned at the `source_clip_id` level (`seed = 2026`, `manifests/split_manifest.json`) **before** any sliding-window extraction. `Train ∩ Val = Train ∩ Test = Train ∩ OOD = ∅` is enforced by automated unit tests.
 - **SLM/LLM Director Isolation Rule:** The distilled `EmbodiedDirector` models (`Qwen4-35B-A3B` / `Gemma-4-31B-it` Teachers and `Qwen3.5-9B / 4B / 2B / 0.8B` + `Gemma-4-E4B-it` Students) live and run **exclusively** inside `Holistic-Embodied-Flow` for research experiments and Q1/Q2 benchmarking; they MUST NOT be bundled or loaded into the main `MIRAI` application (`Ai_Aigent_3D_2`).
 - **Direct Facial Bone & Mesh Rule:** Zero lookup into static emotion preset tables (`CALIBRATED_UE_EXPR_OVERRIDES` / monolithic `Fcl_ALL_Joy`). The `61D` face head directly controls `52` anatomical FACS/ARKit micro-mesh channels + `9D` `Jaw/LeftEye/RightEye` bone rotations with strict separation of open-eye Duchenne cheek lift (`cheekSquint`) vs. closed-eye lid arch (`eyeHappyArch`).
