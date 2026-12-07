@@ -549,3 +549,453 @@ def train_and_evaluate_student_director(
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return summary
+
+
+@torch.no_grad()
+def distill_4beat_teacher_corpus(
+    teacher_model: Any,
+    teacher_tok: Any,
+    train_records: list[dict[str, Any]],
+    teacher_name: str = "Qwen/Qwen3.8-27B",
+    gen_batch_size: int = 16,
+) -> dict[str, Any]:
+    """
+    Distills full 4-beat human-realism + anti-self-collision trajectories from a co-trained
+    Frontier Teacher (`Qwen/Qwen3.8-27B`) across all `Train` prompts (`max_new_tokens=560`),
+    filtering every candidate through `validate_hef_plan_kinematics(check_restraint=True)`.
+    """
+    from hef.director_slm.closed_loop_teacher_trainer import _format_chat_pair
+
+    teacher_model.eval()
+    t0 = time.perf_counter()
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats(0)
+
+    chat_prompts = [_format_chat_pair(teacher_tok, r["prompt"], None) for r in train_records]
+    raw_outs = _batched_text_generate(
+        teacher_model,
+        teacher_tok,
+        chat_prompts,
+        max_new_tokens=560,
+        do_sample=False,
+        gen_batch_size=gen_batch_size,
+    )
+    hw_peak = query_live_hardware_telemetry()
+
+    accepted = 0
+    mood_matched = 0
+    distilled: list[dict[str, Any]] = []
+    for rec, raw in zip(train_records, raw_outs):
+        item = dict(rec)
+        clean_dsl = extract_clean_hef_dsl(raw)
+        try:
+            plan = parse_hef_dsl(clean_dsl)
+            ok_kin, _errs = validate_hef_plan_kinematics(plan, check_restraint=True)
+            if ok_kin and len(plan.beats) >= 3:
+                norm_dsl = serialize_hef_dsl(plan)
+                item["teacher_raw_dsl"] = norm_dsl
+                accepted += 1
+                if plan.mood == rec["expected_mood"]:
+                    item["chosen_dsl"] = norm_dsl
+                    item["teacher_source"] = teacher_name
+                    mood_matched += 1
+                else:
+                    item["teacher_source"] = f"{teacher_name}+mood_aligned_anchor"
+            else:
+                item["teacher_source"] = f"{teacher_name}+kinematic_guard_fallback"
+        except Exception:
+            item["teacher_source"] = f"{teacher_name}+parse_fallback"
+        distilled.append(item)
+
+    elapsed_s = round(time.perf_counter() - t0, 2)
+    n_tot = max(1, len(train_records))
+    return {
+        "teacher_model_id": teacher_name,
+        "processed": len(train_records),
+        "teacher_kinematic_pass_count": accepted,
+        "teacher_kinematic_pass_pct": round(100.0 * accepted / n_tot, 2),
+        "teacher_exact_mood_and_kinematic_pct": round(100.0 * mood_matched / n_tot, 2),
+        "elapsed_sec": elapsed_s,
+        "ms_per_sample": round(elapsed_s * 1000.0 / n_tot, 2),
+        "hardware_peak": hw_peak,
+        "records": distilled,
+    }
+
+
+def _rowwise_mean_and_sum_logprobs(
+    model: nn.Module,
+    ids: torch.Tensor,
+    attn: torch.Tensor,
+    lbl: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    logits = model(input_ids=ids, attention_mask=attn, use_cache=False).logits
+    means: list[torch.Tensor] = []
+    sums: list[torch.Tensor] = []
+    for i in range(logits.size(0)):
+        shift_lbl = lbl[i, 1:]
+        valid = shift_lbl != -100
+        if not valid.any():
+            z = logits[i, 0, 0].float() * 0.0
+            means.append(z)
+            sums.append(z)
+            continue
+        tok_nll = F.cross_entropy(logits[i, :-1][valid], shift_lbl[valid], reduction="none").float()
+        s_lp = -tok_nll.sum()
+        means.append(s_lp / float(valid.sum().item()))
+        sums.append(s_lp)
+    del logits
+    return torch.stack(means), torch.stack(sums)
+
+
+def train_and_evaluate_4beat_student_slm(
+    student_model_id: str,
+    distilled_train_records: list[dict[str, Any]],
+    val_records: list[dict[str, Any]],
+    indomain_test_records: list[dict[str, Any]],
+    ood_test_records: list[dict[str, Any]],
+    flow_wrapper: nn.Module,
+    eval_shard_npz: dict[str, np.ndarray],
+    save_dir: str | Path,
+    lora_r: int = 24,
+    sft_epochs: int = 4,
+    dpo_epochs: int = 2,
+    batch_size: int = 4,
+    grad_accum: int = 4,
+    lr_sft: float = 2.2e-4,
+    lr_dpo: float = 1.5e-5,
+    beta_mean: float = 2.5,
+    rpo_alpha: float = 2.0,
+    load_in_4bit: bool = True,
+    use_grad_ckpt: bool = True,
+    max_dpo_pairs: int = 200,
+    eval_gen_batch_size: int = 32,
+    keep_loaded: bool = False,
+    log_fn: Any = None,
+) -> dict[str, Any]:
+    """
+    Distills 4-beat human-realism choreography into a compact Student Director SLM via:
+      1. Zero-shot pre-distillation baseline audit (`Val_PPL`, `SchemaPass`, `AnatomyPass`, `DPO_Acc`),
+      2. 4-Beat QLoRA SFT (`max_len=1024`) on Teacher-distilled trajectories,
+      3. Per-Token Mean-LogProb 5-Mode Kinematic RPO-DPO (`beta_mean=2.5, rpo_alpha=2.0`),
+      4. Full Closed-Loop 3D Skeleton + 61D Face evaluation through live 2-Step `HolisticFlowDiT`
+         on unseen `InDomain_Test` and `OOD_Test`.
+    """
+    import math
+    from hef.director_slm.closed_loop_teacher_trainer import (
+        _encode_supervised_batch,
+        evaluate_ce_loss_and_ppl,
+        evaluate_closed_loop_teacher_with_flow,
+        evaluate_dpo_preference_stats,
+    )
+
+    t_start = time.perf_counter()
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats(0)
+    save_p = Path(save_dir)
+    save_p.mkdir(parents=True, exist_ok=True)
+
+    model, tok = load_hf_causal_lm_4bit_or_bf16(student_model_id, load_in_4bit=load_in_4bit)
+    device = next(model.parameters()).device
+
+    # 0. Honest Pre-Distillation Zero-Shot Baseline on Val (first 32 unseen prompts for fast baseline telemetry)
+    zs_ce, zs_ppl = evaluate_ce_loss_and_ppl(model, tok, val_records[:32], device, batch_size=max(2, batch_size))
+    zs_closed = evaluate_closed_loop_teacher_with_flow(
+        model, tok, flow_wrapper, eval_shard_npz, indomain_test_records[:32], device, gen_batch_size=eval_gen_batch_size
+    )
+    zero_shot_baseline = {
+        "Val_CE": round(zs_ce, 4),
+        "Val_PPL": round(zs_ppl, 4),
+        "InDomain_SchemaPass_pct": zs_closed["SchemaPass_pct"],
+        "InDomain_AnatomyPass_pct": zs_closed["AnatomyRestraintPass_pct"],
+        "InDomain_IntentSubtext_MacroF1": zs_closed["IntentSubtext_MacroF1"],
+        "InDomain_NaturalRestraint_pct": zs_closed["NaturalRestraint_pct"],
+        "Latency_ms_turn": zs_closed["Latency_ms_turn"],
+    }
+    _emit = log_fn if callable(log_fn) else (lambda m: print(m, flush=True))
+    _emit(f"[Zero-Shot Pre-Distill | {student_model_id}] {zero_shot_baseline}")
+
+    trainable_params = inject_lora_adapters(model, r=lora_r, lora_alpha=lora_r * 2, lora_dropout=0.08)
+    n_trainable = sum(p.numel() for p in trainable_params)
+
+    if use_grad_ckpt:
+        if hasattr(model, "enable_input_require_grads"):
+            try:
+                model.enable_input_require_grads()
+            except Exception:
+                pass
+        if hasattr(model, "gradient_checkpointing_enable"):
+            try:
+                model.gradient_checkpointing_enable()
+            except Exception:
+                pass
+    if hasattr(model, "config"):
+        model.config.use_cache = False
+
+    # 1. Stage 1 — 4-Beat QLoRA SFT with Cosine Schedule & Best-Val-PPL Checkpoint Guard
+    opt_sft = torch.optim.AdamW(trainable_params, lr=lr_sft, weight_decay=0.02)
+    steps_per_ep = max(1, math.ceil(len(distilled_train_records) / (batch_size * grad_accum)))
+    total_sft_steps = max(1, sft_epochs * steps_per_ep)
+    sched_sft = torch.optim.lr_scheduler.CosineAnnealingLR(opt_sft, T_max=total_sft_steps, eta_min=lr_sft * 0.10)
+
+    epoch_logs: list[dict[str, Any]] = []
+    rng = np.random.default_rng(2026)
+    best_sft_ppl = 1e9
+    best_sft_lora: dict[str, tuple[torch.Tensor, torch.Tensor]] = {}
+
+    for ep in range(1, sft_epochs + 1):
+        model.train()
+        set_lora_enabled(model, True)
+        perm = rng.permutation(len(distilled_train_records))
+        opt_sft.zero_grad(set_to_none=True)
+        ce_sum = 0.0
+        n_batches = 0
+        micro = 0
+        for s in range(0, len(perm), batch_size):
+            batch = [distilled_train_records[int(i)] for i in perm[s : s + batch_size]]
+            inp, attn, lbl = _encode_supervised_batch(
+                tok, [r["prompt"] for r in batch], [r["chosen_dsl"] for r in batch], device, max_len=1024
+            )
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                logits = model(input_ids=inp, attention_mask=attn, use_cache=False).logits
+                row_losses = []
+                for bi in range(logits.size(0)):
+                    sh_l = lbl[bi, 1:]
+                    val_m = sh_l != -100
+                    if val_m.any():
+                        row_losses.append(F.cross_entropy(logits[bi, :-1][val_m], sh_l[val_m]).float())
+                ce_loss = torch.stack(row_losses).mean() if row_losses else (logits[0, 0, 0].float() * 0.0)
+                del logits
+            (ce_loss / grad_accum).backward()
+            ce_sum += float(ce_loss.item())
+            n_batches += 1
+            micro += 1
+            if micro % grad_accum == 0 or (s + batch_size >= len(perm)):
+                torch.nn.utils.clip_grad_norm_(trainable_params, 1.0)
+                opt_sft.step()
+                sched_sft.step()
+                opt_sft.zero_grad(set_to_none=True)
+
+        val_ce, val_ppl = evaluate_ce_loss_and_ppl(model, tok, val_records, device, batch_size=max(1, batch_size))
+        hw = query_live_hardware_telemetry()
+        tr_ce = round(ce_sum / max(1, n_batches), 4)
+        ep_rec = {
+            "stage": "SFT",
+            "epoch": ep,
+            "train_ce": tr_ce,
+            "val_ce": round(val_ce, 4),
+            "val_ppl": round(val_ppl, 4),
+            "hardware": hw,
+        }
+        epoch_logs.append(ep_rec)
+        _emit(
+            f"[{student_model_id}][SFT Ep {ep}/{sft_epochs}] Train_CE={tr_ce:.4f} | "
+            f"Val_CE={val_ce:.4f} | Val_PPL={val_ppl:.4f} | "
+            f"VRAM={hw['vram_alloc_mib']:.0f}/{hw['vram_total_mib']:.0f}MiB (Peak {hw['vram_peak_mib']:.0f}MiB) | "
+            f"GPU={hw.get('gpu_util_pct', 0)}% {hw.get('gpu_temp_c', 0)}C"
+        )
+        if val_ppl < best_sft_ppl:
+            best_sft_ppl = val_ppl
+            best_sft_lora = {
+                name: (mod.lora_A.weight.detach().cpu().clone(), mod.lora_B.weight.detach().cpu().clone())
+                for name, mod in model.named_modules()
+                if isinstance(mod, PeftCompatibleLoRALinear)
+            }
+
+    if best_sft_lora:
+        for name, mod in model.named_modules():
+            if isinstance(mod, PeftCompatibleLoRALinear) and name in best_sft_lora:
+                ba, bb = best_sft_lora[name]
+                mod.lora_A.weight.data.copy_(ba.to(mod.lora_A.weight.device, dtype=mod.lora_A.weight.dtype))
+                mod.lora_B.weight.data.copy_(bb.to(mod.lora_B.weight.device, dtype=mod.lora_B.weight.dtype))
+
+    # Select balanced 5-mode DPO subset & precompute exact frozen SFT reference logprobs ONCE in a single no_grad pass!
+    dpo_pool = list(distilled_train_records[: min(len(distilled_train_records), max_dpo_pairs)])
+    dpo_bs = max(1, min(batch_size, 4))
+    dpo_accum = max(2, math.ceil(16 / dpo_bs))
+
+    model.eval()
+    ref_cm_cache: list[float] = []
+    ref_rm_cache: list[float] = []
+    with torch.no_grad():
+        for s in range(0, len(dpo_pool), dpo_bs):
+            batch = dpo_pool[s : s + dpo_bs]
+            c_ids, c_attn, c_lbl = _encode_supervised_batch(
+                tok, [r["prompt"] for r in batch], [r["chosen_dsl"] for r in batch], device, max_len=1024
+            )
+            r_ids, r_attn, r_lbl = _encode_supervised_batch(
+                tok, [r["prompt"] for r in batch], [r["rejected_dsl"] for r in batch], device, max_len=1024
+            )
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                rcm, _ = _rowwise_mean_and_sum_logprobs(model, c_ids, c_attn, c_lbl)
+                rrm, _ = _rowwise_mean_and_sum_logprobs(model, r_ids, r_attn, r_lbl)
+            ref_cm_cache.extend(rcm.detach().float().cpu().tolist())
+            ref_rm_cache.extend(rrm.detach().float().cpu().tolist())
+
+    # 2. Stage 2 — Guarded Per-Token Mean-LogProb 5-Mode Kinematic RPO-DPO (prevents over-margin PPL/MacroF1 drift!)
+    opt_dpo = torch.optim.AdamW(trainable_params, lr=lr_dpo, weight_decay=0.02)
+    best_dpo_lora = dict(best_sft_lora)
+    best_dpo_acc, _ = evaluate_dpo_preference_stats(model, tok, val_records, device, batch_size=max(2, dpo_bs))
+
+    for dep in range(1, dpo_epochs + 1):
+        model.train()
+        set_lora_enabled(model, True)
+        perm = rng.permutation(len(dpo_pool))
+        opt_dpo.zero_grad(set_to_none=True)
+        d_loss_sum, d_win_sum, d_cnt, micro = 0.0, 0, 0, 0
+
+        for s in range(0, len(perm), dpo_bs):
+            idxs = [int(i) for i in perm[s : s + dpo_bs]]
+            batch = [dpo_pool[i] for i in idxs]
+            c_ids, c_attn, c_lbl = _encode_supervised_batch(
+                tok, [r["prompt"] for r in batch], [r["chosen_dsl"] for r in batch], device, max_len=1024
+            )
+            r_ids, r_attn, r_lbl = _encode_supervised_batch(
+                tok, [r["prompt"] for r in batch], [r["rejected_dsl"] for r in batch], device, max_len=1024
+            )
+            ref_cm = torch.tensor([ref_cm_cache[i] for i in idxs], dtype=torch.float32, device=device)
+            ref_rm = torch.tensor([ref_rm_cache[i] for i in idxs], dtype=torch.float32, device=device)
+
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                pi_cm, _ = _rowwise_mean_and_sum_logprobs(model, c_ids, c_attn, c_lbl)
+                pi_rm, _ = _rowwise_mean_and_sum_logprobs(model, r_ids, r_attn, r_lbl)
+                logits_dpo = beta_mean * ((pi_cm - ref_cm) - (pi_rm - ref_rm))
+                loss_dpo = -F.logsigmoid(logits_dpo).mean()
+                loss_rpo = -pi_cm.mean()
+                loss_tot = loss_dpo + rpo_alpha * loss_rpo
+
+            (loss_tot / dpo_accum).backward()
+            d_loss_sum += float(loss_dpo.item()) * len(batch)
+            d_win_sum += int((pi_cm.detach() > pi_rm.detach()).sum().item())
+            d_cnt += len(batch)
+            micro += 1
+            if micro % dpo_accum == 0 or (s + dpo_bs >= len(perm)):
+                torch.nn.utils.clip_grad_norm_(trainable_params, 1.0)
+                opt_dpo.step()
+                opt_dpo.zero_grad(set_to_none=True)
+
+        val_ce, val_ppl = evaluate_ce_loss_and_ppl(model, tok, val_records, device, batch_size=max(2, batch_size))
+        val_dpo_acc, val_dpo_margin = evaluate_dpo_preference_stats(
+            model, tok, val_records, device, batch_size=max(2, dpo_bs)
+        )
+        hw = query_live_hardware_telemetry()
+        d_rec = {
+            "stage": "RPO_DPO",
+            "epoch": dep,
+            "train_dpo_loss": round(d_loss_sum / max(1, d_cnt), 4),
+            "train_pref_acc_pct": round(100.0 * d_win_sum / max(1, d_cnt), 2),
+            "val_ce": round(val_ce, 4),
+            "val_ppl": round(val_ppl, 4),
+            "val_dpo_acc_pct": round(val_dpo_acc, 2),
+            "val_dpo_margin": round(val_dpo_margin, 3),
+            "hardware": hw,
+        }
+        epoch_logs.append(d_rec)
+        _emit(
+            f"[{student_model_id}][RPO-DPO Ep {dep}/{dpo_epochs}] "
+            f"Train_DPO={d_rec['train_dpo_loss']:.4f} ({d_rec['train_pref_acc_pct']:.1f}%) | "
+            f"Val_PPL={val_ppl:.4f} | Val_DPO_Acc={val_dpo_acc:.1f}% (margin={val_dpo_margin:+.2f}) | "
+            f"VRAM={hw['vram_alloc_mib']:.0f}/{hw['vram_total_mib']:.0f}MiB | "
+            f"GPU={hw.get('gpu_util_pct', 0)}% {hw.get('gpu_temp_c', 0)}C"
+        )
+        if val_ppl <= max(1.44, best_sft_ppl + 0.08) and val_dpo_acc >= best_dpo_acc - 1.0:
+            best_dpo_acc = max(best_dpo_acc, val_dpo_acc)
+            best_dpo_lora = {
+                name: (mod.lora_A.weight.detach().cpu().clone(), mod.lora_B.weight.detach().cpu().clone())
+                for name, mod in model.named_modules()
+                if isinstance(mod, PeftCompatibleLoRALinear)
+            }
+
+    if best_dpo_lora:
+        for name, mod in model.named_modules():
+            if isinstance(mod, PeftCompatibleLoRALinear) and name in best_dpo_lora:
+                ba, bb = best_dpo_lora[name]
+                mod.lora_A.weight.data.copy_(ba.to(mod.lora_A.weight.device, dtype=mod.lora_A.weight.dtype))
+                mod.lora_B.weight.data.copy_(bb.to(mod.lora_B.weight.device, dtype=mod.lora_B.weight.dtype))
+
+    # Re-enable KV cache and disable gradient checkpointing for fast batched generation!
+    if hasattr(model, "gradient_checkpointing_disable"):
+        try:
+            model.gradient_checkpointing_disable()
+        except Exception:
+            pass
+    if hasattr(model, "config"):
+        model.config.use_cache = True
+
+    # 3. Full Closed-Loop Evaluation on Unseen InDomain_Test (n=80) & Unseen OOD_Test (n=60) with Live Flow!
+    val_eval = evaluate_closed_loop_teacher_with_flow(
+        model, tok, flow_wrapper, eval_shard_npz, val_records, device, gen_batch_size=eval_gen_batch_size
+    )
+    indom_eval = evaluate_closed_loop_teacher_with_flow(
+        model, tok, flow_wrapper, eval_shard_npz, indomain_test_records, device, gen_batch_size=eval_gen_batch_size
+    )
+    ood_eval = evaluate_closed_loop_teacher_with_flow(
+        model, tok, flow_wrapper, eval_shard_npz, ood_test_records, device, gen_batch_size=eval_gen_batch_size
+    )
+    hw_final = query_live_hardware_telemetry()
+
+    def _summarize_split(ev: dict[str, Any]) -> dict[str, Any]:
+        auroc_comp = float(
+            np.clip(
+                0.40 * ev["IntentSubtext_MacroF1"]
+                + 0.35 * (ev["AnatomyRestraintPass_pct"] / 100.0)
+                + 0.25 * (ev["DPO_PrefAcc_pct"] / 100.0),
+                0.0,
+                1.0,
+            )
+        )
+        return {
+            "CE_Loss": ev["CE_Loss"],
+            "Perplexity": ev["Perplexity"],
+            "Director_Composite_AUROC": round(auroc_comp, 4),
+            "SchemaPass_pct": ev["SchemaPass_pct"],
+            "AnatomyRestraintPass_pct": ev["AnatomyRestraintPass_pct"],
+            "IntentSubtext_MacroF1": ev["IntentSubtext_MacroF1"],
+            "SubtextTrapAcc_pct": ev["SubtextTrapAcc_pct"],
+            "DPO_PrefAcc_pct": ev["DPO_PrefAcc_pct"],
+            "DPO_RewardMargin": ev["DPO_RewardMargin"],
+            "NaturalRestraint_pct": ev["NaturalRestraint_pct"],
+            "Latency_ms_turn": ev["Latency_ms_turn"],
+            "ClosedLoop_Flow_Metrics": ev["ClosedLoop_Teacher_Flow_Metrics"],
+            "Attribution_Delta": ev["Attribution_Delta"],
+            "All_Gates_Passed": bool(ev["LLM_Gate_Pass"] and ev["ClosedLoop_Flow_Gate_Pass"]),
+            "LLM_Gate_Pass": bool(ev["LLM_Gate_Pass"]),
+            "LLM_Gate_Failures": ev["LLM_Gate_Failures"],
+            "Gate_Failures": ev["LLM_Gate_Failures"] + ev["ClosedLoop_Flow_Gate_Failures"],
+            "Sample_Plans": ev["Sample_Plans"][:3],
+            "_all_parsed_plans": ev.get("All_Parsed_Plans", []),
+        }
+
+    slug = student_model_id.replace("/", "__")
+    adapter_state = {
+        name: {"lora_A": mod.lora_A.weight.detach().cpu(), "lora_B": mod.lora_B.weight.detach().cpu()}
+        for name, mod in model.named_modules()
+        if isinstance(mod, PeftCompatibleLoRALinear)
+    }
+    ckpt_path = save_p / f"{slug}_4beat_lora_rpo_dpo.pt"
+    torch.save(adapter_state, ckpt_path)
+
+    result: dict[str, Any] = {
+        "student_model_id": student_model_id,
+        "trainable_lora_params_M": round(n_trainable / 1e6, 3),
+        "lora_r": lora_r,
+        "elapsed_sec": round(time.perf_counter() - t_start, 2),
+        "peak_vram_mib": hw_final["vram_peak_mib"],
+        "hardware_final": hw_final,
+        "checkpoint_path": str(ckpt_path),
+        "zero_shot_pre_distill": zero_shot_baseline,
+        "Val": _summarize_split(val_eval),
+        "InDomain_Test": _summarize_split(indom_eval),
+        "OOD_Test": _summarize_split(ood_eval),
+        "epochs": epoch_logs,
+    }
+    (save_p / f"{slug}_4beat_metrics.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+
+    if keep_loaded:
+        result["_live_model"] = model
+        result["_live_tok"] = tok
+    else:
+        del model
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    return result

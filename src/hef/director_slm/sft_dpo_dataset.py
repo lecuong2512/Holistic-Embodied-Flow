@@ -521,12 +521,15 @@ def _instantiate_plan(
             gy = gp = gt = 0.0
             b["nod"] = 0.0
         elif defect_mode == "anatomical_violation":
-            sub = rng.choice(["flip_wrist", "chicken_wing", "uncanny_lid"])
+            sub = rng.choice(["flip_wrist", "chicken_wing", "uncanny_lid", "bilateral_hand_collision"])
             if sub == "flip_wrist":
                 b["lz"], b["lp"] = "temple_hair_tuck", "outward_flipped"
             elif sub == "chicken_wing":
                 b["lz"], b["lel"] = "low_open_hip", "flared_out"
                 b["rz"], b["rel"] = "waist_center", "raised_side"
+            elif sub == "bilateral_hand_collision":
+                b["lz"], b["lp"] = "chest_heart", "inward_body"
+                b["rz"], b["rp"] = "chest_heart", "inward_body"
             else:
                 b["lid"] = "uncanny_half"
         elif defect_mode == "subtext_literal_misread":

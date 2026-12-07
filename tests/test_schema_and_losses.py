@@ -15,6 +15,7 @@ from hef.schema import (
 )
 from hef.models.fk_and_losses import (
     BatchedCanonicalFK52,
+    bilateral_arm_hand_collision_loss,
     bimodal_eyelid_barrier_loss,
     compute_holistic_geometric_losses,
 )
@@ -83,3 +84,21 @@ def test_fk52_and_holistic_losses_differentiable_and_ablation_toggle():
     assert losses_ablation["fk_pos"].item() == 0.0
     assert losses_ablation["palm_normal"].item() == 0.0
     assert losses_ablation["eyelid_bimodal"].item() == 0.0
+    assert losses_ablation["hand_collision"].item() == 0.0
+
+
+def test_bilateral_arm_hand_collision_loss_repels_intersecting_palms():
+    pts_sep = torch.zeros(1, 4, 52, 3)
+    pts_sep[:, :, [8, 9, 25, 27, 28, 30, 34, 36], 0] = 0.18
+    pts_sep[:, :, [12, 13, 40, 42, 43, 45, 49, 51], 0] = -0.18
+    loss_sep = bilateral_arm_hand_collision_loss(pts_sep, min_dist_m=0.062)
+    assert loss_sep.item() == 0.0
+
+    pts_coll = pts_sep.clone().requires_grad_(True)
+    with torch.no_grad():
+        pts_coll[:, :, 28, :] = torch.tensor([0.002, 1.15, 0.22])
+        pts_coll[:, :, 43, :] = torch.tensor([-0.002, 1.15, 0.22])
+    loss_coll = bilateral_arm_hand_collision_loss(pts_coll, min_dist_m=0.062)
+    loss_coll.backward()
+    assert loss_coll.item() > 0.05
+    assert pts_coll.grad is not None and torch.isfinite(pts_coll.grad).all()

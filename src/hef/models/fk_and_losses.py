@@ -149,6 +149,27 @@ def bimodal_eyelid_barrier_loss(
     return (barrier * in_uncanny_band * static_gate).mean()
 
 
+L_ARM_HAND_COLL_JOINTS: tuple[int, ...] = (8, 9, 25, 27, 28, 30, 34, 36)
+R_ARM_HAND_COLL_JOINTS: tuple[int, ...] = (12, 13, 40, 42, 43, 45, 49, 51)
+
+
+def bilateral_arm_hand_collision_loss(
+    positions_52x3: torch.Tensor,
+    min_dist_m: float = 0.062,
+) -> torch.Tensor:
+    """
+    Differentiable pairwise 3D self-collision barrier between Left forearm/wrist/fingers
+    and Right forearm/wrist/fingers (`[*, 8, 3]` vs `[*, 8, 3]`), penalizing any cross-hand
+    approach closer than `min_dist_m` (6.2 cm) so crossed-chest or clasped gestures never interpenetrate.
+    """
+    p_l = positions_52x3[..., list(L_ARM_HAND_COLL_JOINTS), :].reshape(-1, len(L_ARM_HAND_COLL_JOINTS), 3)
+    p_r = positions_52x3[..., list(R_ARM_HAND_COLL_JOINTS), :].reshape(-1, len(R_ARM_HAND_COLL_JOINTS), 3)
+    dists = torch.cdist(p_l, p_r, p=2.0)
+    pen = F.relu(min_dist_m - dists)
+    worst_per_frame = pen.amax(dim=(-2, -1))
+    return (worst_per_frame.pow(2).mean() + 2.0 * pen.pow(2).mean()) * 25.0
+
+
 def compute_holistic_geometric_losses(
     pred_381d: torch.Tensor,
     target_381d: torch.Tensor,
@@ -199,6 +220,7 @@ def compute_holistic_geometric_losses(
             "palm_normal": zero,
             "foot_skate": zero,
             "eyelid_bimodal": zero,
+            "hand_collision": zero,
             "total_geom": total,
         }
 
@@ -252,6 +274,7 @@ def compute_holistic_geometric_losses(
         loss_palm = 0.5 * (cos_l.mean() + cos_r.mean())
 
     loss_lid = bimodal_eyelid_barrier_loss(torch.sigmoid(pred_face_mesh * 4.0 - 2.0) if pred_face_mesh.min() < -0.2 else pred_face_mesh, fps=fps)
+    loss_hand_coll = bilateral_arm_hand_collision_loss(p_pos, min_dist_m=0.062)
 
     total = (
         loss_rot6d
@@ -264,6 +287,7 @@ def compute_holistic_geometric_losses(
         + 0.85 * loss_palm
         + 0.40 * loss_skate
         + 0.65 * loss_lid
+        + 1.50 * loss_hand_coll
     )
     return {
         "rot6d": loss_rot6d,
@@ -274,5 +298,6 @@ def compute_holistic_geometric_losses(
         "palm_normal": loss_palm,
         "foot_skate": loss_skate,
         "eyelid_bimodal": loss_lid,
+        "hand_collision": loss_hand_coll,
         "total_geom": total,
     }

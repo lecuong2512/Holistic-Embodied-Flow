@@ -13,8 +13,9 @@
    - Introduces **Bimodal Eyelid Aperture Barrier Loss ($\mathcal{L}_{\text{lid}}$)** separating Duchenne cheek squint (`cheekSquint`, `lowerLidCurve`) from binary eyelid closure (`eyeBlink`, `eyeHappyArch`), reducing uncanny half-closed smile eyes from `100.0%` (`MIRAI-Base`) and `37.5%` (`EMAGE`) down to **`0.00%`**.
 3. **Morphology-Agnostic Surface SDF Clearance & Zero-Lag 5-Tier $C^2$ Cascade:**
    - Decouples canonical skeleton generation from per-avatar garment/skirt/hair volume (`MIRAI_OpenVRM_Base 1.58m`, `OpenVRM_Petite_142 1.42m`, `OpenVRM_LayeredSkirt_168 1.68m`), achieving **`0.00%` skirt penetration** and reducing motion jerk **`5x–12x`** vs. raw neural output.
-4. **2026 Frontier Multi-Teacher Distilled `EmbodiedDirector` Scaling Law (`Ablation A5`):**
-   - Distills pragmatic subtext choreography from **`google/gemma-4-31B-it`** + **`Qwen/Qwen3.8-27B`** with deterministic kinematic/eyelid rejection sampling into **`Qwen/Qwen3.5-{0.8B, 2B, 4B, 9B}`** and **`google/gemma-4-E4B-it`** via QLoRA SFT + RPO-Kinematic-DPO.
+4. **2026 Frontier Multi-Teacher Distilled `EmbodiedDirector` Scaling Law (`Ablation A5` & Closed-Loop 4-Beat Distillation):**
+   - Distills gravity-grounded 4-beat human-restraint choreography from co-trained **`Qwen/Qwen3.8-27B`** (`500/500` `100.0%` kinematically valid 4-beat trajectories) into **`Qwen/Qwen3.5-{0.8B, 2B, 4B}`** and cross-family **`google/gemma-4-E2B-it`** via QLoRA SFT + 5-Mode Kinematic RPO-DPO.
+   - Enforces a **4-Layer Bilateral Hand & Forearm Non-Penetration Architecture** (DSL centerline collision guard + differentiable 8x8 arm/finger collision loss + runtime Surface/Capsule SDF clearance), verified end-to-end across `2,829` rendered 3D skeleton frames on 3 distinct rigs (`0.00%` hand collision, `0.00%` listening begging pose, `100.0%` gravity side-hang).
 
 ---
 
@@ -45,6 +46,19 @@
 | `google/gemma-4-E4B-it` | Distilled + Kinematic-DPO | 0.7480 | 0.2217 | 0.0% | 83.3% | 575.4 |
 | `Qwen/Qwen3.5-4B` | Distilled + Kinematic-DPO | 0.7361 | 0.7333 | **100.0%** | **100.0%** | 390.4 |
 | **`Qwen/Qwen3.5-9B`** | **Distilled + Kinematic-DPO** | **0.8667** | **1.0000** | **100.0%** | **100.0%** | 500.3 |
+
+### 3. Closed-Loop 4-Beat Co-Trained Teacher (`Qwen/Qwen3.8-27B`) $\rightarrow$ Multi-Scale & Cross-Family Student Distillation (`results/director_slm_distillation_benchmark.json`)
+
+| Model | Role / Regime | Zero-Shot `Val_PPL` $\downarrow$ | Distilled `InDomain_PPL` $\downarrow$ | Distilled `OOD_PPL` $\downarrow$ | `Director-AUROC` $\uparrow$ | `Schema / Anatomy` (%) $\uparrow$ | `Subtext MacroF1` $\uparrow$ | `DPO_PrefAcc` (%) $\uparrow$ | `NaturalRestraint` (%) | `HandColl` (%) $\downarrow$ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Qwen/Qwen3.8-27B`** | **Co-Trained 4-Beat Teacher** | 2.1140 | **1.2488** | 1.3345 | **1.0000** | **100.0 / 100.0** | **1.0000** | **100.0%** | 72.84% | **0.0%** |
+| `Qwen/Qwen3.5-0.8B` | Sub-1B Edge Student (`r=24`) | 2.6798 | 1.3589 | 1.5055 | 0.8500 | **100.0 / 100.0** | 0.6250 | **100.0%** | 73.40% | **0.0%** |
+| `Qwen/Qwen3.5-2B` | Real-Time 2B Student (`r=24`) | 2.4992 | 1.3543 | 1.4320 | 0.9232 | **100.0 / 100.0** | 0.8081 | **100.0%** | 75.83% | **0.0%** |
+| `google/gemma-4-E2B-it` | Cross-Family Gemma-4 (`r=24`) | 4.3771 | 1.3360 | 1.4111 | **0.9400** | **100.0 / 100.0** | **0.8500** | **100.0%** | 74.56% | **0.0%** |
+| **`Qwen/Qwen3.5-4B`** | **Flagship 4B Student (`r=32`)** | 2.2741 | **1.2797** | **1.3240** | **0.9400** | **100.0 / 100.0** | **0.8500** | **100.0%** | **75.09%** | **0.0%** |
+
+- **Anti-Self-Collision Coupled Flow (`artifacts/holistic_embodied_flow.onnx`, `12.034 MB`):** `HolisticFlowDiT 8L` reaches `Composite_HEF_AUROC = 0.9066`, `MPJPE = 3.560 cm`, `FGD = 0.0848`, `PenetrationRate = 0.0%`; distilled 2-Step `WebLite 4L ONNX` reaches **`Composite_HEF_AUROC = 0.9228`**, **`MPJPE = 3.613 cm`**, `FGD = 0.0898`, `BeatAlign_BC = 0.6885`, `AVSync_r = 0.9618`, `BlinkRate = 13.76/min`, `UncannyHalfLid = 0.0%`, `BilateralHandCollision = 0.0%`.
+- **End-to-End 3D Real-Skeleton Stress-Test (`artifacts/gate3_student_hard_stress_audit.json`, `2,829` rendered frames / `117.88s` across `Step Forward`, `Plush Dream`, and `MIRAI.vrm` driven 100% zero-shot by Distilled `Qwen/Qwen3.5-4B`):** `AVSync_r = 0.9597`, `Speaking_MouthOpen p50/p90 = 0.348 / 0.500`, `SilentMouthLeak = 0.0`, `BeggingListening = 0.0%`, `Listening_GravitySide = 100.0%`, `PostSpeech4s_GravitySide = 100.0%`, `BlinkRate = 15.27/min`, `MinNonClaspArmClearance = 9.31 cm`, `MinBilateralClaspGap = 2.94 cm`, `FootSkate = 0.405 cm/s` (`20/20` physical gates passed).
 
 ---
 

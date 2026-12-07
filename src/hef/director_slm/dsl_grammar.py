@@ -274,6 +274,8 @@ def validate_hef_plan_kinematics(plan: HefTurnPlan, check_restraint: bool = True
             violations.append(f"beat_{i}_left_chicken_wing_elbow")
         if b.r_zone in LOW_TUCKED_ZONES and b.r_elbow in ("flared_out", "raised_side"):
             violations.append(f"beat_{i}_right_chicken_wing_elbow")
+        if (b.l_zone, b.r_zone) in {("chest_heart", "chest_heart"), ("chin_think", "chin_think")}:
+            violations.append(f"beat_{i}_bilateral_centerline_hand_collision")
 
     if check_restraint and len(plan.beats) >= 2:
         restraint = compute_plan_restraint_ratio(plan)
@@ -457,6 +459,12 @@ def compile_hef_plan_to_sem_cond_30hz(plan: HefTurnPlan, fps: int = 30) -> np.nd
         else:
             la = resolve_bio_ik_arm_anchor("L", b.l_zone, b.l_elbow, b.l_palm, b.l_finger)
             ra = resolve_bio_ik_arm_anchor("R", b.r_zone, b.r_elbow, b.r_palm, b.r_finger)
+            if (b.l_zone, b.r_zone) in {("chest_heart", "chest_heart"), ("chin_think", "chin_think")}:
+                # Automatic sagittal Z-depth + vertical Y layering so crossing hands never occupy one 3D point
+                la = dict(la)
+                ra = dict(ra)
+                la["wr_rel"] = (la["wr_rel"] + np.asarray([0.0, -0.04, -0.01], dtype=np.float32)).astype(np.float32)
+                ra["wr_rel"] = (ra["wr_rel"] + np.asarray([0.0, 0.05, 0.09], dtype=np.float32)).astype(np.float32)
         beat_Windows.append((acc_t, acc_t + d_s, b, la, ra))
         acc_t += d_s
 

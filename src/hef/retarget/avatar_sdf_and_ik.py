@@ -122,11 +122,20 @@ def evaluate_surface_sdf_penetration(
     pen_rate = float(np.mean(pen_frames))
     mean_depth_mm = float(np.concatenate(all_pen_depths).mean() * 1000.0) if all_pen_depths else 0.0
     max_depth_mm = float(worst_depth_per_frame.max() * 1000.0) if n_frames > 0 else 0.0
+
+    l_arm_pts = pts[:, [8, 9, 25, 27, 28, 30, 34, 36], :]
+    r_arm_pts = pts[:, [12, 13, 40, 42, 43, 45, 49, 51], :]
+    arm_pair_dists = np.linalg.norm(l_arm_pts[:, :, None, :] - r_arm_pts[:, None, :, :], axis=-1)
+    min_arm_per_frame = arm_pair_dists.min(axis=(-2, -1)) if n_frames > 0 else np.asarray([0.10], dtype=np.float32)
+    hand_coll_rate = float(np.mean(min_arm_per_frame < 0.045))
+
     return {
         "penetration_rate_pct": pen_rate * 100.0,
         "penetration_depth_mm": mean_depth_mm,
         "max_penetration_mm": max_depth_mm,
-        "non_penetration_score": float(np.clip(1.0 - pen_rate, 0.0, 1.0)),
+        "min_hand_to_hand_cm": float(min_arm_per_frame.min() * 100.0),
+        "bilateral_hand_collision_pct": hand_coll_rate * 100.0,
+        "non_penetration_score": float(np.clip(1.0 - max(pen_rate, hand_coll_rate), 0.0, 1.0)),
     }
 
 
@@ -225,6 +234,31 @@ def _solve_batched_arm_sdf_clearance(
                 adjusted[:, :, u_idx, 1] -= abd_sign * delta * 0.35
                 # Preserve inward swan-neck palm orientation when arm abducts outward
                 adjusted[:, :, w_idx, 2] -= abd_sign * delta * 0.30
+
+        # Bilateral Left-vs-Right arm/hand non-penetration repulsion & sagittal Z-depth layering
+        l_pts = pos[:, :, l_q_indices, :]
+        r_pts = pos[:, :, r_q_indices, :]
+        pair_d = np.linalg.norm(l_pts[:, :, :, None, :] - r_pts[:, :, None, :, :], axis=-1)
+        min_lr_d = pair_d.min(axis=(-2, -1))  # [B, T]
+        if np.any(min_lr_d < 0.058):
+            any_viol = True
+            lr_pen = np.clip((0.062 - min_lr_d) / 0.14, 0.0, 0.45)
+            if T >= 5:
+                pad_lr = np.pad(lr_pen, ((0, 0), (2, 2)), mode="edge")
+                lr_pen = (
+                    0.15 * pad_lr[:, :-4]
+                    + 0.22 * pad_lr[:, 1:-3]
+                    + 0.26 * pad_lr[:, 2:-2]
+                    + 0.22 * pad_lr[:, 3:-1]
+                    + 0.15 * pad_lr[:, 4:]
+                )
+            # Outward abduction + asymmetric sagittal depth layering (Right forward/outer, Left inner/lower)
+            adjusted[:, :, 7, 2] += lr_pen * 0.55
+            adjusted[:, :, 11, 2] -= lr_pen * 0.55
+            adjusted[:, :, 11, 1] += lr_pen * 0.38
+            adjusted[:, :, 7, 1] += lr_pen * 0.18
+            adjusted[:, :, 9, 2] -= lr_pen * 0.18
+            adjusted[:, :, 13, 2] += lr_pen * 0.18
         if not any_viol:
             break
     return adjusted

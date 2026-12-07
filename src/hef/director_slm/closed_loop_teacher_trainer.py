@@ -53,6 +53,7 @@ CLOSED_LOOP_SYSTEM_PROMPT = (
     "(default non-gesturing arms to relaxed_side:natural_drape:inward_body hanging naturally down by the sides; "
     "use varied asymmetric single-hand gestures on focal clauses and settle back toward relaxed_side; "
     "NEVER hold both palms up_supinated like begging, NEVER repeat identical (L,R) zones on consecutive beats, "
+    "NEVER collide both hands on chest_heart or chin_think simultaneously (use chest_clasp:each_other or asymmetric single-hand heart), "
     "strictly inward_body palms on self-contact, open_sparkle eyelids on smiles).\n"
     "Format:\n"
     "MOOD=<mood> ENERGY=<0.25..0.90>\n"
@@ -387,6 +388,7 @@ def evaluate_closed_loop_teacher_with_flow(
         "LLM_Gate_Pass": len(llm_gate_failures) == 0,
         "LLM_Gate_Failures": llm_gate_failures,
         "Sample_Plans": parsed_plans[:8],
+        "All_Parsed_Plans": parsed_plans,
     }
 
 

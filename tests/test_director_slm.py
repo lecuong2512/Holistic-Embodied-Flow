@@ -52,6 +52,25 @@ def test_hef_dsl_roundtrip_and_30hz_sem_conditioning():
     assert sem_30hz.shape == (66, 32)
     assert np.isfinite(sem_30hz).all()
 
+    colliding_plan = HefTurnPlan(
+        mood="cheerful_joy",
+        energy=0.80,
+        beats=[
+            HefBeatDirective(
+                speaker="ai",
+                dur_sec=2.0,
+                l_zone="chest_heart",
+                l_palm="inward_body",
+                r_zone="chest_heart",
+                r_palm="inward_body",
+                lid_mode="open_sparkle",
+            )
+        ],
+    )
+    ok_coll, errs_coll = validate_hef_plan_kinematics(colliding_plan, check_restraint=False)
+    assert ok_coll is False
+    assert "beat_0_bilateral_centerline_hand_collision" in errs_coll
+
 
 def test_kinematic_dpo_pair_and_zero_prompt_overlap_across_splits():
     chosen, rejected = build_kinematic_dpo_pair(
