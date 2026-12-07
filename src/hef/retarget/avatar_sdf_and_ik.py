@@ -159,11 +159,12 @@ def _critically_damped_filter_batched(seq_bxtxd: np.ndarray, omega_per_dim: np.n
 
 
 def _build_5tier_joint_omegas() -> np.ndarray:
-    om = np.full((52, 3), 34.0, dtype=np.float32)
-    om[0:6] = 28.0      # Tier 1 Spine/Head smooth core inertia
-    om[[8, 12]] = 36.0  # Tier 3 Forearm responsive stroke
-    om[[9, 13]] = 26.0  # Tier 4 Swan-neck wrist smooth C2 damping
-    om[22:52] = 40.0    # Tier 5 Crisp 30-finger articulation
+    """Human biomechanical 5-tier bandwidths matching pre-Colab `unifiedGlbPhysicsSolver.ts` (`12..18 rad/s`)."""
+    om = np.full((52, 3), 15.5, dtype=np.float32)
+    om[0:6] = 13.5      # Tier 1 Spine/Head smooth core inertia
+    om[[8, 12]] = 14.5  # Tier 3 Forearm responsive stroke
+    om[[9, 13]] = 12.0  # Tier 4 Swan-neck wrist smooth C2 damping
+    om[22:52] = 17.5    # Tier 5 Crisp 30-finger articulation
     return om.reshape(-1)
 
 
@@ -252,7 +253,8 @@ def _apply_batched_bimodal_eyelid_filter(face_bxtx52: np.ndarray, fps: float = 3
             pad_c = np.pad(col, ((0, 0), (4, 4)), mode="edge")
             min_before = np.minimum.reduce([pad_c[:, 4 - k : 4 - k + T] for k in range(1, 5)])
             min_after = np.minimum.reduce([pad_c[:, 4 + k : 4 + k + T] for k in range(1, 5)])
-            blink_apex = (col >= 0.76) & (min_before < 0.20) & (min_after < 0.20)
+            # Any rapid <133ms transient spike (`>= 0.42` flanked by `< 0.16` open baseline) is a true physiological blink!
+            blink_apex = (col >= 0.42) & (min_before < 0.16) & (min_after < 0.16)
             pad_b = np.pad(blink_apex, ((0, 0), (1, 1)), constant_values=False)
             near_blink = pad_b[:, :-2] | pad_b[:, 1:-1] | pad_b[:, 2:]
             col = np.where(blink_apex, 0.98, col)
@@ -310,17 +312,29 @@ def apply_hef_post_filter(
 
     # Planted foot-ankle micro-jitter stabilization (only damps high-freq ankle/toe chatter during strong stance)
     foot_prob = np.clip(batch_arr[:, :, ROT6D_DIM + 4 : BODY_DIM], 0.0, 1.0)
-    stance_w = (foot_prob.mean(axis=-1, keepdims=True) > 0.72).astype(np.float32)[..., None]  # [B, T, 1, 1]
-    ankle_idx = [16, 17, 20, 21]
+    stance_w = (foot_prob.mean(axis=-1, keepdims=True) > 0.55).astype(np.float32)[..., None]  # [B, T, 1, 1]
+    ankle_idx = [14, 15, 16, 17, 18, 19, 20, 21]
     med_ankles = _critically_damped_filter_batched(
-        eul_clear[:, :, ankle_idx, :].reshape(B, T, 12),
-        np.full(12, 14.0, dtype=np.float32),
+        eul_clear[:, :, ankle_idx, :].reshape(B, T, 24),
+        np.full(24, 7.5, dtype=np.float32),
         fps=fps,
-    ).reshape(B, T, 4, 3)
-    eul_clear[:, :, ankle_idx, :] = eul_clear[:, :, ankle_idx, :] * (1.0 - 0.65 * stance_w) + med_ankles * (0.65 * stance_w)
+    ).reshape(B, T, 8, 3)
+    eul_clear[:, :, ankle_idx, :] = eul_clear[:, :, ankle_idx, :] * (1.0 - 0.82 * stance_w) + med_ankles * (0.82 * stance_w)
 
     with torch.no_grad():
-        r6_clean = intrinsic_xyz_rad_to_rot6d(torch.from_numpy(eul_clear).to(fk_dev)).reshape(B, T, ROT6D_DIM).cpu().numpy()
+        r6_clean_t = intrinsic_xyz_rad_to_rot6d(torch.from_numpy(eul_clear).to(fk_dev)).reshape(B, T, ROT6D_DIM)
+        fk_clean_pos = fk_mod(r6_clean_t)["positions"].cpu().numpy()
+        r6_clean = r6_clean_t.cpu().numpy()
+
+    # World-space ground-locked stance compensation (matching pre-Colab `0.00 mm` slip contrapposto lock!)
+    if T >= 2:
+        fk_foot_d = np.diff(fk_clean_pos[:, :, [16, 17, 20, 21], :], axis=1)  # [B, T-1, 4, 3]
+        c_w = (foot_prob[:, 1:, :] > 0.35).astype(np.float32)[..., None]        # [B, T-1, 4, 1]
+        has_stance = (c_w.sum(axis=2) > 0.5).astype(np.float32)                # [B, T-1, 1]
+        c_sum = np.maximum(1e-4, c_w.sum(axis=2))
+        stance_root_d = -(fk_foot_d * c_w).sum(axis=2) / c_sum
+        raw_root_d = batch_arr[:, 1:, ROT6D_DIM : ROT6D_DIM + 3]
+        batch_arr[:, 1:, ROT6D_DIM : ROT6D_DIM + 3] = raw_root_d * (1.0 - has_stance) + stance_root_d * has_stance
 
     batch_arr[:, :, :ROT6D_DIM] = r6_clean
     batch_arr[:, :, ROT6D_DIM + 4 : BODY_DIM] = foot_prob

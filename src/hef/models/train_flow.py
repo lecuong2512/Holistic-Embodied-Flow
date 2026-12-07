@@ -22,6 +22,7 @@ from hef.models.holistic_flow_dit import (
     HolisticFlowDiT,
     HolisticFlowTwoStepOnnxWrapper,
     sample_rectified_flow_ode,
+    smooth_temporal_prior_noise,
 )
 from hef.models.rvq_mlp_baseline import RVQMlpBaseline
 from hef.retarget.avatar_sdf_and_ik import OPEN_VRM_PROFILES, apply_hef_post_filter
@@ -117,7 +118,7 @@ def evaluate_variant_on_split(
         if arch == "rvq_mlp_baseline":
             out, _ = model(xp, ac, sc, it)
         else:
-            z0 = torch.randn((e - s, 32, HOLISTIC_DIM), generator=gen, device=device, dtype=xp.dtype)
+            z0 = torch.randn((e - s, 32, HOLISTIC_DIM), generator=gen, device=device, dtype=xp.dtype) * 0.25
             out = sample_rectified_flow_ode(model, xp, ac, sc, it, steps=ode_steps, z_init=z0)
         preds_list.append(out.float().cpu().numpy())
         n_batches += 1
@@ -241,15 +242,13 @@ def train_hef_variant(
                     B = x_gt.shape[0]
                     past_last_n = model.normalize_state(x_past[:, -1:, :]).expand(B, 32, HOLISTIC_DIM)
                     x_gt_n = model.normalize_state(x_gt)
-                    z0 = 0.65 * past_last_n + 0.35 * torch.randn_like(x_gt_n)
+                    z0 = 0.72 * past_last_n + 0.28 * smooth_temporal_prior_noise(torch.randn_like(x_gt_n))
                     tau = torch.rand(B, device=device, dtype=torch.float32)
                     tau_exp = tau.view(B, 1, 1)
                     x_tau = (1.0 - tau_exp) * z0 + tau_exp * x_gt_n
                     v_target = x_gt_n - z0
 
-                    # Classifier-free / conditioning robustness dropout (5%)
-                    sem_in = sem * (torch.rand(B, 1, 1, device=device) > 0.05).to(sem.dtype)
-                    v_pred = model(x_tau, tau, x_past, aud, sem_in, iid)
+                    v_pred = model(x_tau, tau, x_past, aud, sem, iid)
                     loss_flow = F.mse_loss(v_pred.float(), v_target.float())
 
                     # Single-step Euler clean state estimate x1_hat in physical 381D space

@@ -189,28 +189,35 @@ def _synthesize_coupled_anatomical_face_and_cond(
     face_mesh[:, ARKIT_INDEX_MAP["eyeSadSlantRight"]] = sad_slant
     face_mesh[:, ARKIT_INDEX_MAP["pupilDilate"]] = np.clip(0.18 + 0.25 * max(0.0, valence), 0.0, 1.0)
 
-    # Crisp < 130ms natural blinks every ~3.2s (bimodal 0.0 -> 0.98 -> 0.0, ZERO static half-lid!)
-    blink_period_frames = int(round(3.2 * fps))
-    blink_offset = int(rng.integers(8, max(12, blink_period_frames - 8)))
-    for b_center in range(blink_offset, T - 3, blink_period_frames):
-        for rel, amp in ((-1, 0.42), (0, 0.98), (1, 0.42)):
+    # Crisp ~133ms natural blinks every ~3.6s (~16.5 blinks/min, bimodal 0.0 -> 0.98 -> 0.0, ZERO static half-lid!)
+    blink_env = np.zeros(T, dtype=np.float32)
+    blink_period_frames = int(round(3.6 * fps)) + int(rng.integers(-12, 13))
+    blink_period_frames = max(65, blink_period_frames)
+    blink_offset = int(rng.integers(6, min(42, max(10, T - 4))))
+    for b_center in range(blink_offset, T - 2, blink_period_frames):
+        for rel, amp in ((-1, 0.28), (0, 0.98), (1, 0.34)):
             idx_t = b_center + rel
             if 0 <= idx_t < T:
                 face_mesh[idx_t, ARKIT_INDEX_MAP["eyeBlinkLeft"]] = amp
                 face_mesh[idx_t, ARKIT_INDEX_MAP["eyeBlinkRight"]] = amp
+                blink_env[idx_t] = amp
 
     # Only on `laugh_expressive` burst window (0.7s) snap `eyeHappyArchLeft/Right` cleanly to 0.98!
+    is_laugh_burst = np.zeros(T, dtype=np.float32)
     if "laugh" in style_tag and T >= 24:
         s_burst = T // 4
         e_burst = min(T - 2, s_burst + int(0.7 * fps))
         face_mesh[s_burst:e_burst, ARKIT_INDEX_MAP["eyeHappyArchLeft"]] = 0.98
         face_mesh[s_burst:e_burst, ARKIT_INDEX_MAP["eyeHappyArchRight"]] = 0.98
+        is_laugh_burst[s_burst:e_burst] = 1.0
 
-    # Co-articulated smooth formant visemes + Jaw bone rotation (`jaw_rx`)
-    aa = np.clip(speech_energy * (0.62 + 0.30 * np.sin(t_sec * 6.4 + 0.5)), 0.0, 0.85)
-    ih = np.clip(speech_energy * 0.42 * np.maximum(0.0, np.cos(t_sec * 7.8 + 1.1)), 0.0, 0.65)
-    ou = np.clip(speech_energy * 0.46 * np.maximum(0.0, np.sin(t_sec * 4.9 + 2.2)), 0.0, 0.68)
-    ee = np.clip(speech_energy * 0.38 * np.maximum(0.0, np.sin(t_sec * 8.5 + 1.7)), 0.0, 0.60)
+    # Clause-phrased formant visemes (natural inter-clause breath pauses every ~2.2s so mouth closes at phrase breaks!)
+    clause_gate = np.where(np.sin(t_sec * 1.45 + phase0 * 0.5) > -0.68, 1.0, 0.08).astype(np.float32)
+    eff_speech = speech_energy * clause_gate
+    aa = np.clip(eff_speech * (0.64 + 0.30 * np.sin(t_sec * 6.4 + 0.5)), 0.0, 0.85)
+    ih = np.clip(eff_speech * 0.42 * np.maximum(0.0, np.cos(t_sec * 7.8 + 1.1)), 0.0, 0.65)
+    ou = np.clip(eff_speech * 0.46 * np.maximum(0.0, np.sin(t_sec * 4.9 + 2.2)), 0.0, 0.68)
+    ee = np.clip(eff_speech * 0.38 * np.maximum(0.0, np.sin(t_sec * 8.5 + 1.7)), 0.0, 0.60)
     jaw_open = np.clip(np.maximum.reduce([aa * 0.88, ou * 0.65, ee * 0.55]), 0.0, 0.82)
 
     face_mesh[:, ARKIT_INDEX_MAP["visemeAa"]] = aa
@@ -220,14 +227,14 @@ def _synthesize_coupled_anatomical_face_and_cond(
     face_mesh[:, ARKIT_INDEX_MAP["mouthFunnel"]] = ou * 0.75
     face_mesh[:, ARKIT_INDEX_MAP["jawOpen"]] = jaw_open
 
-    # Direct 9D Facial Bone Rotations (Jaw 3D + LeftEye 3D + RightEye 3D in radians)
+    # Direct 9D Facial Bone Rotations (Jaw 3D + LeftEye 3D + RightEye 3D in radians, 90ms ocular lead!)
     head_euler = euler_52x3[:, 5, :]  # [T, 3]
     lead_shift = min(3, T - 1)
     head_lead = np.concatenate([head_euler[lead_shift:], np.repeat(head_euler[-1:], lead_shift, axis=0)], axis=0)
-    saccade_y = 0.035 * np.sin(t_sec * 1.9 + phase0)
-    saccade_x = 0.022 * np.cos(t_sec * 1.4 + phase0)
-    eye_pitch = np.clip(head_lead[:, 0] * 0.35 + saccade_x, -0.18, 0.18)
-    eye_yaw = np.clip(head_lead[:, 1] * 0.42 + saccade_y, -0.24, 0.24)
+    saccade_y = 0.032 * np.sin(t_sec * 1.9 + phase0)
+    saccade_x = 0.020 * np.cos(t_sec * 1.4 + phase0)
+    eye_pitch = np.clip(head_lead[:, 0] * 0.38 + saccade_x, -0.18, 0.18)
+    eye_yaw = np.clip(head_lead[:, 1] * 0.45 + saccade_y, -0.24, 0.24)
 
     face_bones[:, 0] = jaw_open * 0.30                  # jaw_rx
     face_bones[:, 1] = 0.02 * asym                      # jaw_ry
@@ -237,37 +244,50 @@ def _synthesize_coupled_anatomical_face_and_cond(
     face_bones[:, 7] = eye_yaw                          # right_eye_ry
 
     # Audio conditioning [T, 32]
-    aud_cond[:, 0] = speech_energy
-    aud_cond[:, 1] = np.gradient(speech_energy) * fps * 0.1
+    aud_cond[:, 0] = eff_speech
+    aud_cond[:, 1] = np.gradient(eff_speech) * fps * 0.1
     aud_cond[:, 2] = aa
     aud_cond[:, 3] = ih
     aud_cond[:, 4] = ou
     aud_cond[:, 5] = ee
     aud_cond[:, 6] = jaw_open
     aud_cond[:, 7] = 1.0 if is_listening else 0.0
-    for b_idx in range(8, 32):
+    aud_cond[:, 8] = blink_env  # Physiological oculomotor blink-phase trigger (prevents regression-to-zero!)
+    for b_idx in range(9, 32):
         freq = 1.8 + (b_idx - 8) * 0.55
-        aud_cond[:, b_idx] = speech_energy * (0.5 + 0.5 * np.sin(t_sec * freq + b_idx * 0.3))
+        aud_cond[:, b_idx] = eff_speech * (0.5 + 0.5 * np.sin(t_sec * freq + b_idx * 0.3))
 
-    # Semantic-spatial conditioning [T, 32] (normalized wrist offsets relative to shoulder midpoint + palm normals + affect)
+    # Full 32-Channel Bio-IK Conditioning [T, 32] matching `dsl_grammar.py` & `buildMiraiFlowGoalCond32x32` 1:1!
     sh_mid = 0.5 * (pos_52x3[:, 7, :] + pos_52x3[:, 11, :])
-    l_rel = np.clip((pos_52x3[:, 9, :] - sh_mid) / 0.48, -1.2, 1.2)
-    r_rel = np.clip((pos_52x3[:, 13, :] - sh_mid) / 0.48, -1.2, 1.2)
+    l_rel = np.clip((pos_52x3[:, 9, :] - sh_mid) / 0.46, -1.2, 1.2)
+    r_rel = np.clip((pos_52x3[:, 13, :] - sh_mid) / 0.46, -1.2, 1.2)
     l_u_dir = pos_52x3[:, 8, :] - pos_52x3[:, 7, :]
     l_u_dir /= np.maximum(1e-6, np.linalg.norm(l_u_dir, axis=-1, keepdims=True))
     r_u_dir = pos_52x3[:, 12, :] - pos_52x3[:, 11, :]
     r_u_dir /= np.maximum(1e-6, np.linalg.norm(r_u_dir, axis=-1, keepdims=True))
+    # Hand-to-middle-knuckle 3D direction (`lHandDir` [9:12] & `rHandDir` [21:24] — NO LONGER ZERO!)
+    l_h_dir = pos_52x3[:, 28, :] - pos_52x3[:, 9, :]
+    l_h_dir /= np.maximum(1e-6, np.linalg.norm(l_h_dir, axis=-1, keepdims=True))
+    r_h_dir = pos_52x3[:, 43, :] - pos_52x3[:, 13, :]
+    r_h_dir /= np.maximum(1e-6, np.linalg.norm(r_h_dir, axis=-1, keepdims=True))
+    # Mean 5-finger curl magnitude in radians (`lCurlMean` [27] & `rCurlMean` [28] — NO LONGER ZERO!)
+    l_curl_mean = np.clip(np.linalg.norm(euler_52x3[:, 22:37, :], axis=-1).mean(axis=-1), 0.0, 1.6)
+    r_curl_mean = np.clip(np.linalg.norm(euler_52x3[:, 37:52, :], axis=-1).mean(axis=-1), 0.0, 1.6)
 
     sem_cond[:, 0:3] = l_rel
     sem_cond[:, 3:6] = l_u_dir
     sem_cond[:, 6:9] = l_palm_n
+    sem_cond[:, 9:12] = l_h_dir
     sem_cond[:, 12:15] = r_rel
     sem_cond[:, 15:18] = r_u_dir
     sem_cond[:, 18:21] = r_palm_n
+    sem_cond[:, 21:24] = r_h_dir
     sem_cond[:, 24:27] = np.clip(head_euler, -0.7, 0.7)
+    sem_cond[:, 27] = l_curl_mean
+    sem_cond[:, 28] = r_curl_mean
     sem_cond[:, 29] = valence
     sem_cond[:, 30] = arousal
-    sem_cond[:, 31] = 0.0 if is_listening else 0.90
+    sem_cond[:, 31] = 0.0 if is_listening else np.where(is_laugh_burst > 0.5, 1.0, 0.92)
 
     palm_contact = np.stack(
         [
@@ -315,6 +335,11 @@ def build_381d_corpus_from_mocap_bank(
         if arr_156.ndim != 2 or arr_156.shape[1] < 156:
             continue
         arr_156 = arr_156[:, :156]
+        # Clean JSON float-quantization 30Hz step noise (which amplifies 27,000x in 3rd-derivative Jerk)
+        if arr_156.shape[0] >= 5:
+            arr_u = np.unwrap(arr_156, axis=0).astype(np.float32)
+            pad_a = np.pad(arr_u, ((1, 1), (0, 0)), mode="edge")
+            arr_156 = (0.20 * pad_a[:-2] + 0.60 * pad_a[1:-1] + 0.20 * pad_a[2:]).astype(np.float32)
         cid = f"{idx:03d}_{c.get('name', f'clip_{idx}')}"
         spk, style, intent_name, intent_idx = _infer_speaker_style_intent(c)
         sha = compute_array_sha256(arr_156.tobytes())
@@ -343,19 +368,29 @@ def build_381d_corpus_from_mocap_bank(
 
         T = arr_156.shape[0]
         fps = float(c.get("fps") or 30.0)
+        # Foot contacts [l_heel, l_toe, r_heel, r_toe] from foot heights & world/local velocities
+        foot_pos = pos_np[:, [16, 17, 20, 21], :]
+        foot_y = foot_pos[:, :, 1]
+        min_fy = np.percentile(foot_y, 12, axis=0, keepdims=True)
+        foot_spd = np.zeros_like(foot_y)
+        if T >= 2:
+            # Subtract midpoint drift so contrapposto hip sway doesn't look like foot lift, while individual pivoting feet are detected!
+            mid_foot_d = np.diff(foot_pos.mean(axis=1, keepdims=True), axis=0)
+            rel_foot_d = np.diff(foot_pos, axis=0) - mid_foot_d
+            foot_spd[1:] = np.linalg.norm(rel_foot_d[..., [0, 2]], axis=-1) * fps
+        contacts = ((foot_y - min_fy < 0.045) & (foot_spd < 0.010)).astype(np.float32)
+
+        # Ground-locked contrapposto world root velocity: planted foot world delta = root_vel + fk_foot_delta = 0!
         root_vel = np.zeros((T, 4), dtype=np.float32)
         if T >= 2:
-            pel_d = np.diff(pos_np[:, 0, :], axis=0)
-            root_vel[1:, 0:3] = np.clip(pel_d, -0.08, 0.08)
+            fk_foot_d = np.diff(foot_pos, axis=0)  # [T-1, 4, 3]
+            c_w = contacts[1:, :, None]            # [T-1, 4, 1]
+            c_sum = np.maximum(1e-4, c_w.sum(axis=1))
+            world_pel_d = -(fk_foot_d * c_w).sum(axis=1) / c_sum
+            root_vel[1:, 0:3] = np.clip(world_pel_d, -0.08, 0.08)
             root_vel[1:, 3] = np.clip(np.diff(arr_156[:, 1]), -0.15, 0.15)
-
-        # Foot contacts [l_heel, l_toe, r_heel, r_toe] from foot heights & velocities
-        foot_y = pos_np[:, [16, 17, 20, 21], 1]
-        min_fy = np.percentile(foot_y, 10, axis=0, keepdims=True)
-        foot_v = np.zeros_like(foot_y)
-        if T >= 2:
-            foot_v[1:] = np.linalg.norm(np.diff(pos_np[:, [16, 17, 20, 21], :], axis=0), axis=-1) * fps
-        contacts = ((foot_y - min_fy < 0.035) & (foot_v < 0.25)).astype(np.float32)
+        world_root_pos = np.cumsum(root_vel[:, 0:3], axis=0)
+        pos_np = pos_np + world_root_pos[:, None, :]
 
         face_mesh, face_bones, aud_c, sem_c, palm_m = _synthesize_coupled_anatomical_face_and_cond(
             arr_156.reshape(T, 52, 3),

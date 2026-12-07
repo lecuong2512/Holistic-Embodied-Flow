@@ -220,6 +220,17 @@ class HolisticFlowDiT(nn.Module):
         return torch.cat([v_body, v_face], dim=-1)
 
 
+def smooth_temporal_prior_noise(eps: torch.Tensor) -> torch.Tensor:
+    """
+    Applies a variance-preserving 5-tap binomial filter `[1, 4, 6, 4, 1]` along the temporal axis `T`
+    so flow ODE trajectories remain C2-smooth in time without 15Hz frame-to-frame white static!
+    (`norm = sqrt(1+16+36+16+1) = sqrt(70) = 8.366600265`)
+    """
+    p = F.pad(eps.transpose(1, 2), (2, 2), mode="replicate").transpose(1, 2)
+    sm = p[:, 0:-4, :] + 4.0 * p[:, 1:-3, :] + 6.0 * p[:, 2:-2, :] + 4.0 * p[:, 3:-1, :] + p[:, 4:, :]
+    return sm * (1.0 / 8.366600265340756)
+
+
 def sample_rectified_flow_ode(
     model: HolisticFlowDiT,
     x_past: torch.Tensor,
@@ -229,12 +240,12 @@ def sample_rectified_flow_ode(
     steps: int = 2,
     z_init: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    """Integrates `dx_norm/dtau = v_theta(x_norm, tau)` from `tau=0` (N(0,I)) to `tau=1` and denormalizes."""
+    """Integrates `dx_norm/dtau = v_theta(x_norm, tau)` from `tau=0` to `tau=1` with smooth temporal prior."""
     B = x_past.shape[0]
-    # Warm-prior residual noise initialization anchored softly around last past normalized frame (`0.55 * past + 0.45 * N(0,I)`)
     past_last_n = model.normalize_state(x_past[:, -1:, :]).expand(B, 32, HOLISTIC_DIM)
-    eps = z_init.clone() if z_init is not None else torch.randn(B, 32, HOLISTIC_DIM, device=x_past.device, dtype=x_past.dtype)
-    x = 0.65 * past_last_n + 0.35 * eps
+    raw_eps = z_init.clone() if z_init is not None else torch.randn(B, 32, HOLISTIC_DIM, device=x_past.device, dtype=x_past.dtype)
+    eps = smooth_temporal_prior_noise(raw_eps)
+    x = 0.72 * past_last_n + 0.28 * eps
     dt = 1.0 / max(1, steps)
     for s in range(max(1, steps)):
         tau = torch.full((B,), s * dt, device=x.device, dtype=x.dtype)
@@ -260,7 +271,7 @@ class HolisticFlowTwoStepOnnxWrapper(nn.Module):
     ) -> torch.Tensor:
         b = z_noise.shape[0]
         past_last_n = self.flow_model.normalize_state(x_past[:, -1:, :]).expand(b, 32, HOLISTIC_DIM)
-        x0 = 0.65 * past_last_n + 0.35 * z_noise
+        x0 = 0.72 * past_last_n + 0.28 * smooth_temporal_prior_noise(z_noise)
         tau0 = torch.zeros(b, device=z_noise.device, dtype=z_noise.dtype)
         v0 = self.flow_model(x0, tau0, x_past, audio_cond, sem_cond, intent_id)
         x_mid = x0 + 0.5 * v0

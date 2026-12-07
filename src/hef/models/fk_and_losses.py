@@ -176,9 +176,15 @@ def compute_holistic_geometric_losses(
     targ_face_bones = target_381d[..., BODY_DIM + FACE_MESH_DIM :]
 
     loss_rot6d = F.smooth_l1_loss(pred_r6, targ_r6, beta=0.04)
-    loss_root = F.smooth_l1_loss(pred_root, targ_root, beta=0.02)
+    pred_rpos = torch.cumsum(pred_root[..., :3], dim=-2)
+    targ_rpos = torch.cumsum(targ_root[..., :3], dim=-2)
+    loss_root = F.smooth_l1_loss(pred_root, targ_root, beta=0.02) + 2.5 * F.smooth_l1_loss(pred_rpos, targ_rpos, beta=0.02)
     loss_contact = F.smooth_l1_loss(pred_foot_prob, targ_foot, beta=0.04)
-    loss_face_mesh = F.smooth_l1_loss(pred_face_mesh, targ_face_mesh, beta=0.03)
+    # Up-weight sparse spontaneous blinks (12, 13) & lip visemes (28, 46..50) so blinks never regress to 0!
+    face_w = pred_face_mesh.new_ones(FACE_MESH_DIM)
+    face_w[[12, 13]] = 4.5
+    face_w[[28, 46, 47, 48, 49, 50]] = 1.8
+    loss_face_mesh = (F.smooth_l1_loss(pred_face_mesh, targ_face_mesh, beta=0.025, reduction="none") * face_w).mean()
     loss_face_bones = F.smooth_l1_loss(pred_face_bones, targ_face_bones, beta=0.02)
 
     zero = pred_381d.new_zeros(())
@@ -204,7 +210,9 @@ def compute_holistic_geometric_losses(
     joint_weights = p_pos.new_ones(52)
     joint_weights[[5, 8, 9, 12, 13]] = 2.4
     joint_weights[22:] = 1.5
-    loss_fk = (((p_pos - t_pos).abs().mean(dim=-1)) * joint_weights).mean()
+    loss_fk_rel = (((p_pos - t_pos).abs().mean(dim=-1)) * joint_weights).mean()
+    loss_fk_glb = ((p_pos + pred_rpos.unsqueeze(-2)) - (t_pos + targ_rpos.unsqueeze(-2))).abs().mean()
+    loss_fk = loss_fk_rel + 0.85 * loss_fk_glb
 
     if p_pos.shape[-3] >= 3:
         p_vel = (p_pos[..., 1:, :, :] - p_pos[..., :-1, :, :]) * fps
@@ -213,13 +221,21 @@ def compute_holistic_geometric_losses(
         t_acc = (t_vel[..., 1:, :, :] - t_vel[..., :-1, :, :]) * fps
         f_vel_p = (pred_face_mesh[..., 1:, :] - pred_face_mesh[..., :-1, :]) * fps
         f_vel_t = (targ_face_mesh[..., 1:, :] - targ_face_mesh[..., :-1, :]) * fps
+        if p_pos.shape[-3] >= 4:
+            p_jrk = (p_acc[..., 1:, [5, 7, 8, 9, 11, 12, 13], :] - p_acc[..., :-1, [5, 7, 8, 9, 11, 12, 13], :]) * fps
+            t_jrk = (t_acc[..., 1:, [5, 7, 8, 9, 11, 12, 13], :] - t_acc[..., :-1, [5, 7, 8, 9, 11, 12, 13], :]) * fps
+            loss_jrk = F.smooth_l1_loss(p_jrk * 0.02, t_jrk * 0.02, beta=0.15)
+        else:
+            loss_jrk = zero
         loss_vel_acc = (
             F.smooth_l1_loss(p_vel, t_vel, beta=0.08)
-            + 0.15 * F.smooth_l1_loss(p_acc, t_acc, beta=0.25)
-            + 0.35 * F.smooth_l1_loss(f_vel_p, f_vel_t, beta=0.06)
+            + 0.20 * F.smooth_l1_loss(p_acc, t_acc, beta=0.25)
+            + 0.35 * loss_jrk
+            + 0.30 * F.smooth_l1_loss(f_vel_p, f_vel_t, beta=0.06)
         )
-        # Foot skating penalty on Feet (16, 20) & Toes (17, 21) when ground-truth contact > 0.5
-        foot_vel_xz = p_vel[..., :, [16, 17, 20, 21], :][..., [0, 2]].norm(dim=-1)
+        # World-space foot skating penalty on Feet (16, 20) & Toes (17, 21) when ground-truth contact > 0.5
+        world_foot_vel = ((p_pos[..., 1:, [16, 17, 20, 21], :] - p_pos[..., :-1, [16, 17, 20, 21], :]) + pred_root[..., 1:, None, :3]) * fps
+        foot_vel_xz = world_foot_vel[..., [0, 2]].norm(dim=-1)
         contact_gt = (targ_foot[..., 1:, :] > 0.5).float()
         loss_skate = (foot_vel_xz * contact_gt).mean()
     else:
