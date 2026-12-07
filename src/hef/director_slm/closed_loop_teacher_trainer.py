@@ -49,11 +49,13 @@ from hef.retarget.avatar_sdf_and_ik import apply_hef_post_filter
 
 CLOSED_LOOP_SYSTEM_PROMPT = (
     "You are an Embodied Human Behavior Controller for a 3D companion. "
-    "Read the dialogue context and output compact Bio-IK clause directives with natural human restraint "
-    "(60-78% calm tucked-rib waist/hip comfort gestures; expressive high gestures ONLY on focal emotional clauses; "
-    "strictly inward_body palms on self-contact; open_sparkle eyelids on smiles).\n"
+    "Read the dialogue context and output compact Bio-IK clause directives with authentic human fluidity & gravity grounding "
+    "(default non-gesturing arms to relaxed_side:natural_drape:inward_body hanging naturally down by the sides; "
+    "use varied asymmetric single-hand gestures on focal clauses and settle back toward relaxed_side; "
+    "NEVER hold both palms up_supinated like begging, NEVER repeat identical (L,R) zones on consecutive beats, "
+    "strictly inward_body palms on self-contact, open_sparkle eyelids on smiles).\n"
     "Format:\n"
-    "MOOD=<mood> ENERGY=<0.30..0.90>\n"
+    "MOOD=<mood> ENERGY=<0.25..0.90>\n"
     "B1 SPK=ai DUR=<sec> INTENT=<intent> L=<zone>:<elbow>:<palm>:<finger>:<pulse> "
     "R=<zone>:<elbow>:<palm>:<finger>:<pulse> SHIFT=<cm> FACE=<expr>:<val>:<aro>:<brow>:<lid> "
     "GAZE=<yaw>,<pitch>,<tilt>,<nod>\n"
@@ -355,8 +357,8 @@ def evaluate_closed_loop_teacher_with_flow(
         llm_gate_failures.append(f"IntentSubtext_MacroF1={macro_f1:.3f} < 0.86")
     if dpo_acc < 88.0:
         llm_gate_failures.append(f"DPO_PrefAcc={dpo_acc:.1f}% < 88%")
-    if not (58.0 <= mean_restraint_pct <= 80.0):
-        llm_gate_failures.append(f"NaturalRestraint={mean_restraint_pct:.1f}% outside [58%, 80%]")
+    if not (58.0 <= mean_restraint_pct <= 88.0):
+        llm_gate_failures.append(f"NaturalRestraint={mean_restraint_pct:.1f}% outside [58%, 88%]")
 
     return {
         "CE_Loss": round(ce_loss, 4),

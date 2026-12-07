@@ -239,7 +239,7 @@ def compute_plan_restraint_ratio(plan: HefTurnPlan) -> float:
     return float(restrained_w / max(1e-6, total_w))
 
 
-def validate_hef_plan_kinematics(plan: HefTurnPlan, check_restraint: bool = False) -> tuple[bool, list[str]]:
+def validate_hef_plan_kinematics(plan: HefTurnPlan, check_restraint: bool = True) -> tuple[bool, list[str]]:
     """
     Deterministic Biomechanical, Eyelid & Anti-Overacting Validator:
     1. Rejects outward flipped wrists on head/cheek/chest/hip self-contact.
@@ -271,6 +271,18 @@ def validate_hef_plan_kinematics(plan: HefTurnPlan, check_restraint: bool = Fals
         restraint = compute_plan_restraint_ratio(plan)
         if restraint < 0.35 and plan.mood not in ("cheerful_joy", "playful_tease"):
             violations.append(f"theatrical_overacting_low_restraint_{restraint:.2f}")
+        for i, b in enumerate(plan.beats):
+            if b.l_palm == "up_supinated" and b.r_palm == "up_supinated":
+                violations.append(f"beat_{i}_bilateral_supinated_begging_pose")
+            if i > 0:
+                bp = plan.beats[i - 1]
+                if (bp.l_zone, bp.r_zone) == (b.l_zone, b.r_zone) and (b.l_zone, b.r_zone) != ("relaxed_side", "relaxed_side"):
+                    violations.append(f"beat_{i}_repetitive_consecutive_arm_zones")
+        gravity_grounded_beats = sum(
+            1 for b in plan.beats if b.l_zone == "relaxed_side" or b.r_zone == "relaxed_side"
+        )
+        if gravity_grounded_beats == 0:
+            violations.append("no_gravity_relaxed_side_grounding_across_turn")
         all_frozen = all(
             b.l_zone == b.r_zone
             and b.l_pulse < 0.12
@@ -304,19 +316,19 @@ def resolve_bio_ik_arm_anchor(
     )
 
     if zone == "low_open_hip":
-        u_dir = _norm3(s * (0.24 + el_add), -0.93, 0.14)
-        f_dir = _norm3(s * 0.46, -0.54, 0.70)
-        h_dir = _norm3(s * 0.48, -0.68, 0.55)
+        u_dir = _norm3(s * (0.22 + el_add), -0.95, 0.08)
+        f_dir = _norm3(s * 0.36, -0.76, 0.54)
+        h_dir = _norm3(s * 0.34, -0.82, 0.46)
         wr_rel = 0.5 * (u_dir + f_dir)
     elif zone == "waist_center":
-        u_dir = _norm3(s * (0.28 + el_add), -0.92, -0.04)
-        f_dir = _norm3(-s * 0.48, -0.25, 0.84)
-        h_dir = _norm3(-s * 0.56, -0.34, 0.75)
+        u_dir = _norm3(s * (0.24 + el_add), -0.95, -0.02)
+        f_dir = _norm3(-s * 0.30, -0.74, 0.60)
+        h_dir = _norm3(-s * 0.36, -0.78, 0.51)
         wr_rel = 0.5 * (u_dir + f_dir)
     elif zone == "hip_front_flutter":
-        u_dir = _norm3(s * (0.30 + el_add), -0.92, 0.04)
-        f_dir = _norm3(-s * 0.52, -0.58, 0.63)
-        h_dir = _norm3(-s * 0.40, -0.72, 0.56)
+        u_dir = _norm3(s * (0.26 + el_add), -0.94, 0.04)
+        f_dir = _norm3(-s * 0.28, -0.78, 0.56)
+        h_dir = _norm3(-s * 0.26, -0.84, 0.48)
         wr_rel = 0.5 * (u_dir + f_dir)
     elif zone == "chest_heart":
         u_dir = _norm3(s * (0.32 + el_add), -0.78, 0.52)
@@ -363,27 +375,29 @@ def resolve_bio_ik_arm_anchor(
         f_dir = _norm3(-s * 0.32, 0.90, 0.30)
         h_dir = _norm3(-s * 0.18, 0.96, 0.20)
         wr_rel = np.asarray([s * 0.15, 0.17, 0.18], dtype=np.float32)
-    else:  # relaxed_side
-        u_dir = _norm3(s * 0.24, -0.96, 0.08)
-        f_dir = _norm3(s * 0.14, -0.92, 0.36)
-        h_dir = _norm3(s * 0.10, -0.95, 0.28)
+    else:  # relaxed_side (true human gravity hang alongside outer thigh)
+        u_dir = _norm3(s * 0.20, -0.978, 0.03)
+        f_dir = _norm3(s * 0.11, -0.978, 0.17)
+        h_dir = _norm3(s * 0.08, -0.982, 0.15)
         wr_rel = 0.5 * (u_dir + f_dir)
 
     if palm_facing == "outward_flipped":
         palm_n = _norm3(s * 0.92, 0.15, -0.35)
-    elif palm_facing == "inward_body" or zone in INWARD_REQUIRED_ZONES:
+    elif palm_facing == "inward_body" or zone in INWARD_REQUIRED_ZONES or zone == "relaxed_side":
         if zone in ("temple_hair_tuck", "cheek_touch"):
             palm_n = _norm3(-s * 0.90, -0.14, 0.41)
         elif zone == "hip_akimbo":
             palm_n = _norm3(-s * 0.80, -0.50, 0.32)
         elif zone == "chest_heart":
             palm_n = _norm3(-s * 0.32, -0.18, -0.93)
+        elif zone == "relaxed_side":
+            palm_n = _norm3(-s * 0.92, -0.06, 0.38)
         else:
-            palm_n = _norm3(-s * 0.78, 0.18, 0.60)
+            palm_n = _norm3(-s * 0.84, 0.08, 0.53)
     elif palm_facing == "each_other":
-        palm_n = _norm3(-s * 0.88, 0.28, 0.38)
+        palm_n = _norm3(-s * 0.90, 0.12, 0.42)
     elif palm_facing == "up_supinated":
-        palm_n = _norm3(-s * 0.56, 0.56, 0.61)
+        palm_n = _norm3(-s * 0.72, 0.30, 0.62)
     elif palm_facing == "forward_open":
         palm_n = _norm3(-s * 0.26, 0.22, 0.94)
     else:
@@ -421,69 +435,91 @@ def compile_hef_plan_to_sem_cond_30hz(plan: HefTurnPlan, fps: int = 30) -> np.nd
     total_frames = max(2, int(round(total_dur * fps)))
     raw_goal = np.zeros((total_frames, SEM_COND_DIM), dtype=np.float32)
 
-    rest_l = resolve_bio_ik_arm_anchor("L", "waist_center", "tucked_rib", "each_other", "soft_open")
-    rest_r = resolve_bio_ik_arm_anchor("R", "waist_center", "tucked_rib", "each_other", "soft_open")
+    rest_l = resolve_bio_ik_arm_anchor("L", "relaxed_side", "natural_drape", "inward_body", "soft_open")
+    rest_r = resolve_bio_ik_arm_anchor("R", "relaxed_side", "natural_drape", "inward_body", "soft_open")
 
-    cursor = 0
+    # Pre-resolve beat anchors and timing windows for C2 minimum-jerk cross-beat interpolation (zero per-beat pumping!)
+    beat_Windows: list[tuple[float, float, HefBeatSpec, dict[str, Any], dict[str, Any]]] = []
+    acc_t = 0.0
     for b in plan.beats:
-        nf = max(1, int(round(b.dur_sec * fps)))
-        end_f = min(total_frames, cursor + nf)
-        if end_f <= cursor:
-            continue
-        seg_len = end_f - cursor
-        u = np.linspace(0.0, 1.0, seg_len, dtype=np.float32)
-        stroke_env = np.maximum(0.0, np.sin(np.clip(u, 0.0, 1.0) * math.pi)) ** 0.62
+        d_s = max(0.35, float(b.dur_sec))
+        if b.speaker == "user":
+            la = rest_l
+            ra = rest_r
+        else:
+            la = resolve_bio_ik_arm_anchor("L", b.l_zone, b.l_elbow, b.l_palm, b.l_finger)
+            ra = resolve_bio_ik_arm_anchor("R", b.r_zone, b.r_elbow, b.r_palm, b.r_finger)
+        beat_Windows.append((acc_t, acc_t + d_s, b, la, ra))
+        acc_t += d_s
 
-        la = resolve_bio_ik_arm_anchor("L", b.l_zone, b.l_elbow, b.l_palm, b.l_finger)
-        ra = resolve_bio_ik_arm_anchor("R", b.r_zone, b.r_elbow, b.r_palm, b.r_finger)
+    def _quintic01(x: float) -> float:
+        c = max(0.0, min(1.0, x))
+        return c * c * c * (c * (c * 6.0 - 15.0) + 10.0)
 
-        t_loc = np.arange(seg_len, dtype=np.float32) / fps
-        fig8_x = np.sin(t_loc * 2.15) * 0.65 + np.sin(t_loc * 1.18 + 0.9) * 0.35
-        fig8_y = np.sin(t_loc * 4.30 + 0.4) * 0.45 + np.cos(t_loc * 1.85) * 0.55
-        l_wave = (0.16 * np.sin(t_loc * 9.2)) if b.l_zone == "shoulder_wave" else 0.0
-        r_wave = (0.16 * np.sin(t_loc * 9.2)) if b.r_zone == "shoulder_wave" else 0.0
+    phi = 1.61803398875
+    for idx in range(total_frames):
+        t_g = idx / float(fps)
+        b_i = len(beat_Windows) - 1
+        for wi, (ts, te, _, _, _) in enumerate(beat_Windows):
+            if t_g < te or wi == len(beat_Windows) - 1:
+                b_i = wi
+                break
+        ts, te, cur_b, cur_la, cur_ra = beat_Windows[b_i]
+        prev_la = beat_Windows[b_i - 1][3] if b_i > 0 else rest_l
+        prev_ra = beat_Windows[b_i - 1][4] if b_i > 0 else rest_r
+        prev_b = beat_Windows[b_i - 1][2] if b_i > 0 else cur_b
 
-        for k in range(seg_len):
-            idx = cursor + k
-            ew = 0.54 + 0.46 * float(stroke_env[k])
-            lp_amp = b.l_pulse * (0.55 + 0.45 * plan.energy)
-            rp_amp = b.r_pulse * (0.55 + 0.45 * plan.energy)
-            fx, fy = float(fig8_x[k]), float(fig8_y[k])
-            lw_s = float(l_wave[k]) if isinstance(l_wave, np.ndarray) else 0.0
-            rw_s = float(r_wave[k]) if isinstance(r_wave, np.ndarray) else 0.0
+        trans_dur = min(0.72, max(0.28, (te - ts) * 0.45))
+        w_tr = _quintic01((t_g - ts) / trans_dur) if b_i > 0 else 1.0
 
-            l_wr = rest_l["wr_rel"] * (1.0 - ew) + la["wr_rel"] * ew + np.asarray([fx * 0.06 * lp_amp + lw_s, fy * 0.05 * lp_amp, 0.0], dtype=np.float32)
-            r_wr = rest_r["wr_rel"] * (1.0 - ew) + ra["wr_rel"] * ew + np.asarray([-fy * 0.06 * rp_amp - rw_s, fx * 0.05 * rp_amp, 0.0], dtype=np.float32)
-            l_u = _norm3(*(rest_l["u_dir"] * (1.0 - ew) + la["u_dir"] * ew))
-            r_u = _norm3(*(rest_r["u_dir"] * (1.0 - ew) + ra["u_dir"] * ew))
-            l_h = _norm3(*(rest_l["h_dir"] * (1.0 - ew) + la["h_dir"] * ew + np.asarray([fx * 0.09 * lp_amp + lw_s, fy * 0.09 * lp_amp, 0.0], dtype=np.float32)))
-            r_h = _norm3(*(rest_r["h_dir"] * (1.0 - ew) + ra["h_dir"] * ew + np.asarray([-fy * 0.09 * rp_amp - rw_s, fx * 0.09 * rp_amp, 0.0], dtype=np.float32)))
+        # Non-periodic golden-ratio organic micro-emphasis (zero 2s sinusoidal loop!)
+        is_user = cur_b.speaker == "user"
+        lp_amp = 0.0 if is_user else cur_b.l_pulse * (0.42 + 0.38 * plan.energy)
+        rp_amp = 0.0 if is_user else cur_b.r_pulse * (0.42 + 0.38 * plan.energy)
+        drift_x = math.sin(t_g * 1.35 + 0.4) * 0.58 + math.sin(t_g * (1.35 * phi) + 1.7) * 0.42
+        drift_y = math.cos(t_g * 1.12 + 0.9) * 0.55 + math.sin(t_g * (1.12 * phi) + 2.3) * 0.45
+        lw_s = (0.14 * math.sin(t_g * 8.4)) if (not is_user and cur_b.l_zone == "shoulder_wave") else 0.0
+        rw_s = (0.14 * math.sin(t_g * 8.4)) if (not is_user and cur_b.r_zone == "shoulder_wave") else 0.0
 
-            nod_rad = math.radians(2.2 * math.sin(float(t_loc[k]) * 3.8) * b.nod_beat)
-            raw_goal[idx, 0:3] = np.clip(l_wr, -1.2, 1.2)
-            raw_goal[idx, 3:6] = l_u
-            raw_goal[idx, 6:9] = la["palm_n"]
-            raw_goal[idx, 9:12] = l_h
-            raw_goal[idx, 12:15] = np.clip(r_wr, -1.2, 1.2)
-            raw_goal[idx, 15:18] = r_u
-            raw_goal[idx, 18:21] = ra["palm_n"]
-            raw_goal[idx, 21:24] = r_h
-            raw_goal[idx, 24] = np.clip(math.radians(b.gaze_pitch_deg) + nod_rad, -0.55, 0.55)
-            raw_goal[idx, 25] = np.clip(math.radians(b.gaze_yaw_deg), -0.75, 0.75)
-            raw_goal[idx, 26] = np.clip(math.radians(b.gaze_tilt_deg), -0.45, 0.45)
-            raw_goal[idx, 27] = la["curl_mean"]
-            raw_goal[idx, 28] = ra["curl_mean"]
-            raw_goal[idx, 29] = b.valence
-            raw_goal[idx, 30] = b.arousal
-            raw_goal[idx, 31] = 0.0 if b.speaker == "user" else (1.0 if b.lid_mode == "closed_laugh" else 0.92)
-        cursor = end_f
+        l_wr_base = prev_la["wr_rel"] * (1.0 - w_tr) + cur_la["wr_rel"] * w_tr
+        r_wr_base = prev_ra["wr_rel"] * (1.0 - w_tr) + cur_ra["wr_rel"] * w_tr
+        l_wr = l_wr_base + np.asarray([drift_x * 0.038 * lp_amp + lw_s, drift_y * 0.032 * lp_amp, 0.0], dtype=np.float32)
+        r_wr = r_wr_base + np.asarray([-drift_y * 0.038 * rp_amp - rw_s, drift_x * 0.032 * rp_amp, 0.0], dtype=np.float32)
+        l_u = _norm3(*(prev_la["u_dir"] * (1.0 - w_tr) + cur_la["u_dir"] * w_tr))
+        r_u = _norm3(*(prev_ra["u_dir"] * (1.0 - w_tr) + cur_ra["u_dir"] * w_tr))
+        l_p = _norm3(*(prev_la["palm_n"] * (1.0 - w_tr) + cur_la["palm_n"] * w_tr))
+        r_p = _norm3(*(prev_ra["palm_n"] * (1.0 - w_tr) + cur_ra["palm_n"] * w_tr))
+        l_h = _norm3(*(prev_la["h_dir"] * (1.0 - w_tr) + cur_la["h_dir"] * w_tr + np.asarray([drift_x * 0.055 * lp_amp + lw_s, drift_y * 0.050 * lp_amp, 0.0], dtype=np.float32)))
+        r_h = _norm3(*(prev_ra["h_dir"] * (1.0 - w_tr) + cur_ra["h_dir"] * w_tr + np.asarray([-drift_y * 0.055 * rp_amp - rw_s, drift_x * 0.050 * rp_amp, 0.0], dtype=np.float32)))
 
-    # Proximal-to-distal critically-damped smoothing (`omega = 6.2 rad/s`)
+        gaze_p = prev_b.gaze_pitch_deg * (1.0 - w_tr) + cur_b.gaze_pitch_deg * w_tr
+        gaze_y = prev_b.gaze_yaw_deg * (1.0 - w_tr) + cur_b.gaze_yaw_deg * w_tr
+        gaze_t = prev_b.gaze_tilt_deg * (1.0 - w_tr) + cur_b.gaze_tilt_deg * w_tr
+        nod_rad = math.radians(1.8 * math.sin(t_g * 2.65) * cur_b.nod_beat)
+
+        raw_goal[idx, 0:3] = np.clip(l_wr, -1.2, 1.2)
+        raw_goal[idx, 3:6] = l_u
+        raw_goal[idx, 6:9] = l_p
+        raw_goal[idx, 9:12] = l_h
+        raw_goal[idx, 12:15] = np.clip(r_wr, -1.2, 1.2)
+        raw_goal[idx, 15:18] = r_u
+        raw_goal[idx, 18:21] = r_p
+        raw_goal[idx, 21:24] = r_h
+        raw_goal[idx, 24] = np.clip(math.radians(gaze_p) + nod_rad, -0.55, 0.55)
+        raw_goal[idx, 25] = np.clip(math.radians(gaze_y), -0.75, 0.75)
+        raw_goal[idx, 26] = np.clip(math.radians(gaze_t), -0.45, 0.45)
+        raw_goal[idx, 27] = prev_la["curl_mean"] * (1.0 - w_tr) + cur_la["curl_mean"] * w_tr
+        raw_goal[idx, 28] = prev_ra["curl_mean"] * (1.0 - w_tr) + cur_ra["curl_mean"] * w_tr
+        raw_goal[idx, 29] = prev_b.valence * (1.0 - w_tr) + cur_b.valence * w_tr
+        raw_goal[idx, 30] = prev_b.arousal * (1.0 - w_tr) + cur_b.arousal * w_tr
+        raw_goal[idx, 31] = 0.0 if is_user else (1.0 if cur_b.lid_mode == "closed_laugh" else 0.92)
+
+    # Silky proximal-to-distal critically-damped smoothing (`omega = 4.2 rad/s` for natural fluid inertia!)
     smoothed = np.zeros_like(raw_goal)
     pos = raw_goal[0].copy()
     vel = np.zeros(SEM_COND_DIM, dtype=np.float32)
     dt = 1.0 / fps
-    om = 6.2
+    om = 4.2
     exp_f = math.exp(-om * dt)
     for f in range(total_frames):
         err = pos - raw_goal[f]

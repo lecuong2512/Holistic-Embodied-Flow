@@ -1,0 +1,39 @@
+{
+  "Gate2_Hard_Stress_Pass": true,
+  "Failures": [],
+  "Duration_sec": 117.875,
+  "Total_Frames_Audited": 2829,
+  "Models_Verified": [
+    "Skin:plush_dream",
+    "Skin:step_forward",
+    "VRM:MIRAI.vrm"
+  ],
+  "Metrics": {
+    "Rendered_AVSync_Raw_r": 0.9646,
+    "Rendered_AVSync_Damped_r": 0.9804,
+    "Speaking_MouthOpen_p50": 0.237,
+    "Speaking_MouthOpen_p90": 0.2902,
+    "Speaking_MouthOpen_Max": 0.325,
+    "Turn4_Whisper_Mouth_p90": 0.2067,
+    "Turn5_Banter_Mouth_p90": 0.2975,
+    "SilentListening_MeanMouth": 0.0,
+    "SilentListening_MaxMouth": 0.0,
+    "Turn3_MidTurnPause_MaxMouth": 0.0,
+    "BeggingPose_Listening_pct": 0.0,
+    "Listening_HandsAtGravitySide_pct": 100.0,
+    "PostSpeech4sTail_GravitySide_pct": 100.0,
+    "Listening_MeanHandRelPelvisY_m": -0.0386,
+    "Listening_MeanHandRelPelvisZ_m": 0.0297,
+    "Consecutive_Zone_Repeats": 0,
+    "Bilateral_Supinated_Beats": 0,
+    "Teacher_NaturalRestraint_pct": 79.82,
+    "Rendered_BlinkCount": 30,
+    "Rendered_BlinkRate_per_min": 15.27,
+    "Rendered_StaticHalfLid_pct": 0.0,
+    "FrozenSpeakingHandFrames_pct": 0.0,
+    "Rendered_WristSpeed_p95_ms": 0.38,
+    "Rendered_WristJerk_Median_ms3": 20.736,
+    "Rendered_FootSkate_cms": 0.237,
+    "Rendered_MinArmClearance_cm": 16.89
+  }
+}

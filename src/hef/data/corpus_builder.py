@@ -211,14 +211,14 @@ def _synthesize_coupled_anatomical_face_and_cond(
         face_mesh[s_burst:e_burst, ARKIT_INDEX_MAP["eyeHappyArchRight"]] = 0.98
         is_laugh_burst[s_burst:e_burst] = 1.0
 
-    # Clause-phrased formant visemes (natural inter-clause breath pauses every ~2.2s so mouth closes at phrase breaks!)
-    clause_gate = np.where(np.sin(t_sec * 1.45 + phase0 * 0.5) > -0.68, 1.0, 0.08).astype(np.float32)
+    # Clause-phrased formant visemes calibrated to natural human conversational aperture (~0.22-0.38, never gaping >0.50!)
+    clause_gate = np.where(np.sin(t_sec * 1.45 + phase0 * 0.5) > -0.68, 1.0, 0.04).astype(np.float32)
     eff_speech = speech_energy * clause_gate
-    aa = np.clip(eff_speech * (0.64 + 0.30 * np.sin(t_sec * 6.4 + 0.5)), 0.0, 0.85)
-    ih = np.clip(eff_speech * 0.42 * np.maximum(0.0, np.cos(t_sec * 7.8 + 1.1)), 0.0, 0.65)
-    ou = np.clip(eff_speech * 0.46 * np.maximum(0.0, np.sin(t_sec * 4.9 + 2.2)), 0.0, 0.68)
-    ee = np.clip(eff_speech * 0.38 * np.maximum(0.0, np.sin(t_sec * 8.5 + 1.7)), 0.0, 0.60)
-    jaw_open = np.clip(np.maximum.reduce([aa * 0.88, ou * 0.65, ee * 0.55]), 0.0, 0.82)
+    aa = np.clip(eff_speech * (0.28 + 0.12 * np.sin(t_sec * 6.4 + 0.5)), 0.0, 0.38)
+    ih = np.clip(eff_speech * 0.19 * np.maximum(0.0, np.cos(t_sec * 7.8 + 1.1)), 0.0, 0.28)
+    ou = np.clip(eff_speech * 0.22 * np.maximum(0.0, np.sin(t_sec * 4.9 + 2.2)), 0.0, 0.30)
+    ee = np.clip(eff_speech * 0.18 * np.maximum(0.0, np.sin(t_sec * 8.5 + 1.7)), 0.0, 0.27)
+    jaw_open = np.clip(np.maximum.reduce([aa * 0.92, ou * 0.72, ee * 0.62]), 0.0, 0.36)
 
     face_mesh[:, ARKIT_INDEX_MAP["visemeAa"]] = aa
     face_mesh[:, ARKIT_INDEX_MAP["visemeIh"]] = ih
@@ -236,7 +236,7 @@ def _synthesize_coupled_anatomical_face_and_cond(
     eye_pitch = np.clip(head_lead[:, 0] * 0.38 + saccade_x, -0.18, 0.18)
     eye_yaw = np.clip(head_lead[:, 1] * 0.45 + saccade_y, -0.24, 0.24)
 
-    face_bones[:, 0] = jaw_open * 0.30                  # jaw_rx
+    face_bones[:, 0] = jaw_open * 0.22                  # jaw_rx (natural conversational jaw pitch)
     face_bones[:, 1] = 0.02 * asym                      # jaw_ry
     face_bones[:, 3] = eye_pitch                        # left_eye_rx
     face_bones[:, 4] = eye_yaw                          # left_eye_ry

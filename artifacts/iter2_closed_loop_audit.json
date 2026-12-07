@@ -1,0 +1,395 @@
+{
+  "final_val_ce": 0.2341,
+  "final_val_ppl": 1.2638,
+  "unseen_140_dpo_acc": 100.0,
+  "per_mode_dpo_acc_unseen140": {
+    "anatomical_violation": 100.0,
+    "begging_repetitive_loop": 100.0,
+    "over_acting_theatrical": 100.0,
+    "stiff_frozen_mirror": 100.0,
+    "subtext_literal_misread": 100.0
+  },
+  "Val_ClosedLoop": {
+    "CE_Loss": 0.2341,
+    "Perplexity": 1.2638,
+    "SchemaPass_pct": 100.0,
+    "AnatomyRestraintPass_pct": 100.0,
+    "IntentSubtext_MacroF1": 1.0,
+    "SubtextTrapAcc_pct": 100.0,
+    "DPO_PrefAcc_pct": 100.0,
+    "DPO_RewardMargin": 33.7307,
+    "NaturalRestraint_pct": 77.11,
+    "Latency_ms_turn": 6305.9,
+    "Oracle_Flow_Metrics": {
+      "Composite_HEF_AUROC": 0.8742,
+      "PoseFidelity_PCK5cm": 0.5732,
+      "PalmInward_AUROC": 0.9766,
+      "FootContact_AUROC": 0.7111,
+      "CleanEye_AUROC": 1.0,
+      "LipSync_AUROC": 0.9842,
+      "NonPenetration_Score": 1.0,
+      "FGD": 0.1244,
+      "BeatAlign_BC": 0.7932,
+      "MPJPE_cm": 5.682,
+      "MAVE_cms": 18.306,
+      "JointMAE_deg": 3.924,
+      "Jerk_ms3": 27.293,
+      "FrozenHandFrames_pct": 0.56,
+      "FootSkate_cms": 1.883,
+      "PalmCosineAlign": 0.968,
+      "PenetrationRate_pct": 0.0,
+      "PenetrationDepth_mm": 0.0,
+      "Diversity": 0.5656,
+      "LVE_mm": 0.566,
+      "FDD_1e4": 0.0014,
+      "Face3DMAE_mm": 0.315,
+      "LVD_mms": 0.739,
+      "AVSync_r": 0.9203,
+      "SilentJawLeak_mm": 0.0,
+      "BlinkRate_per_min": 0.0,
+      "UncannyHalfLid_pct": 0.0,
+      "ExprJitter": 0.4185,
+      "Params_M": 0.0,
+      "ModelSize_MB": 0.0,
+      "Latency_ms_frame": 0.0,
+      "Latency_ms_chunk32": 0.0,
+      "RTF": 0.0,
+      "Throughput_FPS": 0.0
+    },
+    "ClosedLoop_Teacher_Flow_Metrics": {
+      "Composite_HEF_AUROC": 0.7053,
+      "PoseFidelity_PCK5cm": 0.2051,
+      "PalmInward_AUROC": 0.3371,
+      "FootContact_AUROC": 0.7033,
+      "CleanEye_AUROC": 1.0,
+      "LipSync_AUROC": 0.9862,
+      "NonPenetration_Score": 1.0,
+      "FGD": 0.8819,
+      "BeatAlign_BC": 0.9366,
+      "MPJPE_cm": 33.168,
+      "MAVE_cms": 27.273,
+      "JointMAE_deg": 7.319,
+      "Jerk_ms3": 24.862,
+      "FrozenHandFrames_pct": 5.48,
+      "FootSkate_cms": 1.669,
+      "PalmCosineAlign": -0.0496,
+      "PenetrationRate_pct": 0.0,
+      "PenetrationDepth_mm": 0.0,
+      "Diversity": 0.5883,
+      "LVE_mm": 0.662,
+      "FDD_1e4": 0.0014,
+      "Face3DMAE_mm": 0.39,
+      "LVD_mms": 0.732,
+      "AVSync_r": 0.9198,
+      "SilentJawLeak_mm": 0.0,
+      "BlinkRate_per_min": 0.0,
+      "UncannyHalfLid_pct": 0.0,
+      "ExprJitter": 0.4412,
+      "Params_M": 0.0,
+      "ModelSize_MB": 0.0,
+      "Latency_ms_frame": 0.0,
+      "Latency_ms_chunk32": 0.0,
+      "RTF": 0.0,
+      "Throughput_FPS": 0.0
+    },
+    "Attribution_Delta": {
+      "dFGD": 0.7575,
+      "dBC": 0.1434,
+      "dJerk_ms3": -2.431,
+      "dLVE_mm": 0.096,
+      "dFDD_1e4": 0.0
+    },
+    "Oracle_Gate_Pass": false,
+    "Oracle_Gate_Failures": [
+      "MPJPE=5.68cm > 3.8cm",
+      "FootSkate=1.88cm/s > 1.2cm/s"
+    ],
+    "ClosedLoop_Flow_Gate_Pass": false,
+    "ClosedLoop_Flow_Gate_Failures": [
+      "BC=0.937 > 0.85 (over-exaggerated syllable puppet)",
+      "MPJPE=33.17cm > 3.8cm",
+      "FootSkate=1.67cm/s > 1.2cm/s"
+    ],
+    "LLM_Gate_Pass": true,
+    "LLM_Gate_Failures": []
+  },
+  "OOD_ClosedLoop": {
+    "CE_Loss": 0.4201,
+    "Perplexity": 1.5221,
+    "SchemaPass_pct": 100.0,
+    "AnatomyRestraintPass_pct": 100.0,
+    "IntentSubtext_MacroF1": 0.5,
+    "SubtextTrapAcc_pct": 50.0,
+    "DPO_PrefAcc_pct": 100.0,
+    "DPO_RewardMargin": 28.147,
+    "NaturalRestraint_pct": 73.94,
+    "Latency_ms_turn": 6649.5,
+    "Oracle_Flow_Metrics": {
+      "Composite_HEF_AUROC": 0.845,
+      "PoseFidelity_PCK5cm": 0.4502,
+      "PalmInward_AUROC": 0.9584,
+      "FootContact_AUROC": 0.8024,
+      "CleanEye_AUROC": 0.956,
+      "LipSync_AUROC": 0.9032,
+      "NonPenetration_Score": 1.0,
+      "FGD": 0.0626,
+      "BeatAlign_BC": 0.7204,
+      "MPJPE_cm": 6.01,
+      "MAVE_cms": 12.095,
+      "JointMAE_deg": 3.915,
+      "Jerk_ms3": 17.197,
+      "FrozenHandFrames_pct": 0.05,
+      "FootSkate_cms": 1.048,
+      "PalmCosineAlign": 0.9554,
+      "PenetrationRate_pct": 0.0,
+      "PenetrationDepth_mm": 0.0,
+      "Diversity": 0.5558,
+      "LVE_mm": 0.74,
+      "FDD_1e4": 0.0016,
+      "Face3DMAE_mm": 0.475,
+      "LVD_mms": 0.744,
+      "AVSync_r": 0.8159,
+      "SilentJawLeak_mm": 0.0,
+      "BlinkRate_per_min": 0.0,
+      "UncannyHalfLid_pct": 0.0,
+      "ExprJitter": 0.3877,
+      "Params_M": 0.0,
+      "ModelSize_MB": 0.0,
+      "Latency_ms_frame": 0.0,
+      "Latency_ms_chunk32": 0.0,
+      "RTF": 0.0,
+      "Throughput_FPS": 0.0
+    },
+    "ClosedLoop_Teacher_Flow_Metrics": {
+      "Composite_HEF_AUROC": 0.6789,
+      "PoseFidelity_PCK5cm": 0.1566,
+      "PalmInward_AUROC": 0.2835,
+      "FootContact_AUROC": 0.7737,
+      "CleanEye_AUROC": 0.956,
+      "LipSync_AUROC": 0.9038,
+      "NonPenetration_Score": 1.0,
+      "FGD": 0.8205,
+      "BeatAlign_BC": 0.9307,
+      "MPJPE_cm": 30.56,
+      "MAVE_cms": 16.686,
+      "JointMAE_deg": 6.775,
+      "Jerk_ms3": 16.633,
+      "FrozenHandFrames_pct": 12.1,
+      "FootSkate_cms": 1.165,
+      "PalmCosineAlign": 0.1561,
+      "PenetrationRate_pct": 0.0,
+      "PenetrationDepth_mm": 0.0,
+      "Diversity": 0.3157,
+      "LVE_mm": 0.88,
+      "FDD_1e4": 0.0016,
+      "Face3DMAE_mm": 0.472,
+      "LVD_mms": 0.742,
+      "AVSync_r": 0.8257,
+      "SilentJawLeak_mm": 0.0,
+      "BlinkRate_per_min": 0.0,
+      "UncannyHalfLid_pct": 0.0,
+      "ExprJitter": 0.416,
+      "Params_M": 0.0,
+      "ModelSize_MB": 0.0,
+      "Latency_ms_frame": 0.0,
+      "Latency_ms_chunk32": 0.0,
+      "RTF": 0.0,
+      "Throughput_FPS": 0.0
+    },
+    "Attribution_Delta": {
+      "dFGD": 0.7579,
+      "dBC": 0.2103,
+      "dJerk_ms3": -0.564,
+      "dLVE_mm": 0.14,
+      "dFDD_1e4": 0.0
+    },
+    "Oracle_Gate_Pass": false,
+    "Oracle_Gate_Failures": [
+      "MPJPE=6.01cm > 3.8cm"
+    ],
+    "ClosedLoop_Flow_Gate_Pass": false,
+    "ClosedLoop_Flow_Gate_Failures": [
+      "BC=0.931 > 0.85 (over-exaggerated syllable puppet)",
+      "MPJPE=30.56cm > 3.8cm"
+    ],
+    "LLM_Gate_Pass": false,
+    "LLM_Gate_Failures": [
+      "Val_PPL=1.522 > 1.45",
+      "IntentSubtext_MacroF1=0.500 < 0.86"
+    ]
+  },
+  "Hard8Turn_ZeroShot_Audit": [
+    {
+      "turn_id": "t01_long_listen_calm",
+      "mood": "thoughtful_explain",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 80.6,
+      "zones": [
+        [
+          "relaxed_side",
+          "chin_think"
+        ],
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t02_contrastive_123",
+      "mood": "thoughtful_explain",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 78.31,
+      "zones": [
+        [
+          "relaxed_side",
+          "chin_think"
+        ],
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ],
+        [
+          "waist_center",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t03_midturn_pivot_pause",
+      "mood": "thoughtful_explain",
+      "num_beats": 2,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 68.36,
+      "zones": [
+        [
+          "relaxed_side",
+          "chin_think"
+        ],
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t04_quiet_whisper_empathy",
+      "mood": "warm_empathetic",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 79.96,
+      "zones": [
+        [
+          "relaxed_side",
+          "chest_heart"
+        ],
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t05_rapid_playful_banter",
+      "mood": "playful_tease",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 81.89,
+      "zones": [
+        [
+          "hip_akimbo",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t06_sarcastic_begging_trap",
+      "mood": "playful_tease",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 87.12,
+      "zones": [
+        [
+          "hip_akimbo",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t07_dynamic_shy_to_bright",
+      "mood": "playful_tease",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 83.56,
+      "zones": [
+        [
+          "hip_akimbo",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t08_farewell_gravity_settle",
+      "mood": "cheerful_joy",
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 81.23,
+      "zones": [
+        [
+          "chest_heart",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    }
+  ]
+}

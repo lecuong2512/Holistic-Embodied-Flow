@@ -1,0 +1,1060 @@
+{
+  "teacher_model": "Qwen/Qwen3.8-27B (Co-Trained Ep3 + Mean-Normalized 5-Mode RPO-DPO + Cross-Turn Diverse Nucleus K=6)",
+  "gen_elapsed_sec": 287.29,
+  "weblite_val_gate_ok": true,
+  "weblite_val_gate_fails": [],
+  "weblite_val_metrics": {
+    "Composite_HEF_AUROC": 0.9234,
+    "PoseFidelity_PCK5cm": 0.8201,
+    "PalmInward_AUROC": 0.9922,
+    "FootContact_AUROC": 0.7307,
+    "CleanEye_AUROC": 1.0,
+    "LipSync_AUROC": 0.9972,
+    "NonPenetration_Score": 1.0,
+    "FGD": 0.0886,
+    "BeatAlign_BC": 0.684,
+    "MPJPE_cm": 3.652,
+    "MAVE_cms": 14.102,
+    "JointMAE_deg": 3.343,
+    "Jerk_ms3": 9.169,
+    "FrozenHandFrames_pct": 3.37,
+    "FootSkate_cms": 0.701,
+    "PalmCosineAlign": 0.9858,
+    "PenetrationRate_pct": 0.0,
+    "PenetrationDepth_mm": 0.0,
+    "Diversity": 0.6046,
+    "LVE_mm": 0.482,
+    "FDD_1e4": 0.0012,
+    "Face3DMAE_mm": 0.28,
+    "LVD_mms": 0.668,
+    "AVSync_r": 0.9634,
+    "SilentJawLeak_mm": 0.049,
+    "BlinkRate_per_min": 0.0,
+    "UncannyHalfLid_pct": 0.0,
+    "ExprJitter": 0.5459,
+    "Params_M": 3.062,
+    "ModelSize_MB": 5.84,
+    "Latency_ms_frame": 0.005,
+    "Latency_ms_chunk32": 0.159,
+    "RTF": 0.00015,
+    "Throughput_FPS": 201344.5
+  },
+  "hard_turns_audit": [
+    {
+      "turn_id": "t01_long_listen_calm",
+      "mood": "thoughtful_explain",
+      "valid_candidates_of_6": 3,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 80.87,
+      "zones": [
+        [
+          "chin_think",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t02_contrastive_123",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 6,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 100.0,
+      "zones": [
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "waist_center"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t03_midturn_pivot_pause",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 6,
+      "num_beats": 2,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 68.43,
+      "zones": [
+        [
+          "relaxed_side",
+          "chin_think"
+        ],
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t04_quiet_whisper_empathy",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 4,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 76.71,
+      "zones": [
+        [
+          "relaxed_side",
+          "hip_front_flutter"
+        ],
+        [
+          "chest_heart",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t05_rapid_playful_banter",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 3,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 83.11,
+      "zones": [
+        [
+          "hip_akimbo",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t06_sarcastic_begging_trap",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 5,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 54.9,
+      "zones": [
+        [
+          "relaxed_side",
+          "cheek_touch"
+        ],
+        [
+          "hip_akimbo",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t07_dynamic_shy_to_bright",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 5,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 81.19,
+      "zones": [
+        [
+          "relaxed_side",
+          "hip_akimbo"
+        ],
+        [
+          "low_open_hip",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    },
+    {
+      "turn_id": "t08_farewell_gravity_settle",
+      "mood": "warm_empathetic",
+      "valid_candidates_of_6": 4,
+      "num_beats": 3,
+      "ok_kinematics": true,
+      "errors": [],
+      "restraint_pct": 83.7,
+      "zones": [
+        [
+          "chest_heart",
+          "relaxed_side"
+        ],
+        [
+          "relaxed_side",
+          "low_open_hip"
+        ],
+        [
+          "relaxed_side",
+          "relaxed_side"
+        ]
+      ]
+    }
+  ],
+  "plans_by_turn": {
+    "t01_long_listen_calm": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "thoughtful_explain",
+        "energy": 0.58,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_pensive_thinking",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.01,
+          "weightShiftCm": -1.0,
+          "leftArm": {
+            "targetZone": "chin_think",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "lightly_grazing",
+            "beatPulse": 0.33
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "headGaze": {
+            "yawDeg": -3.1,
+            "pitchDeg": 0.9,
+            "tiltDeg": -2.5,
+            "nodBeat": 0.28
+          },
+          "face": {
+            "expression": "pensive",
+            "intensity": 0.45,
+            "browRaise": 0.38
+          }
+        },
+        {
+          "id": "b2_speech_natural_explain",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.33,
+          "weightShiftCm": 1.0,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.18
+          },
+          "rightArm": {
+            "targetZone": "low_open_hip",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "up_supinated",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.38
+          },
+          "headGaze": {
+            "yawDeg": 2.9,
+            "pitchDeg": -0.6,
+            "tiltDeg": 1.6,
+            "nodBeat": 0.34
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.48,
+            "browRaise": 0.32
+          }
+        },
+        {
+          "id": "b3_speech_present_guide",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.49,
+          "weightShiftCm": -0.3,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.16
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.14
+          },
+          "headGaze": {
+            "yawDeg": 0.2,
+            "pitchDeg": 1.0,
+            "tiltDeg": -0.1,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.37,
+            "browRaise": 0.24
+          }
+        }
+      ]
+    },
+    "t02_contrastive_123": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_natural_explain",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 1.91,
+          "weightShiftCm": -0.9,
+          "leftArm": {
+            "targetZone": "low_open_hip",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "index_point",
+            "beatPulse": 0.38
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.17
+          },
+          "headGaze": {
+            "yawDeg": -3.2,
+            "pitchDeg": -0.9,
+            "tiltDeg": 2.1,
+            "nodBeat": 0.36
+          },
+          "face": {
+            "expression": "curious_wide",
+            "intensity": 0.52,
+            "browRaise": 0.41
+          }
+        },
+        {
+          "id": "b2_speech_present_guide",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 3.65,
+          "weightShiftCm": 0.9,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.14
+          },
+          "rightArm": {
+            "targetZone": "waist_center",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "spread_expressive",
+            "beatPulse": 0.37
+          },
+          "headGaze": {
+            "yawDeg": 2.7,
+            "pitchDeg": 0.4,
+            "tiltDeg": -2.2,
+            "nodBeat": 0.36
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.48,
+            "browRaise": 0.33
+          }
+        },
+        {
+          "id": "b3_speech_calm_reassure",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 3.36,
+          "weightShiftCm": 0.0,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.38
+          },
+          "headGaze": {
+            "yawDeg": 0.0,
+            "pitchDeg": 0.0,
+            "tiltDeg": 0.0,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.52,
+            "browRaise": 0.32
+          }
+        }
+      ]
+    },
+    "t03_midturn_pivot_pause": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_pensive_thinking",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 4.77,
+          "weightShiftCm": -0.7,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.17
+          },
+          "rightArm": {
+            "targetZone": "chin_think",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "lightly_grazing",
+            "beatPulse": 0.32
+          },
+          "headGaze": {
+            "yawDeg": 2.6,
+            "pitchDeg": -0.9,
+            "tiltDeg": 2.7,
+            "nodBeat": 0.3
+          },
+          "face": {
+            "expression": "pensive",
+            "intensity": 0.42,
+            "browRaise": 0.36
+          }
+        },
+        {
+          "id": "b2_speech_natural_explain",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 5.05,
+          "weightShiftCm": 0.7,
+          "leftArm": {
+            "targetZone": "low_open_hip",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.33
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "headGaze": {
+            "yawDeg": -2.6,
+            "pitchDeg": 0.6,
+            "tiltDeg": -2.0,
+            "nodBeat": 0.34
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.43,
+            "browRaise": 0.28
+          }
+        }
+      ]
+    },
+    "t04_quiet_whisper_empathy": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_tired_burden",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.04,
+          "weightShiftCm": -0.9,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.18
+          },
+          "rightArm": {
+            "targetZone": "hip_front_flutter",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "lightly_grazing",
+            "beatPulse": 0.35
+          },
+          "headGaze": {
+            "yawDeg": 3.0,
+            "pitchDeg": 1.9,
+            "tiltDeg": -2.4,
+            "nodBeat": 0.36
+          },
+          "face": {
+            "expression": "empathetic_sad",
+            "intensity": 0.41,
+            "browRaise": 0.55
+          }
+        },
+        {
+          "id": "b2_speech_warm_empathetic",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.39,
+          "weightShiftCm": 0.7,
+          "leftArm": {
+            "targetZone": "chest_heart",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "lightly_grazing",
+            "beatPulse": 0.27
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.17
+          },
+          "headGaze": {
+            "yawDeg": -2.0,
+            "pitchDeg": 1.8,
+            "tiltDeg": 1.8,
+            "nodBeat": 0.34
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.36,
+            "browRaise": 0.34
+          }
+        },
+        {
+          "id": "b3_speech_calm_reassure",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.24,
+          "weightShiftCm": -0.4,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.16
+          },
+          "headGaze": {
+            "yawDeg": 0.0,
+            "pitchDeg": 0.0,
+            "tiltDeg": 0.0,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.34,
+            "browRaise": 0.24
+          }
+        }
+      ]
+    },
+    "t05_rapid_playful_banter": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_playful_tease",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 1.86,
+          "weightShiftCm": -1.3,
+          "leftArm": {
+            "targetZone": "hip_akimbo",
+            "elbowStyle": "flared_out",
+            "palmFacing": "inward_body",
+            "fingerShape": "gentle_curl",
+            "beatPulse": 0.37
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.19
+          },
+          "headGaze": {
+            "yawDeg": 3.8,
+            "pitchDeg": -1.7,
+            "tiltDeg": -2.9,
+            "nodBeat": 0.34
+          },
+          "face": {
+            "expression": "confident_smile",
+            "intensity": 0.56,
+            "browRaise": 0.44
+          }
+        },
+        {
+          "id": "b2_speech_cheerful_happy",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.69,
+          "weightShiftCm": 0.9,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.18
+          },
+          "rightArm": {
+            "targetZone": "low_open_hip",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "spread_expressive",
+            "beatPulse": 0.36
+          },
+          "headGaze": {
+            "yawDeg": -1.8,
+            "pitchDeg": 0.6,
+            "tiltDeg": 2.8,
+            "nodBeat": 0.36
+          },
+          "face": {
+            "expression": "joy_bright",
+            "intensity": 0.59,
+            "browRaise": 0.41
+          }
+        },
+        {
+          "id": "b3_speech_calm_reassure",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.61,
+          "weightShiftCm": -0.6,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.14
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "headGaze": {
+            "yawDeg": 0.0,
+            "pitchDeg": 0.0,
+            "tiltDeg": 0.0,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.52,
+            "browRaise": 0.32
+          }
+        }
+      ]
+    },
+    "t06_sarcastic_begging_trap": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_shy_bashful",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 1.66,
+          "weightShiftCm": -0.9,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.17
+          },
+          "rightArm": {
+            "targetZone": "cheek_touch",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "lightly_grazing",
+            "beatPulse": 0.37
+          },
+          "headGaze": {
+            "yawDeg": 5.1,
+            "pitchDeg": 3.0,
+            "tiltDeg": 3.6,
+            "nodBeat": 0.28
+          },
+          "face": {
+            "expression": "shy_blush",
+            "intensity": 0.57,
+            "browRaise": 0.46
+          }
+        },
+        {
+          "id": "b2_speech_playful_tease",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 3.6,
+          "weightShiftCm": 1.3,
+          "leftArm": {
+            "targetZone": "hip_akimbo",
+            "elbowStyle": "flared_out",
+            "palmFacing": "inward_body",
+            "fingerShape": "gentle_curl",
+            "beatPulse": 0.34
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.16
+          },
+          "headGaze": {
+            "yawDeg": -3.6,
+            "pitchDeg": -0.5,
+            "tiltDeg": -3.0,
+            "nodBeat": 0.34
+          },
+          "face": {
+            "expression": "confident_smile",
+            "intensity": 0.56,
+            "browRaise": 0.38
+          }
+        },
+        {
+          "id": "b3_speech_calm_reassure",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 3.61,
+          "weightShiftCm": -0.6,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.14
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "headGaze": {
+            "yawDeg": 1.2,
+            "pitchDeg": 0.7,
+            "tiltDeg": 1.0,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.45,
+            "browRaise": 0.31
+          }
+        }
+      ]
+    },
+    "t07_dynamic_shy_to_bright": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_speech_playful_tease",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.02,
+          "weightShiftCm": 1.3,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.18
+          },
+          "rightArm": {
+            "targetZone": "hip_akimbo",
+            "elbowStyle": "flared_out",
+            "palmFacing": "inward_body",
+            "fingerShape": "gentle_curl",
+            "beatPulse": 0.36
+          },
+          "headGaze": {
+            "yawDeg": 4.4,
+            "pitchDeg": -0.7,
+            "tiltDeg": -3.0,
+            "nodBeat": 0.34
+          },
+          "face": {
+            "expression": "confident_smile",
+            "intensity": 0.55,
+            "browRaise": 0.41
+          }
+        },
+        {
+          "id": "b2_speech_cheerful_happy",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.48,
+          "weightShiftCm": -0.8,
+          "leftArm": {
+            "targetZone": "low_open_hip",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "index_point",
+            "beatPulse": 0.37
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.16
+          },
+          "headGaze": {
+            "yawDeg": -2.3,
+            "pitchDeg": 0.6,
+            "tiltDeg": 1.9,
+            "nodBeat": 0.36
+          },
+          "face": {
+            "expression": "joy_bright",
+            "intensity": 0.56,
+            "browRaise": 0.4
+          }
+        },
+        {
+          "id": "b3_speech_calm_reassure",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.48,
+          "weightShiftCm": 0.5,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.18
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.17
+          },
+          "headGaze": {
+            "yawDeg": 0.0,
+            "pitchDeg": 0.0,
+            "tiltDeg": 0.0,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.44,
+            "browRaise": 0.27
+          }
+        }
+      ]
+    },
+    "t08_farewell_gravity_settle": {
+      "version": "mirai_holistic_control",
+      "turnMeta": {
+        "mood": "warm_empathetic",
+        "energy": 0.62,
+        "posture": "standing",
+        "locomotion": "stay"
+      },
+      "beats": [
+        {
+          "id": "b1_gesture_heart_pose",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 1.65,
+          "weightShiftCm": -0.8,
+          "leftArm": {
+            "targetZone": "chest_heart",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "lightly_grazing",
+            "beatPulse": 0.3
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.16
+          },
+          "headGaze": {
+            "yawDeg": -2.1,
+            "pitchDeg": 0.7,
+            "tiltDeg": 2.5,
+            "nodBeat": 0.32
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.5,
+            "browRaise": 0.37
+          }
+        },
+        {
+          "id": "b2_speech_cheerful_happy",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.39,
+          "weightShiftCm": 0.8,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.14
+          },
+          "rightArm": {
+            "targetZone": "low_open_hip",
+            "elbowStyle": "tucked_rib",
+            "palmFacing": "inward_body",
+            "fingerShape": "gentle_curl",
+            "beatPulse": 0.35
+          },
+          "headGaze": {
+            "yawDeg": 2.3,
+            "pitchDeg": -1.0,
+            "tiltDeg": -2.6,
+            "nodBeat": 0.36
+          },
+          "face": {
+            "expression": "joy_bright",
+            "intensity": 0.56,
+            "browRaise": 0.4
+          }
+        },
+        {
+          "id": "b3_speech_calm_reassure",
+          "speaker": "mirai",
+          "clause": "",
+          "durationSec": 2.54,
+          "weightShiftCm": -0.5,
+          "leftArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.15
+          },
+          "rightArm": {
+            "targetZone": "relaxed_side",
+            "elbowStyle": "natural_drape",
+            "palmFacing": "inward_body",
+            "fingerShape": "soft_open",
+            "beatPulse": 0.18
+          },
+          "headGaze": {
+            "yawDeg": 0.0,
+            "pitchDeg": 0.0,
+            "tiltDeg": 0.0,
+            "nodBeat": 0.35
+          },
+          "face": {
+            "expression": "gentle_smile",
+            "intensity": 0.52,
+            "browRaise": 0.32
+          }
+        }
+      ]
+    }
+  },
+  "raw_dsl_by_turn": {
+    "t01_long_listen_calm": "MOOD=thoughtful_explain ENERGY=0.58\nB1 SPK=ai DUR=2.01 INTENT=speech_pensive_thinking L=chin_think:tucked_rib:inward_body:lightly_grazing:0.33 R=relaxed_side:natural_drape:inward_body:soft_open:0.15 SHIFT=-1.0 FACE=pensive:0.22:0.45:0.38:open_sparkle GAZE=-3.1,0.9,-2.5,0.28\nB2 SPK=ai DUR=2.33 INTENT=speech_natural_explain L=relaxed_side:natural_drape:inward_body:soft_open:0.18 R=low_open_hip:tucked_rib:up_supinated:soft_open:0.38 SHIFT=1.0 FACE=gentle_smile:0.47:0.48:0.32:open_sparkle GAZE=2.9,-0.6,1.6,0.34\nB3 SPK=ai DUR=2.49 INTENT=speech_present_guide L=relaxed_side:natural_drape:inward_body:soft_open:0.16 R=relaxed_side:natural_drape:inward_body:soft_open:0.14 SHIFT=-0.3 FACE=gentle_smile:0.46:0.37:0.24:open_sparkle GAZE=0.2,1.0",
+    "t02_contrastive_123": "B1 SPK=ai DUR=1.91 INTENT=speech_natural_explain L=low_open_hip:tucked_rib:inward_body:index_point:0.38 R=relaxed_side:natural_drape:inward_body:soft_open:0.17 SHIFT=-0.9 FACE=curious_wide:0.43:0.52:0.41:open_sparkle GAZE=-3.2,-0.9,2.1,0.36\nB2 SPK=ai DUR=3.65 INTENT=speech_present_guide L=relaxed_side:natural_drape:inward_body:soft_open:0.14 R=waist_center:tucked_rib:inward_body:spread_expressive:0.37 SHIFT=0.9 FACE=gentle_smile:0.46:0.48:0.33:open_sparkle GAZE=2.7,0.4,-2.2,0.36\nB3 SPK=ai DUR=3.36 INTENT=speech_calm_reassure L=relaxed_side:natural_drape:inward_body:soft_open:0.15 R=relaxed_side:natural_drape:inward_body:soft",
+    "t03_midturn_pivot_pause": "B1 SPK=ai DUR=4.77 INTENT=speech_pensive_thinking L=relaxed_side:natural_drape:inward_body:soft_open:0.17 R=chin_think:tucked_rib:inward_body:lightly_grazing:0.32 SHIFT=-0.7 FACE=pensive:0.18:0.42:0.36:open_sparkle GAZE=2.6,-0.9,2.7,0.30\nB2 SPK=ai DUR=5.05 INTENT=speech_natural_explain L=low_open_hip:tucked_rib:inward_body:soft_open:0.33 R=relaxed_side:natural_drape:inward_body:soft_open:0.15 SHIFT=0.7 FACE=gentle_smile:0.45:0.43:0.28:open_sparkle GAZE=-2.6,0.6,-2.0,0.34",
+    "t04_quiet_whisper_empathy": "B1 SPK=ai DUR=2.04 INTENT=speech_tired_burden L=relaxed_side:natural_drape:inward_body:soft_open:0.18 R=hip_front_flutter:tucked_rib:inward_body:lightly_grazing:0.35 SHIFT=-0.9 FACE=empathetic_sad:0.21:0.41:0.55:open_sparkle GAZE=3.0,1.9,-2.4,0.36\nB2 SPK=ai DUR=2.39 INTENT=speech_warm_empathetic L=chest_heart:tucked_rib:inward_body:lightly_grazing:0.27 R=relaxed_side:natural_drape:inward_body:soft_open:0.17 SHIFT=0.7 FACE=gentle_smile:0.53:0.36:0.34:open_sparkle GAZE=-2.0,1.8,1.8,0.34\nB3 SPK=ai DUR=2.24 INTENT=speech_calm_reassure L=relaxed_side:natural_drape:inward_body:soft_open:0.15 R=relaxed_side:natural_drape:inward_body:soft_open:0.16 SHIFT=-0.4 FACE=gentle_smile:0.44:0.34:0.24:open_sparkle G",
+    "t05_rapid_playful_banter": "B1 SPK=ai DUR=1.86 INTENT=speech_playful_tease L=hip_akimbo:flared_out:inward_body:gentle_curl:0.37 R=relaxed_side:natural_drape:inward_body:soft_open:0.19 SHIFT=-1.3 FACE=confident_smile:0.73:0.56:0.44:wink_r GAZE=3.8,-1.7,-2.9,0.34\nB2 SPK=ai DUR=2.69 INTENT=speech_cheerful_happy L=relaxed_side:natural_drape:inward_body:soft_open:0.18 R=low_open_hip:tucked_rib:inward_body:spread_expressive:0.36 SHIFT=0.9 FACE=joy_bright:0.79:0.59:0.41:open_sparkle GAZE=-1.8,0.6,2.8,0.36\nB3 SPK=ai DUR=2.61 INTENT=speech_calm_reassure L=relaxed_side:natural_drape:inward_body:soft_open:0.14 R=relaxed_side:natural_drape:inward_body:soft_open:0.15 SHIFT=-0.6 FACE=gentle_smile:0.65:0",
+    "t06_sarcastic_begging_trap": "B1 SPK=ai DUR=1.66 INTENT=speech_shy_bashful L=relaxed_side:natural_drape:inward_body:soft_open:0.17 R=cheek_touch:tucked_rib:inward_body:lightly_grazing:0.37 SHIFT=-0.9 FACE=shy_blush:0.57:0.57:0.46:open_sparkle GAZE=5.1,3.0,3.6,0.28\nB2 SPK=ai DUR=3.60 INTENT=speech_playful_tease L=hip_akimbo:flared_out:inward_body:gentle_curl:0.34 R=relaxed_side:natural_drape:inward_body:soft_open:0.16 SHIFT=1.3 FACE=confident_smile:0.72:0.56:0.38:open_sparkle GAZE=-3.6,-0.5,-3.0,0.34\nB3 SPK=ai DUR=3.61 INTENT=speech_calm_reassure L=relaxed_side:natural_drape:inward_body:soft_open:0.14 R=relaxed_side:natural_drape:inward_body:soft_open:0.15 SHIFT=-0.6 FACE=gentle_smile:0.62:0.45:0.31:open_sparkle GAZE=1.2,0.7,1.",
+    "t07_dynamic_shy_to_bright": "B1 SPK=ai DUR=2.02 INTENT=speech_playful_tease L=relaxed_side:natural_drape:inward_body:soft_open:0.18 R=hip_akimbo:flared_out:inward_body:gentle_curl:0.36 SHIFT=1.3 FACE=confident_smile:0.73:0.55:0.41:wink_r GAZE=4.4,-0.7,-3.0,0.34\nB2 SPK=ai DUR=2.48 INTENT=speech_cheerful_happy L=low_open_hip:tucked_rib:inward_body:index_point:0.37 R=relaxed_side:natural_drape:inward_body:soft_open:0.16 SHIFT=-0.8 FACE=joy_bright:0.78:0.56:0.40:open_sparkle GAZE=-2.3,0.6,1.9,0.36\nB3 SPK=ai DUR=2.48 INTENT=speech_calm_reassure L=relaxed_side:natural_drape:inward_body:soft_open:0.18 R=relaxed_side:natural_drape:inward_body:soft_open:0.17 SHIFT=0.5 FACE=gentle_smile:0.66:0.44:0.27:open_sparkle G",
+    "t08_farewell_gravity_settle": "B1 SPK=ai DUR=1.65 INTENT=gesture_heart_pose L=chest_heart:tucked_rib:inward_body:lightly_grazing:0.30 R=relaxed_side:natural_drape:inward_body:soft_open:0.16 SHIFT=-0.8 FACE=gentle_smile:0.62:0.50:0.37:open_sparkle GAZE=-2.1,0.7,2.5,0.32\nB2 SPK=ai DUR=2.39 INTENT=speech_cheerful_happy L=relaxed_side:natural_drape:inward_body:soft_open:0.14 R=low_open_hip:tucked_rib:inward_body:gentle_curl:0.35 SHIFT=0.8 FACE=joy_bright:0.74:0.56:0.40:open_sparkle GAZE=2.3,-1.0,-2.6,0.36\nB3 SPK=ai DUR=2.54 INTENT=speech_calm_reassure L=relaxed_side:natural_drape:inward_body:soft_open:0.15 R=relaxed_side:natural_drape:inward_body:soft_open:0.18 SHIFT=-0.5 FACE=gentle_smile:0.56:0.43:0.27"
+  }
+}
