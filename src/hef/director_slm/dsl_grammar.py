@@ -221,7 +221,7 @@ def compute_plan_restraint_ratio(plan: HefTurnPlan) -> float:
     Computes the Natural Conversational Restraint Ratio `[0.0 .. 1.0]`:
     Fraction of speaking hand-time spent in calm/restrained conversational zones (or asymmetric
     one-hand comfort support) rather than bilateral high theatrical waving.
-    Real human speakers sit in `0.60 .. 0.78`.
+    Real human speakers sit in `0.55 .. 0.78`.
     """
     if not plan.beats:
         return 0.0
@@ -229,11 +229,19 @@ def compute_plan_restraint_ratio(plan: HefTurnPlan) -> float:
     restrained_w = 0.0
     for b in plan.beats:
         dur = max(0.2, b.dur_sec)
-        l_rest = 1.0 if b.l_zone in RESTRAINED_COMFORT_ZONES else (0.35 if b.l_zone not in HIGH_THEATRICAL_ZONES else 0.0)
-        r_rest = 1.0 if b.r_zone in RESTRAINED_COMFORT_ZONES else (0.35 if b.r_zone not in HIGH_THEATRICAL_ZONES else 0.0)
-        bilateral_pen = 0.15 if (l_rest < 0.5 and r_rest < 0.5) else 0.0
+        def _zone_rest(z: str) -> float:
+            if z == "relaxed_side":
+                return 1.00
+            if z in RESTRAINED_COMFORT_ZONES:
+                return 0.72
+            if z not in HIGH_THEATRICAL_ZONES:
+                return 0.42
+            return 0.10
+        l_rest = _zone_rest(b.l_zone)
+        r_rest = _zone_rest(b.r_zone)
+        bilateral_pen = 0.22 if (l_rest < 0.5 and r_rest < 0.5) else 0.0
         pulse_pen = 0.20 if max(b.l_pulse, b.r_pulse) > 0.80 and b.intent != "gesture_wave_hello" else 0.0
-        beat_score = max(0.0, min(1.0, min(l_rest, r_rest) - bilateral_pen - pulse_pen))
+        beat_score = max(0.0, min(1.0, 0.5 * (l_rest + r_rest) - bilateral_pen - pulse_pen))
         restrained_w += dur * beat_score
         total_w += dur
     return float(restrained_w / max(1e-6, total_w))
@@ -269,7 +277,7 @@ def validate_hef_plan_kinematics(plan: HefTurnPlan, check_restraint: bool = True
 
     if check_restraint and len(plan.beats) >= 2:
         restraint = compute_plan_restraint_ratio(plan)
-        if restraint < 0.35 and plan.mood not in ("cheerful_joy", "playful_tease"):
+        if restraint < 0.40:
             violations.append(f"theatrical_overacting_low_restraint_{restraint:.2f}")
         for i, b in enumerate(plan.beats):
             if b.l_palm == "up_supinated" and b.r_palm == "up_supinated":
@@ -316,19 +324,19 @@ def resolve_bio_ik_arm_anchor(
     )
 
     if zone == "low_open_hip":
-        u_dir = _norm3(s * (0.22 + el_add), -0.95, 0.08)
-        f_dir = _norm3(s * 0.36, -0.76, 0.54)
-        h_dir = _norm3(s * 0.34, -0.82, 0.46)
+        u_dir = _norm3(s * (0.24 + el_add), -0.93, 0.14)
+        f_dir = _norm3(s * 0.46, -0.50, 0.73)
+        h_dir = _norm3(s * 0.48, -0.62, 0.62)
         wr_rel = 0.5 * (u_dir + f_dir)
     elif zone == "waist_center":
-        u_dir = _norm3(s * (0.24 + el_add), -0.95, -0.02)
-        f_dir = _norm3(-s * 0.30, -0.74, 0.60)
-        h_dir = _norm3(-s * 0.36, -0.78, 0.51)
+        u_dir = _norm3(s * (0.28 + el_add), -0.92, -0.04)
+        f_dir = _norm3(-s * 0.48, -0.25, 0.84)
+        h_dir = _norm3(-s * 0.56, -0.34, 0.75)
         wr_rel = 0.5 * (u_dir + f_dir)
     elif zone == "hip_front_flutter":
-        u_dir = _norm3(s * (0.26 + el_add), -0.94, 0.04)
-        f_dir = _norm3(-s * 0.28, -0.78, 0.56)
-        h_dir = _norm3(-s * 0.26, -0.84, 0.48)
+        u_dir = _norm3(s * (0.30 + el_add), -0.92, 0.04)
+        f_dir = _norm3(-s * 0.50, -0.54, 0.68)
+        h_dir = _norm3(-s * 0.40, -0.68, 0.61)
         wr_rel = 0.5 * (u_dir + f_dir)
     elif zone == "chest_heart":
         u_dir = _norm3(s * (0.32 + el_add), -0.78, 0.52)
@@ -514,12 +522,12 @@ def compile_hef_plan_to_sem_cond_30hz(plan: HefTurnPlan, fps: int = 30) -> np.nd
         raw_goal[idx, 30] = prev_b.arousal * (1.0 - w_tr) + cur_b.arousal * w_tr
         raw_goal[idx, 31] = 0.0 if is_user else (1.0 if cur_b.lid_mode == "closed_laugh" else 0.92)
 
-    # Silky proximal-to-distal critically-damped smoothing (`omega = 4.2 rad/s` for natural fluid inertia!)
+    # Responsive proximal-to-distal critically-damped smoothing (`omega = 5.6 rad/s` matching browser muscle cascade!)
     smoothed = np.zeros_like(raw_goal)
     pos = raw_goal[0].copy()
     vel = np.zeros(SEM_COND_DIM, dtype=np.float32)
     dt = 1.0 / fps
-    om = 4.2
+    om = 5.6
     exp_f = math.exp(-om * dt)
     for f in range(total_frames):
         err = pos - raw_goal[f]

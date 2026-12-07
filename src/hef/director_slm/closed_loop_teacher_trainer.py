@@ -93,7 +93,7 @@ def _encode_supervised_batch(
     prompts: list[str],
     targets: list[str],
     device: torch.device,
-    max_len: int = 832,
+    max_len: int = 1024,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     prefixes = [_format_chat_pair(tok, p, None) for p in prompts]
     fulls = [_format_chat_pair(tok, p, t) for p, t in zip(prompts, targets)]
@@ -236,7 +236,7 @@ def evaluate_closed_loop_teacher_with_flow(
         model,
         tok,
         chat_prompts,
-        max_new_tokens=360,
+        max_new_tokens=560,
         do_sample=False,
         gen_batch_size=gen_batch_size,
     )
@@ -357,8 +357,8 @@ def evaluate_closed_loop_teacher_with_flow(
         llm_gate_failures.append(f"IntentSubtext_MacroF1={macro_f1:.3f} < 0.86")
     if dpo_acc < 88.0:
         llm_gate_failures.append(f"DPO_PrefAcc={dpo_acc:.1f}% < 88%")
-    if not (58.0 <= mean_restraint_pct <= 88.0):
-        llm_gate_failures.append(f"NaturalRestraint={mean_restraint_pct:.1f}% outside [58%, 88%]")
+    if not (42.0 <= mean_restraint_pct <= 78.0):
+        llm_gate_failures.append(f"NaturalRestraint={mean_restraint_pct:.1f}% outside [42%, 78%]")
 
     return {
         "CE_Loss": round(ce_loss, 4),

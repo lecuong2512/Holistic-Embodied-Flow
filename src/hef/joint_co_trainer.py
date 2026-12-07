@@ -21,6 +21,7 @@ from hef.director_slm.closed_loop_teacher_trainer import (
     evaluate_closed_loop_teacher_with_flow,
     evaluate_dpo_preference_stats,
 )
+from hef.director_slm.dsl_grammar import compile_hef_plan_to_sem_cond_30hz, parse_hef_dsl
 from hef.director_slm.teacher_distill import load_hf_causal_lm_4bit_or_bf16
 from hef.director_slm.train_director_lora import (
     compute_kinematic_dpo_loss,
@@ -251,60 +252,96 @@ def run_simultaneous_joint_epoch(
     opt_joint.zero_grad(set_to_none=True)
     step_cnt = 0
 
-    for s in range(0, len(perm), batch_size):
-        idxs = perm[s : s + batch_size]
-        batch_recs = [train_recs[int(i)] for i in idxs]
-        m_idxs = torch.from_numpy(paired_mocap_idx[idxs]).long()
+    # Attach single-tensor final-norm hook to avoid allocating all 64 layers of hidden_states in VRAM!
+    norm_mod = None
+    for cand_path in ("model.language_model.norm", "language_model.norm", "model.norm"):
+        cur_m: Any = llm
+        for part in cand_path.split("."):
+            cur_m = getattr(cur_m, part, None)
+            if cur_m is None:
+                break
+        if cur_m is not None:
+            norm_mod = cur_m
+            break
 
-        inp, attn, lbl = _encode_supervised_batch(
-            tok, [r["prompt"] for r in batch_recs], [r["chosen_dsl"] for r in batch_recs], device
-        )
-        hol = train_ds["holistic"][m_idxs].to(device)
-        aud = train_ds["audio_cond"][m_idxs].to(device)
-        sem_gt = train_ds["sem_cond"][m_idxs].to(device)
-        pmask = train_ds["palm_mask"][m_idxs].to(device)
-        iid = train_ds["intent_id"][m_idxs].to(device)
-        xp, xg = hol[:, :16, :], hol[:, 16:, :]
+    captured_h: dict[str, torch.Tensor] = {}
+    hook_handle = None
+    if norm_mod is not None:
+        def _capture_final_norm(_m: Any, _inp: Any, out_t: Any) -> None:
+            captured_h["last"] = out_t[0] if isinstance(out_t, tuple) else out_t
+        hook_handle = norm_mod.register_forward_hook(_capture_final_norm)
 
-        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
-            out = llm(input_ids=inp, attention_mask=attn, output_hidden_states=True)
-            logits = out.logits
-            last_h = out.hidden_states[-1]
+    try:
+        for s in range(0, len(perm), batch_size):
+            idxs = perm[s : s + batch_size]
+            batch_recs = [train_recs[int(i)] for i in idxs]
+            m_idxs = torch.from_numpy(paired_mocap_idx[idxs]).long()
 
-            shift_logits = logits[:, :-1, :].contiguous()
-            shift_lbl = lbl[:, 1:].contiguous()
-            loss_ce = F.cross_entropy(
-                shift_logits.view(-1, shift_logits.size(-1)),
-                shift_lbl.view(-1),
-                ignore_index=-100,
+            inp, attn, lbl = _encode_supervised_batch(
+                tok, [r["prompt"] for r in batch_recs], [r["chosen_dsl"] for r in batch_recs], device
             )
+            hol = train_ds["holistic"][m_idxs].to(device)
+            aud = train_ds["audio_cond"][m_idxs].to(device)
+            sem_mocap = train_ds["sem_cond"][m_idxs].to(device)
+            dsl_sems = []
+            for r in batch_recs:
+                sc = compile_hef_plan_to_sem_cond_30hz(parse_hef_dsl(r["chosen_dsl"]), fps=30)
+                sc32 = np.pad(sc, ((0, max(0, 32 - sc.shape[0])), (0, 0)), mode="edge")[:32]
+                dsl_sems.append(sc32)
+            sem_dsl = torch.from_numpy(np.stack(dsl_sems, axis=0)).to(device=device, dtype=sem_mocap.dtype)
+            sem_gt = 0.50 * sem_mocap + 0.50 * sem_dsl
+            pmask = train_ds["palm_mask"][m_idxs].to(device)
+            iid = train_ds["intent_id"][m_idxs].to(device)
+            xp, xg = hol[:, :16, :], hol[:, 16:, :]
 
-            # Differentiable Latent Bio-IK Conditioning from LLM hidden states!
-            pooled_h = extract_masked_plan_hidden(last_h, lbl)
-            sem_hat = bridge(pooled_h)  # [B, 32, 32]
-            loss_bridge = F.smooth_l1_loss(sem_hat.float(), sem_gt.float(), beta=0.04)
+            captured_h.clear()
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                if hook_handle is not None:
+                    out = llm(input_ids=inp, attention_mask=attn, use_cache=False)
+                    last_h = captured_h["last"]
+                else:
+                    out = llm(input_ids=inp, attention_mask=attn, output_hidden_states=True, use_cache=False)
+                    last_h = out.hidden_states[-1]
+                logits = out.logits
 
-            # Simultaneous 2-Step Coupled HolisticFlowDiT + 52-Bone FK + 61D Face Kinematics!
-            sem_joint = 0.50 * sem_gt + 0.50 * sem_hat.to(sem_gt.dtype)
-            z0 = torch.randn_like(xg) * 0.25
-            x_pred_381 = sample_rectified_flow_ode(flow_model, xp, aud, sem_joint, iid, steps=2, z_init=z0)
-            g_dict = compute_holistic_geometric_losses(x_pred_381.float(), xg.float(), pmask.float(), fk, enable_geom=True)
-            loss_motion_face = g_dict["total_geom"]
+                shift_logits = logits[:, :-1, :].contiguous()
+                shift_lbl = lbl[:, 1:].contiguous()
+                loss_ce = F.cross_entropy(
+                    shift_logits.view(-1, shift_logits.size(-1)),
+                    shift_lbl.view(-1),
+                    ignore_index=-100,
+                )
 
-            loss_total = loss_ce + 1.5 * loss_bridge + 0.35 * loss_motion_face
+                # Differentiable Latent Bio-IK Conditioning from LLM hidden states!
+                pooled_h = extract_masked_plan_hidden(last_h, lbl)
+                sem_hat = bridge(pooled_h)  # [B, 32, 32]
+                loss_bridge = F.smooth_l1_loss(sem_hat.float(), sem_gt.float(), beta=0.04)
 
-        (loss_total / grad_accum).backward()
-        ce_list.append(float(loss_ce.item()))
-        br_list.append(float(loss_bridge.item()))
-        fl_list.append(float(loss_motion_face.item()))
-        fk_list.append(float(g_dict["fk_pos"].item()))
-        step_cnt += 1
+                # Simultaneous 2-Step Coupled HolisticFlowDiT + 52-Bone FK + 61D Face Kinematics!
+                sem_joint = 0.50 * sem_gt + 0.50 * sem_hat.to(sem_gt.dtype)
+                z0 = torch.randn_like(xg) * 0.25
+                x_pred_381 = sample_rectified_flow_ode(flow_model, xp, aud, sem_joint, iid, steps=2, z_init=z0)
+                g_dict = compute_holistic_geometric_losses(x_pred_381.float(), xg.float(), pmask.float(), fk, enable_geom=True)
+                loss_motion_face = g_dict["total_geom"]
 
-        if step_cnt % grad_accum == 0 or (s + batch_size) >= len(perm):
-            all_trainable = [p for g in opt_joint.param_groups for p in g["params"] if p.grad is not None]
-            torch.nn.utils.clip_grad_norm_(all_trainable, 1.0)
-            opt_joint.step()
-            opt_joint.zero_grad(set_to_none=True)
+                loss_total = loss_ce + 1.5 * loss_bridge + 0.35 * loss_motion_face
+
+            (loss_total / grad_accum).backward()
+            ce_list.append(float(loss_ce.item()))
+            br_list.append(float(loss_bridge.item()))
+            fl_list.append(float(loss_motion_face.item()))
+            fk_list.append(float(g_dict["fk_pos"].item()))
+            step_cnt += 1
+
+            if step_cnt % grad_accum == 0 or (s + batch_size) >= len(perm):
+                all_trainable = [p for g in opt_joint.param_groups for p in g["params"] if p.grad is not None]
+                torch.nn.utils.clip_grad_norm_(all_trainable, 1.0)
+                opt_joint.step()
+                opt_joint.zero_grad(set_to_none=True)
+    finally:
+        if hook_handle is not None:
+            hook_handle.remove()
+        captured_h.clear()
 
     return {
         "train_llm_ce": round(float(np.mean(ce_list)), 4),
