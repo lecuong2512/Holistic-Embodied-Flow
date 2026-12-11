@@ -7,7 +7,7 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
-# Datasets, Checkpoints & Large Binaries (tracked via SHA-256 manifests, not raw GB blobs)
+# Datasets, Checkpoints & Large Binaries (tracked via SHA-256 manifests & Hugging Face, not raw GB blobs)
 data/raw/
 data/processed/*.npz
 data/processed/*.pt
@@ -19,12 +19,29 @@ outputs/
 *.pt
 *.pth
 *.onnx.data
+*.gguf
+*.vrm
+*.wav
+.env
+.hf_cache/
+.triton_cache/
+studio/static/vendor/
+studio/static/tts_cache/
+studio/static/models/*.vrm
 
-# Keep exported lightweight ONNX / JSON manifests & split manifests tracked!
+# Keep exported lightweight ONNX / JSON manifests, benchmark tables, 300-DPI figures & inline GIFs tracked!
 !manifests/*.json
 !configs/*.yaml
 !configs/*.json
 !exports/*.json
+!results/figures/*.png
+!results/figures/*.svg
+!results/qa_video/*.gif
+!results/qa_video/*.jpg
+!results/qa_video/*.png
+!results/omni_full55_benchmarks/*.json
+!results/tables/*.csv
+!results/tables/*.tex
 
 # OS / IDE
 .DS_Store

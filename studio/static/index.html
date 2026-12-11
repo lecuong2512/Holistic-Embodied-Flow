@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HEF Standalone 3D Embodied QA Studio</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/static/vendor/three.module.min.js",
+      "three/addons/": "/static/vendor/jsm/",
+      "@pixiv/three-vrm": "/static/vendor/three-vrm.module.min.js"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-0: #090d16;
+      --bg-1: #101726;
+      --bg-2: #172033;
+      --border: rgba(148, 163, 184, 0.2);
+      --text-0: #f1f5f9;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-0);
+      color: var(--text-0);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 9999;
+      background: var(--accent);
+      color: #090d16;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .topbar {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.err { background: var(--err); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      height: calc(100vh - 52px);
+    }
+    .stage-wrap {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #182640 0%, #090d16 78%);
+      overflow: hidden;
+    }
+    #stage-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cam-toolbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .cam-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(16, 23, 38, 0.86);
+      backdrop-filter: blur(10px);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      pointer-events: auto;
+    }
+    .btn {
+      background: var(--bg-2);
+      color: var(--text-0);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #22304a; border-color: rgba(56, 189, 248, 0.5); }
+    .btn.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #0369a1; }
+    .btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+    }
+    .hud-live {
+      position: absolute;
+      bottom: 72px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 10px;
+    }
+    .caption-box {
+      max-width: 68%;
+      background: rgba(9, 13, 22, 0.86);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      backdrop-filter: blur(8px);
+    }
+    .caption-beat {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-telem {
+      background: rgba(9, 13, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+    }
+    .timeline-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      height: 48px;
+      background: rgba(16, 23, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 10px;
+      backdrop-filter: blur(10px);
+    }
+    #timeline-slider { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .time-readout {
+      font-size: 12px;
+      color: var(--text-1);
+      min-width: 96px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .side-panel {
+      background: var(--bg-1);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+    .tablist {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #0c1220;
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--text-2);
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-0);
+      border-bottom-color: var(--accent);
+      background: rgba(56, 189, 248, 0.07);
+    }
+    .tab-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tab-panel[hidden] { display: none; }
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    label { font-size: 12px; font-weight: 600; color: var(--text-1); }
+    textarea, input[type="text"], select {
+      width: 100%;
+      background: #0b101b;
+      color: var(--text-0);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    textarea.mono {
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      white-space: pre;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .preset-btn {
+      text-align: left;
+      padding: 8px 9px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .prog-track {
+      height: 6px;
+      background: #090d16;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kv-val { font-weight: 700; color: var(--text-0); }
+    .ok-txt { color: var(--ok); }
+    .warn-txt { color: var(--warn); }
+    .err-txt { color: var(--err); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#content" class="skip-link">Chuyển đến khu vực QA chính</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>HEF Standalone 3D Embodied QA</span>
+      <span class="pill" title="Tách biệt hoàn toàn khỏi MIRAI">Độc lập 100% (Port 7865)</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <span class="pill"><span class="dot" id="api-dot"></span><span id="api-badge">API Key: Đang kiểm tra...</span></span>
+      <span class="pill"><span class="dot" id="onnx-dot"></span><span id="onnx-badge">Flow ONNX: omni_holistic_flow_8l.onnx (86.09 MB · 144D->381D @ 30Hz)</span></span>
+      <span class="pill"><span class="dot warn" id="llm-dot"></span><span id="llm-badge">HEF-Omni-v2 Qwen3.5-4B: Đang kiểm tra...</span></span>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1" class="layout">
+    <section class="stage-wrap" aria-label="Sân khấu 3D kiểm chứng khung xương và biểu cảm">
+      <canvas id="stage-canvas"></canvas>
+
+      <div id="quad4-overlay" hidden style="position:absolute; inset:0; pointer-events:none;">
+        <div style="position:absolute; left:54%; top:0; bottom:0; width:1px; background:rgba(56,189,248,0.35);"></div>
+        <div style="position:absolute; left:54%; right:0; top:33.33%; height:1px; background:rgba(56,189,248,0.35);"></div>
+        <div style="position:absolute; left:54%; right:0; top:66.66%; height:1px; background:rgba(56,189,248,0.35);"></div>
+        <span style="position:absolute; left:14px; top:56px; background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 1 · TOÀN THÂN 0° (Kiểm tra Tay nghỉ & Chân/Eo)</span>
+        <span style="position:absolute; left:calc(54% + 10px); top:56px; background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 2 · CẬN CẢNH CON NGƯƠI, MÍ SOLE &amp; MIỆNG 52-FACS</span>
+        <span style="position:absolute; left:calc(54% + 10px); top:calc(33.33% + 8px); background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 3 · CẬN CẢNH 30 KHỚP ĐỐT NGÓN TAY (Auto-Track)</span>
+        <span style="position:absolute; left:calc(54% + 10px); top:calc(66.66% + 8px); background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 4 · NGANG +90° SOI QUỸ ĐẠO TAY, TỐC ĐỘ &amp; CỘT SỐNG</span>
+      </div>
+
+      <div class="cam-toolbar">
+        <div class="cam-group" role="group" aria-label="Góc máy quay kiểm định">
+          <button type="button" class="btn active" data-cam="full">Toàn thân 0°</button>
+          <button type="button" class="btn" data-cam="quad4">4 Góc QA Đồng Thời</button>
+          <button type="button" class="btn" data-cam="face">Cận cảnh Miệng & Mắt</button>
+          <button type="button" class="btn" data-cam="hands">Cận cảnh Bàn Tay</button>
+          <button type="button" class="btn" data-cam="side90">Ngang +90° Soi Tay</button>
+        </div>
+
+        <div class="cam-group" role="group" aria-label="Chọn mô hình nhân vật 3D">
+          <select id="vrm-select" aria-label="Chọn nhân vật VRM" style="width:155px; padding:5px 8px;">
+            <option value="MIRAI.vrm">Nhân vật: MIRAI.vrm</option>
+            <option value="Mornye.vrm">Nhân vật: Mornye.vrm</option>
+          </select>
+          <label class="btn" style="display:inline-flex; align-items:center; margin:0;">
+            Tải .VRM khác
+            <input type="file" id="vrm-upload" accept=".vrm" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="hud-live">
+        <div class="caption-box">
+          <div class="caption-beat" id="live-beat-tag">Sẵn sàng — Hai tay thả lỏng tự nhiên theo trọng lực (relaxed_side)</div>
+          <div id="live-caption-text">Chọn một kịch bản kiểm định vi cơ quan bên phải hoặc nhập yêu cầu chi tiết từng bộ phận để chạy trực tiếp.</div>
+        </div>
+        <div class="mini-telem">
+          <div>Con ngươi (Pupil): <strong id="hud-pupil">0.350</strong> · Khẩu hình: <strong id="hud-mouth">0.000</strong></div>
+          <div>Mắt L / R: <strong id="hud-eyes-lr">0.0° / 0.0°</strong> · Mí L / R: <strong id="hud-blink">0.00 / 0.00</strong></div>
+          <div>Tốc độ Mắt/Tay: <strong id="hud-organ-spd">1.0x / 1.0x</strong> · Hở 2 tay: <strong id="hud-hand-dist" class="ok-txt">-- cm</strong></div>
+        </div>
+      </div>
+
+      <div class="timeline-bar">
+        <button type="button" class="btn primary" id="btn-play-pause">Tạm dừng</button>
+        <input type="range" id="timeline-slider" min="0" max="100" value="0" aria-label="Thanh tua khung hình 30Hz" />
+        <select id="speed-select" aria-label="Tốc độ phát" style="width:82px; padding:5px 6px;">
+          <option value="1">1.0x</option>
+          <option value="0.5">0.5x</option>
+          <option value="0.25">0.25x</option>
+        </select>
+        <span class="time-readout" id="time-readout">0.00s / 0.00s</span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="tablist" role="tablist" aria-label="Bảng điều khiển QA">
+        <button type="button" role="tab" class="tab-btn" id="tab-chat" aria-selected="true" aria-controls="panel-chat" tabindex="0">1. Hội Thoại & Kịch Bản</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-dsl" aria-selected="false" aria-controls="panel-dsl" tabindex="-1">2. Sửa Xương HEF-DSL</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-metrics" aria-selected="false" aria-controls="panel-metrics" tabindex="-1">3. Chỉ Số Vật Lý</button>
+      </div>
+
+      <div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" class="tab-panel">
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="card-title">Hội Thoại Live (API Trả Lời · Biên Đạo 100% Local)</div>
+            <button type="button" class="btn" id="btn-clear-chat" style="padding:3px 8px; font-size:11px;">Xoá hội thoại</button>
+          </div>
+          <div id="chat-feed" aria-live="polite" style="max-height:148px; overflow-y:auto; background:#0b101b; border:1px solid var(--border); border-radius:7px; padding:8px 10px; font-size:12px; line-height:1.45; display:flex; flex-direction:column; gap:6px;">
+            <div style="color:var(--text-2);">API Key <strong>chỉ sinh câu trả lời</strong>; toàn bộ biên đạo vi cơ quan chạy <strong>100% trên Local</strong> (Co-Trained <code>HEF-Omni-v2 Qwen3.5-4B + 200 LoRA</code> -&gt; <code>omni_holistic_flow_8l.onnx</code> <code>144D -&gt; 381D</code>).</div>
+          </div>
+          <label for="inp-user">Tin nhắn của bạn (Enter để gửi ngay):</label>
+          <textarea id="inp-user" rows="2" placeholder="Nhập câu trò chuyện bất kỳ rồi nhấn Enter..."></textarea>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:2px;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="chk-tts" checked /> Giọng TTS &amp; Formant 30Hz
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#38bdf8;" title="Phát tiếng và cử động ngay khi nhịp B1 vừa sinh xong, không lặp lại khi nối nhịp nền">
+                <input type="checkbox" id="chk-b1-stream" checked /> ⚡ Phát tức thì từ nhịp B1
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#fbbf24;" title="Khi bật: tắt toàn bộ lớp hậu kiểm từ khóa Grounder để kiểm tra trần trụi năng lực biên đạo nguyên bản 100% của từng model LLM">
+                <input type="checkbox" id="chk-raw-llm" /> 🧪 Raw LLM 100% (Tắt Grounder)
+              </label>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="persona-select" style="white-space:nowrap; font-size:11.5px; color:var(--text-1);">Tính cách:</label>
+              <select id="persona-select" style="padding:5px 8px; font-size:12px;" title="Điều khiển phong cách phản xạ cơ thể, ánh mắt và biểu cảm tự nhiên theo tính cách nhân vật">
+                <option value="" selected>Tự động theo ngữ cảnh hội thoại</option>
+                <option value="mirai_warm_bright">Mirai — Ấm áp, tươi sáng &amp; đồng cảm</option>
+                <option value="mornye_calm_kuudere">Mornye — Điềm tĩnh, thanh lịch &amp; tiết chế (Kuudere)</option>
+                <option value="playful_mischievous_tease">Tinh nghịch, lém lỉnh &amp; hay trêu chọc</option>
+                <option value="shy_gentle_introvert">Nhút nhát, dễ ngại ngùng đỏ mặt</option>
+                <option value="energetic_genki_idol">Sôi nổi, năng lượng cao (Genki Idol)</option>
+                <option value="intellectual_calm_mentor">Điềm đạm, phân tích mạch lạc (Mentor)</option>
+                <option value="tsundere_proud_defensive">Ngoài lạnh trong ấm (Tsundere)</option>
+                <option value="sleepy_cozy_late_night">Trầm ấm đêm khuya, êm dịu</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="motion-speed-select" style="white-space:nowrap; font-size:11.5px; color:var(--text-1);">Tốc độ động tác:</label>
+              <select id="motion-speed-select" style="padding:5px 8px; font-size:12px;" title="Điều khiển tốc độ thực hiện động tác tay/thân độc lập với tốc độ giọng nói (cũng có thể gõ 'từ từ', 'thật chậm', 'thật nhanh', 'trong 3 giây' trong câu chat)">
+                <option value="0.32">Rất chậm mượt (0.32x)</option>
+                <option value="0.55">Chậm rãi (0.55x)</option>
+                <option value="1.0" selected>Tự nhiên (1.0x)</option>
+                <option value="1.75">Nhanh (1.75x)</option>
+                <option value="2.45">Rất nhanh / Dứt khoát (2.45x)</option>
+              </select>
+            </div>
+            <button type="button" class="btn primary" id="btn-run-live" style="width:100%; padding:8px;">Gửi &amp; Diễn Hoạt Local (~44 tok/s)</button>
+          </div>
+          <details style="margin-top:2px; font-size:11.5px; color:var(--text-2);">
+            <summary style="cursor:pointer; user-select:none; color:var(--text-1); font-weight:600;">Tuỳ chọn nâng cao: Đổi API Key trả lời / Ghi đè lời thoại cố định</summary>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+              <label for="inp-api-key">Đổi Gemini / OpenAI API Key (chỉ dùng sinh lời thoại):</label>
+              <div style="display:flex; gap:6px;">
+                <input type="password" id="inp-api-key" placeholder="AIza... hoặc sk-..." style="flex:1; background:#0b101b; color:var(--text-0); border:1px solid var(--border); border-radius:7px; padding:6px 8px; font-size:12px;" />
+                <button type="button" class="btn" id="btn-save-api-key">Lưu Key</button>
+              </div>
+              <label for="inp-api-model">Model API trả lời thoại (mặc định: gemini-3.5-flash-lite):</label>
+              <input type="text" id="inp-api-model" value="gemini-3.5-flash-lite" />
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; margin-top:2px;">
+                <input type="checkbox" id="chk-manual-reply" /> Ghi đè lời thoại cố định (không gọi API sinh lời thoại)
+              </label>
+              <textarea id="inp-reply" rows="2" placeholder="Chỉ dùng khi tích ô 'Ghi đè lời thoại cố định' ở trên..."></textarea>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Local Co-Trained HEF-Omni-Full55-v3 (5 Bản GGUF RTX 3050 + 2 Flow ONNX)</div>
+          <div id="llm-detail-msg" style="font-size:11.5px; color:var(--text-1); line-height:1.4;">Đang kết nối...</div>
+          <div class="prog-track"><div class="prog-fill" id="llm-prog-fill"></div></div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+            <label for="local-llm-select" style="white-space:nowrap; font-size:11.5px;">Local Student:</label>
+            <select id="local-llm-select" style="padding:4px 8px; font-size:11.5px;">
+              <option value="2b" selected>Qwen3.5-2B Q4_K_M Full55-v3 (1.23 GiB · 86.4 tok/s · 100% Schema)</option>
+              <option value="0.8b">Qwen3.5-0.8B Q5_K_M Full55-v3 (568 MB · 133.8 tok/s · Ultra-Edge)</option>
+              <option value="4b">Qwen3.5-4B Slim Q3_K_M Full55-v3 (2.04 GiB · 41.0 tok/s · Chủ lực RTX 3050)</option>
+              <option value="4b_q4">Qwen3.5-4B MaxPrec Q4_K_M Full55-v3 (2.62 GiB · 40.4 tok/s · Chính xác nhất)</option>
+              <option value="gemma4_e2b">Gemma-4-E2B Q4_K_M+F16-PLE Full55-v3 (2.57 GiB · 63.4 tok/s · Google Gemma 4)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+            <label for="flow-variant-select" style="white-space:nowrap; font-size:11.5px;">Flow DiT ONNX:</label>
+            <select id="flow-variant-select" style="padding:4px 8px; font-size:11.5px;">
+              <option value="8l" selected>OmniFlow-8L-Full55-v3 Desktop (86.09 MB · 55 Xương · MPJPE 0.80cm)</option>
+              <option value="4l">OmniFlow-4L-Full55-v3 WebLite (20.73 MB · 55 Xương · MPJPE 1.01cm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" id="bench7-card">
+          <div class="card-title">So Sánh Cả 7 Phân Khúc HEF-Omni-Full55-v3 (4 Local RTX 3050 + 3 Colab A100)</div>
+          <div style="font-size:11px; color:var(--text-2); line-height:1.35;">
+            Chạy đối chiếu trực tiếp <strong>12 kịch bản (F8..F12 55 Xương + S1..S7 Song ngữ)</strong> của <strong>5 bản GGUF Local RTX 3050</strong> (<code>0.8B</code>, <code>2B</code>, <code>Gemma-4-E2B</code>, <code>4B Slim/MaxPrec</code>) và <strong>3 bản lớn Colab A100</strong> (<code>9B</code>, <code>27B</code>, <code>122B Teacher</code>):
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <select id="bench7-model-select" aria-label="Chọn 1 trong 7 model đã kiểm thử" style="padding:5px 8px; font-size:11.5px;">
+              <option value="9b_a100">Đang nạp bảng đối chiếu 7 phân khúc Full55-v3...</option>
+            </select>
+            <select id="bench7-scen-select" aria-label="Chọn kịch bản đối chiếu 7 model" style="padding:5px 8px; font-size:11.5px;">
+              <option value="F8_vi_planted_hip_torso_left" selected>F8 (55 Xương — Xoay hông &amp; thân trên chân trụ 0°)</option>
+              <option value="F9_vi_3step_sequential_chain">F9 (Chuỗi 3 nhịp tuần tự B1-&gt;B2-&gt;B3: Trái -&gt; Phải -&gt; Chữ V)</option>
+              <option value="F10_vi_crossturn_pose_release">F10 (Cách ly liên lượt [PREV_TURN]: Xả sạch 2 tay)</option>
+              <option value="F11_vi_shrug_wrist_vulcan_micro">F11 (Vi khớp Xương đòn + Cổ tay + Vulcan splay_4)</option>
+              <option value="F12_vi_lowerbody_high_knee_lift">F12 (Thân dưới 3 trục — Co cao gối trái)</option>
+            </select>
+            <button type="button" class="btn primary" id="btn-play-bench7" style="width:100%; padding:7px;">
+              ▶ Phát &amp; Đối Chiếu Kết Quả 3D Của Model Này
+            </button>
+          </div>
+          <div id="bench7-mini-table" style="font-size:10.5px; color:var(--text-1); font-variant-numeric:tabular-nums; max-height:130px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Kiểm Chứng Vi Cơ Quan HEF-Omni-v2 (144D -> 381D)</div>
+          <div id="omni-presets-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <button type="button" class="btn primary" id="btn-run-dance" style="width:100%; padding:8px; margin-top:2px;">
+            🎵 Chạy Điệu Nhảy 120 BPM (Kiểm chứng đan tay D01/D15 0% đâm xuyên)
+          </button>
+          <div class="preset-grid" id="preset-turns-grid"></div>
+        </div>
+      </div>
+
+      <div id="panel-dsl" role="tabpanel" aria-labelledby="tab-dsl" class="tab-panel" hidden>
+        <div class="card">
+          <div class="card-title">Biên Tập Trực Tiếp Ngữ Pháp HEF-DSL -> Flow ONNX</div>
+          <div style="font-size:11.5px; color:var(--text-2); line-height:1.4;">
+            Chỉnh sửa trực tiếp từng nhịp <code>B1..B4</code> (vùng tay <code>L/R</code>, khuỷu tay, hướng lòng bàn tay, hình dáng ngón, biểu cảm, mí mắt, hướng nhìn) và chạy thẳng qua <code>holistic_embodied_flow.onnx</code>:
+          </div>
+          <textarea id="dsl-editor" class="mono" rows="13"></textarea>
+          <label for="dsl-speech-txt">Lời thoại đi kèm (tuỳ chọn):</label>
+          <input type="text" id="dsl-speech-txt" placeholder="Nhập câu nói nếu muốn test kèm giọng TTS..." />
+          <button type="button" class="btn primary" id="btn-run-dsl">Biên Dịch HEF-DSL -> Chạy 3D ONNX</button>
+        </div>
+      </div>
+
+      <div id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" class="tab-panel" hidden>
+        <div class="card">
+          <div class="card-title">Chẩn Đoán Vật Lý & Giải Phẫu Lượt Hiện Tại</div>
+          <div class="kv-grid">
+            <span>Nguồn sinh kịch bản:</span><span class="kv-val" id="m-source">--</span>
+            <span>Tốc độ sinh Local LLM:</span><span class="kv-val ok-txt" id="m-tps">-- tok/s</span>
+            <span>Thời gian suy luận Flow ONNX:</span><span class="kv-val" id="m-onnx-ms">-- ms</span>
+            <span>Thời lượng / Tổng khung 30Hz:</span><span class="kv-val" id="m-dur">--</span>
+            <span>Hợp lệ giải phẫu (Kinematics):</span><span class="kv-val" id="m-kin-ok">--</span>
+            <span>Độ tiết chế tự nhiên (Restraint):</span><span class="kv-val" id="m-restraint">-- %</span>
+            <span>Khoảng hở 2 tay nhỏ nhất (Min Gap):</span><span class="kv-val" id="m-min-hand">-- cm</span>
+            <span>Va chạm đâm xuyên 2 bàn tay:</span><span class="kv-val" id="m-hand-coll">-- %</span>
+            <span>Xuyên thấu trang phục (Garment SDF):</span><span class="kv-val" id="m-garment-pen">-- %</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Kịch Bản HEF-DSL Đang Phát</div>
+          <textarea id="m-raw-dsl" class="mono" rows="11" readonly></textarea>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <audio id="voice-audio" preload="auto"></audio>
+
+  <script type="module">
+    import * as THREE from 'three'
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+    import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
+
+    // Canonical 52-bone -> VRM HumanBoneName mapping
+    const CANONICAL_TO_VRM_BONE = {
+      Bip001Pelvis: 'hips',
+      Bip001Spine: 'spine',
+      Bip001Spine1: 'chest',
+      Bip001Spine2: 'upperChest',
+      Bip001Neck: 'neck',
+      Bip001Head: 'head',
+      Bip001LClavicle: 'leftShoulder',
+      Bip001LUpperArm: 'leftUpperArm',
+      Bip001LForearm: 'leftLowerArm',
+      Bip001LHand: 'leftHand',
+      Bip001RClavicle: 'rightShoulder',
+      Bip001RUpperArm: 'rightUpperArm',
+      Bip001RForearm: 'rightLowerArm',
+      Bip001RHand: 'rightHand',
+      Bip001LThigh: 'leftUpperLeg',
+      Bip001LCalf: 'leftLowerLeg',
+      Bip001LFoot: 'leftFoot',
+      Bip001LToe0: 'leftToes',
+      Bip001RThigh: 'rightUpperLeg',
+      Bip001RCalf: 'rightLowerLeg',
+      Bip001RFoot: 'rightFoot',
+      Bip001RToe0: 'rightToes',
+      Bip001LFinger0: 'leftThumbMetacarpal',
+      Bip001LFinger01: 'leftThumbProximal',
+      Bip001LFinger02: 'leftThumbDistal',
+      Bip001LFinger11: 'leftIndexProximal',
+      Bip001LFinger12: 'leftIndexIntermediate',
+      Bip001LFinger13: 'leftIndexDistal',
+      Bip001LFinger21: 'leftMiddleProximal',
+      Bip001LFinger22: 'leftMiddleIntermediate',
+      Bip001LFinger23: 'leftMiddleDistal',
+      Bip001LFinger31: 'leftRingProximal',
+      Bip001LFinger32: 'leftRingIntermediate',
+      Bip001LFinger33: 'leftRingDistal',
+      Bip001LFinger41: 'leftLittleProximal',
+      Bip001LFinger42: 'leftLittleIntermediate',
+      Bip001LFinger43: 'leftLittleDistal',
+      Bip001RFinger0: 'rightThumbMetacarpal',
+      Bip001RFinger01: 'rightThumbProximal',
+      Bip001RFinger02: 'rightThumbDistal',
+      Bip001RFinger11: 'rightIndexProximal',
+      Bip001RFinger12: 'rightIndexIntermediate',
+      Bip001RFinger13: 'rightIndexDistal',
+      Bip001RFinger21: 'rightMiddleProximal',
+      Bip001RFinger22: 'rightMiddleIntermediate',
+      Bip001RFinger23: 'rightMiddleDistal',
+      Bip001RFinger31: 'rightRingProximal',
+      Bip001RFinger32: 'rightRingIntermediate',
+      Bip001RFinger33: 'rightRingDistal',
+      Bip001RFinger41: 'rightLittleProximal',
+      Bip001RFinger42: 'rightLittleIntermediate',
+      Bip001RFinger43: 'rightLittleDistal',
+    }
+
+    const canvas = document.getElementById('stage-canvas')
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true })
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.35))
+    renderer.outputColorSpace = THREE.SRGBColorSpace
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.04
+
+    const scene = new THREE.Scene()
+    scene.background = new THREE.Color(0x0b111e)
+
+    const grid = new THREE.GridHelper(6, 24, 0x1e3a5f, 0x132036)
+    scene.add(grid)
+
+    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.15)
+    scene.add(hemi)
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.35)
+    dirLight.position.set(1.4, 2.4, 2.2)
+    scene.add(dirLight)
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55)
+    rimLight.position.set(-1.6, 1.8, -1.5)
+    scene.add(rimLight)
+
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 30)
+    camera.position.set(0, 1.15, 2.55)
+
+    const controls = new OrbitControls(camera, canvas)
+    controls.target.set(0, 0.98, 0)
+    controls.enableDamping = true
+    controls.dampingFactor = 0.08
+    controls.update()
+
+    function resizeStage() {
+      const rect = canvas.parentElement.getBoundingClientRect()
+      renderer.setSize(rect.width, rect.height, false)
+      camera.aspect = rect.width / Math.max(1, rect.height)
+      camera.updateProjectionMatrix()
+    }
+    window.addEventListener('resize', resizeStage)
+    resizeStage()
+
+    let currentVrm = null
+    let isVrm0 = false
+    let baseHipsPos = new THREE.Vector3(0, 0.88, 0)
+    let avatarHeadY = 1.42
+    let avatarChestY = 1.08
+    let rawMorphMeshes = []
+    let activeRawMorphOverrides = {}
+
+    function indexRawMorphMeshes(vrm) {
+      rawMorphMeshes = []
+      activeRawMorphOverrides = {}
+      if (!vrm?.scene) return
+      vrm.scene.traverse((obj) => {
+        if ((obj.isMesh || obj.isSkinnedMesh) && obj.morphTargetDictionary && obj.morphTargetInfluences) {
+          rawMorphMeshes.push(obj)
+        }
+      })
+    }
+
+    function setRawMorph(name, weight) {
+      activeRawMorphOverrides[name] = Math.max(0, Math.min(1, Number(weight) || 0))
+    }
+
+    function flushRawMorphOverrides() {
+      if (!rawMorphMeshes.length) return
+      for (const mesh of rawMorphMeshes) {
+        const dict = mesh.morphTargetDictionary
+        const infl = mesh.morphTargetInfluences
+        for (const [mName, mVal] of Object.entries(activeRawMorphOverrides)) {
+          const idx = dict[mName]
+          if (idx !== undefined) {
+            infl[idx] = mVal
+          }
+        }
+      }
+    }
+
+    const loader = new GLTFLoader()
+    loader.register((parser) => new VRMLoaderPlugin(parser))
+
+    function applyIdleGravityPose(vrm, vrm0Flag) {
+      if (!vrm?.humanoid) return
+      const sgn = vrm0Flag ? -1 : 1
+      const lUp = vrm.humanoid.getNormalizedBoneNode('leftUpperArm')
+      const rUp = vrm.humanoid.getNormalizedBoneNode('rightUpperArm')
+      const lLo = vrm.humanoid.getNormalizedBoneNode('leftLowerArm')
+      const rLo = vrm.humanoid.getNormalizedBoneNode('rightLowerArm')
+      if (lUp) lUp.quaternion.setFromEuler(new THREE.Euler(0.03 * sgn, 0, -1.27 * sgn))
+      if (rUp) rUp.quaternion.setFromEuler(new THREE.Euler(0.03 * sgn, 0, 1.27 * sgn))
+      if (lLo) lLo.quaternion.setFromEuler(new THREE.Euler(0, 0.14, 0))
+      if (rLo) rLo.quaternion.setFromEuler(new THREE.Euler(0, -0.14, 0))
+    }
+
+    async function loadCharacterVrm(url) {
+      document.getElementById('live-beat-tag').textContent = `Đang tải mô hình 3D: ${url} ...`
+      const gltf = await loader.loadAsync(url)
+      const vrm = gltf.userData.vrm
+      if (!vrm) throw new Error('Tệp không chứa dữ liệu VRM hợp lệ')
+
+      if (currentVrm) {
+        scene.remove(currentVrm.scene)
+        VRMUtils.deepDispose(currentVrm.scene)
+        renderer.renderLists.dispose()
+      }
+
+      VRMUtils.removeUnnecessaryVertices(gltf.scene)
+
+      // Drop redundant morph normals/tangents AND strip dummy morph targets from non-face clothing/hair meshes
+      // (e.g. Up_Dressin, Hair_Back+) while keeping facial/eye/mouth/brow meshes 100% intact!
+      const strippedMeshes = new Set()
+      gltf.scene.traverse((obj) => {
+        if ((obj.isMesh || obj.isSkinnedMesh) && obj.geometry?.morphAttributes) {
+          delete obj.geometry.morphAttributes.normal
+          delete obj.geometry.morphAttributes.tangent
+          const posM = obj.geometry.morphAttributes.position
+          if (posM && posM.length > 0) {
+            const tag = `${obj.name || ''} ${obj.material?.name || ''}`.toLowerCase()
+            const isFaceOrEye = /face|facial|head|eye|brow|lash|mouth|lip|tooth|teeth|tongue|body/.test(tag)
+            if (!isFaceOrEye) {
+              obj.geometry.morphAttributes = {}
+              obj.morphTargetInfluences = undefined
+              obj.morphTargetDictionary = undefined
+              strippedMeshes.add(obj)
+            }
+          }
+        }
+      })
+      if (strippedMeshes.size > 0 && vrm.expressionManager?.expressions) {
+        for (const expr of vrm.expressionManager.expressions) {
+          const binds = expr._binds || expr.binds
+          if (!Array.isArray(binds)) continue
+          for (const b of binds) {
+            if (Array.isArray(b.primitives)) {
+              b.primitives = b.primitives.filter((p) => !strippedMeshes.has(p))
+            }
+          }
+        }
+      }
+
+      isVrm0 = String(vrm.meta?.metaVersion ?? '') === '0'
+      if (isVrm0) {
+        VRMUtils.rotateVRM0(vrm)
+      }
+
+      scene.add(vrm.scene)
+      vrm.scene.updateMatrixWorld(true)
+
+      // Normalize character stage height to ~1.56m if needed and record landmarks
+      const box = new THREE.Box3().setFromObject(vrm.scene)
+      const sz = new THREE.Vector3()
+      box.getSize(sz)
+      if (sz.y > 0.2 && (sz.y < 1.15 || sz.y > 1.95)) {
+        const sc = 1.56 / sz.y
+        vrm.scene.scale.setScalar(sc)
+        vrm.scene.updateMatrixWorld(true)
+      }
+      const box2 = new THREE.Box3().setFromObject(vrm.scene)
+      if (Math.abs(box2.min.y) > 0.01) {
+        vrm.scene.position.y -= box2.min.y
+        vrm.scene.updateMatrixWorld(true)
+      }
+
+      const hipsNode = vrm.humanoid?.getNormalizedBoneNode('hips')
+      if (hipsNode) baseHipsPos.copy(hipsNode.position)
+      const headNode = vrm.humanoid?.getRawBoneNode('head') || vrm.humanoid?.getNormalizedBoneNode('head')
+      const chestNode = vrm.humanoid?.getRawBoneNode('upperChest') || vrm.humanoid?.getRawBoneNode('chest')
+      if (headNode) avatarHeadY = headNode.getWorldPosition(new THREE.Vector3()).y
+      if (chestNode) avatarChestY = chestNode.getWorldPosition(new THREE.Vector3()).y
+
+      currentVrm = vrm
+      indexRawMorphMeshes(vrm)
+      applyIdleGravityPose(vrm, isVrm0)
+      vrm.update(0.016)
+      setCameraPreset(activeCamPreset)
+      document.getElementById('live-beat-tag').textContent = `Đã nạp ${url.split('/').pop()} (${isVrm0 ? 'VRM 0.x' : 'VRM 1.0'} · ${rawMorphMeshes.reduce((a, m) => a + Object.keys(m.morphTargetDictionary).length, 0)} micro-morphs) — Sẵn sàng QA`
+    }
+
+    let activeCamPreset = 'full'
+    const auxCamFace = new THREE.PerspectiveCamera(24, 1, 0.05, 20)
+    const auxCamHands = new THREE.PerspectiveCamera(28, 1, 0.05, 20)
+    const auxCamSide = new THREE.PerspectiveCamera(30, 1, 0.05, 20)
+    const _vHeadW = new THREE.Vector3()
+    const _vLHandW = new THREE.Vector3()
+    const _vRHandW = new THREE.Vector3()
+    const _smoothHandTarget = new THREE.Vector3(0.22, 1.12, 0.12)
+    const _smoothHandCamPos = new THREE.Vector3(0.25, 1.16, 0.68)
+
+    function setCameraPreset(preset) {
+      activeCamPreset = preset
+      document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === preset))
+      const qOverlay = document.getElementById('quad4-overlay')
+      if (qOverlay) qOverlay.hidden = preset !== 'quad4'
+      if (preset === 'full') {
+        controls.target.set(0, avatarChestY * 0.90, 0)
+        camera.position.set(0, avatarChestY * 0.98, 2.95)
+      } else if (preset === 'quad4') {
+        controls.target.set(0, avatarChestY * 0.78, 0)
+        camera.position.set(0, avatarChestY * 0.88, 3.45)
+      } else if (preset === 'medium') {
+        controls.target.set(0, avatarChestY * 1.04, 0)
+        camera.position.set(0, avatarChestY * 1.12, 1.48)
+      } else if (preset === 'face') {
+        controls.target.set(0, avatarHeadY + 0.03, 0)
+        camera.position.set(0, avatarHeadY + 0.05, 0.56)
+      } else if (preset === 'hands') {
+        controls.target.set(0, avatarChestY * 0.98, 0.12)
+        camera.position.set(0.18, avatarChestY * 1.06, 0.78)
+      } else if (preset === 'side90') {
+        controls.target.set(0, avatarChestY * 0.95, 0.08)
+        camera.position.set(1.85, avatarChestY * 1.02, 0.08)
+      }
+      controls.update()
+    }
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam))
+    })
+
+    // Playback state
+    let activeStream = null
+    let isPlaying = false
+    let playTimeSec = 0
+    let playSpeed = 1.0
+    let audioDelaySec = 0.0
+    let audioStartedForTurn = false
+    let hotSwapStartSec = null
+    let hotSwapPoseMap = {}
+    const voiceAudio = document.getElementById('voice-audio')
+    const slider = document.getElementById('timeline-slider')
+    const timeReadout = document.getElementById('time-readout')
+
+    const _qA = new THREE.Quaternion()
+    const _qB = new THREE.Quaternion()
+
+    function applyStreamAtTime(tSec) {
+      if (!currentVrm || !activeStream) return
+      const fps = activeStream.fps || 30
+      const nF = activeStream.num_frames
+      const fExact = Math.max(0, Math.min(nF - 1.0001, tSec * fps))
+      const f0 = Math.floor(fExact)
+      const f1 = Math.min(nF - 1, f0 + 1)
+      const alpha = fExact - f0
+
+      const bones = activeStream.bone_names
+      const q0List = activeStream.quats_52x4[f0]
+      const q1List = activeStream.quats_52x4[f1]
+
+      // Handle missing upperChest on some VRM rigs by composing Spine1 * Spine2 onto chest
+      const hasUpperChest = Boolean(currentVrm.humanoid?.getNormalizedBoneNode('upperChest'))
+
+      for (let i = 0; i < bones.length; i++) {
+        const bName = bones[i]
+        let vrmName = CANONICAL_TO_VRM_BONE[bName]
+        if (!vrmName) continue
+        if (bName === 'Bip001Spine2' && !hasUpperChest) continue
+
+        const node = currentVrm.humanoid.getNormalizedBoneNode(vrmName)
+        if (!node) continue
+
+        const a = q0List[i]
+        const b = q1List[i]
+        if (isVrm0) {
+          _qA.set(-a[0], a[1], -a[2], a[3])
+          _qB.set(-b[0], b[1], -b[2], b[3])
+        } else {
+          _qA.set(a[0], a[1], a[2], a[3])
+          _qB.set(b[0], b[1], b[2], b[3])
+        }
+        _qA.slerp(_qB, alpha)
+
+        if (bName === 'Bip001Spine1' && !hasUpperChest) {
+          const a2 = q0List[3]
+          const b2 = q1List[3]
+          const qExtra = new THREE.Quaternion()
+          const qExtraB = new THREE.Quaternion()
+          if (isVrm0) {
+            qExtra.set(-a2[0], a2[1], -a2[2], a2[3])
+            qExtraB.set(-b2[0], b2[1], -b2[2], b2[3])
+          } else {
+            qExtra.set(a2[0], a2[1], a2[2], a2[3])
+            qExtraB.set(b2[0], b2[1], b2[2], b2[3])
+          }
+          qExtra.slerp(qExtraB, alpha)
+          _qA.multiply(qExtra)
+        }
+        if (hotSwapStartSec !== null && hotSwapPoseMap[vrmName]) {
+          const u = Math.max(0, Math.min(1, (tSec - hotSwapStartSec) / 0.42))
+          if (u < 1) {
+            const wSmooth = u * u * (3 - 2 * u)
+            node.quaternion.copy(hotSwapPoseMap[vrmName]).slerp(_qA, wSmooth)
+          } else {
+            node.quaternion.copy(_qA)
+          }
+        } else {
+          node.quaternion.copy(_qA)
+        }
+      }
+      if (hotSwapStartSec !== null && tSec - hotSwapStartSec >= 0.43) {
+        hotSwapStartSec = null
+      }
+
+      const hipsNode = currentVrm.humanoid.getNormalizedBoneNode('hips')
+      if (hipsNode) {
+        const sx = activeStream.root_shift_x_m ? ((1 - alpha) * activeStream.root_shift_x_m[f0] + alpha * activeStream.root_shift_x_m[f1]) : 0
+        const sy = activeStream.root_shift_y_m ? ((1 - alpha) * activeStream.root_shift_y_m[f0] + alpha * activeStream.root_shift_y_m[f1]) : 0
+        const sz = activeStream.root_shift_z_m ? ((1 - alpha) * activeStream.root_shift_z_m[f0] + alpha * activeStream.root_shift_z_m[f1]) : 0
+        hipsNode.position.set(
+          baseHipsPos.x + (isVrm0 ? -sx : sx),
+          baseHipsPos.y + sy,
+          baseHipsPos.z + (isVrm0 ? -sz : sz)
+        )
+        if (activeStream.root_yaw_rad) {
+          const ryaw = (1 - alpha) * activeStream.root_yaw_rad[f0] + alpha * activeStream.root_yaw_rad[f1]
+          if (Math.abs(ryaw) > 1e-4) {
+            const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ryaw)
+            hipsNode.quaternion.premultiply(qYaw)
+          }
+        }
+      }
+
+      // Apply Full 52D FACS/ARKit -> VRM ExpressionManager + Isolated Raw GLTF Micro-Meshes (MIRAI 57 & Mornye 116 morphs!)
+      const em = currentVrm.expressionManager
+      const face0 = activeStream.face_52[f0]
+      const face1 = activeStream.face_52[f1]
+      const idxMap = {}
+      activeStream.arkit_names.forEach((n, idx) => { idxMap[n] = idx })
+      const valAt = (name) => {
+        const k = idxMap[name]
+        return k === undefined ? 0 : (1 - alpha) * face0[k] + alpha * face1[k]
+      }
+
+      const aa = valAt('visemeAa')
+      const ih = valAt('visemeIh')
+      const ou = valAt('visemeOu')
+      const ee = valAt('visemeEe')
+      const oh = valAt('mouthFunnel')
+      const jaw = valAt('jawOpen')
+      const blL = valAt('eyeBlinkLeft')
+      const blR = valAt('eyeBlinkRight')
+      const archL = valAt('eyeHappyArchLeft')
+      const archR = valAt('eyeHappyArchRight')
+      const happyArch = Math.max(archL, archR)
+      const wideL = valAt('eyeWideLeft')
+      const wideR = valAt('eyeWideRight')
+      const rawPupil = idxMap['pupilDilate'] !== undefined ? valAt('pupilDilate') : 0.40
+      const pupil = rawPupil > 0.02 ? rawPupil : 0.40
+      const focusL = valAt('eyeFocusLeft')
+      const smileL = valAt('mouthSmileLeft')
+      const smileR = valAt('mouthSmileRight')
+      const smileSym = Math.min(smileL, smileR)
+      const frownL = valAt('mouthFrownLeft')
+      const frownR = valAt('mouthFrownRight')
+      const pucker = valAt('mouthPucker')
+      const puff = valAt('cheekPuff')
+      const sneer = Math.max(valAt('noseSneerLeft'), valAt('noseSneerRight'))
+      const mLeft = valAt('mouthLeft')
+      const mRight = valAt('mouthRight')
+      const jLeft = valAt('jawLeft')
+      const jRight = valAt('jawRight')
+      const browIn = valAt('browInnerUp')
+      const browDL = valAt('browDownLeft')
+      const browDR = valAt('browDownRight')
+      const browOUL = valAt('browOuterUpLeft')
+      const browOUR = valAt('browOuterUpRight')
+      const sad = Math.max(valAt('eyeSadSlantLeft'), valAt('eyeSadSlantRight'), browIn * 0.5)
+
+      if (em) {
+        em.setValue('aa', Math.min(0.68, Math.max(aa, jaw * 0.78)))
+        em.setValue('ih', Math.min(0.48, ih))
+        em.setValue('ou', Math.min(0.55, Math.max(ou, pucker * 0.65)))
+        em.setValue('ee', Math.min(0.48, ee))
+        em.setValue('oh', Math.min(0.52, oh))
+        em.setValue('blink', 0)
+        em.setValue('blinkLeft', Math.min(1.0, blL))
+        em.setValue('blinkRight', Math.min(1.0, blR))
+        em.setValue('happy', happyArch > 0.55 ? happyArch : 0.0)
+        em.setValue('relaxed', 0.0)
+        em.setValue('sad', Math.min(0.45, sad * 0.5))
+        em.setValue('surprised', Math.min(0.35, Math.max(wideL, wideR) * 0.45))
+
+        for (const n of activeStream.arkit_names) {
+          if (em.getExpression(n)) {
+            em.setValue(n, valAt(n))
+          }
+        }
+      }
+
+      // Isolated Micro-Mesh Overrides for MIRAI.vrm (57 Fcl_* morphs) & Mornye.vrm (116 左/右 morphs)
+      // CRITICAL: Only engage subtle pupil constriction when explicitly commanded (< 0.28), NEVER blank out iris!
+      activeRawMorphOverrides = {}
+      const pupilConstrict = pupil < 0.28 ? Math.max(0, (0.28 - pupil) / 0.20) : 0
+      const pupilExpand = pupil > 0.54 ? Math.max(0, (pupil - 0.54) / 0.36) : 0
+
+      // 1. MIRAI.vrm isolated VRoid Fcl_* micro-meshes (never forces eyes closed via Fcl_ALL_Joy or blanks iris via Iris_Hide!)
+      setRawMorph('Fcl_ALL_Joy', 0)
+      setRawMorph('Fcl_EYE_Close', 0)
+      setRawMorph('Fcl_EYE_Close_L', blL)
+      setRawMorph('Fcl_EYE_Close_R', blR)
+      setRawMorph('Fcl_EYE_Joy_L', archL)
+      setRawMorph('Fcl_EYE_Joy_R', archR)
+      setRawMorph('Fcl_EYE_Surprised', Math.max(wideL, wideR, pupilExpand * 0.42))
+      setRawMorph('Fcl_EYE_Spread', Math.min(0.75, pupilExpand * 0.65 + Math.max(wideL, wideR) * 0.30))
+      setRawMorph('Fcl_EYE_Iris_Hide', Math.min(0.12, pupilConstrict * 0.12))
+      setRawMorph('Fcl_BRW_Surprised', Math.max(browOUL, browOUR))
+      setRawMorph('Fcl_BRW_Angry', Math.max(browDL, browDR, sneer * 0.7))
+      setRawMorph('Fcl_BRW_Sorrow', browIn)
+      setRawMorph('Fcl_BRW_Joy', smileSym * 0.65)
+      setRawMorph('Fcl_MTH_Fun', smileSym * 0.78)
+      setRawMorph('Fcl_MTH_SkinFung_L', Math.max(0, smileL - smileR * 0.35))
+      setRawMorph('Fcl_MTH_SkinFung_R', Math.max(0, smileR - smileL * 0.35))
+      setRawMorph('Fcl_MTH_Small', Math.max(pucker, puff * 0.65))
+      setRawMorph('Fcl_MTH_Sorrow', Math.max(frownL, frownR, puff * 0.35))
+      setRawMorph('Fcl_MTH_Angry', sneer * 0.75)
+
+      // 2. Mornye.vrm isolated Left/Right micro-meshes (116 morphs: pupils, half-lids, single brows, smirks, lateral jaw)
+      const halfL = (blL > 0.16 && blL < 0.82) ? Math.min(1.0, blL * 1.25) : 0
+      const halfR = (blR > 0.16 && blR < 0.82) ? Math.min(1.0, blR * 1.25) : 0
+      setRawMorph('まばたき', 0)
+      setRawMorph('ウィンク', blL >= 0.82 ? blL : blL * 0.55)
+      setRawMorph('ウィンク右', blR >= 0.82 ? blR : blR * 0.55)
+      setRawMorph('じと目左', halfL)
+      setRawMorph('じと目右', halfR)
+      setRawMorph('笑い目左', archL)
+      setRawMorph('笑い目右', archR)
+      setRawMorph('びっくり左', Math.max(wideL, pupilExpand * 0.42))
+      setRawMorph('びっくり右', Math.max(wideR, pupilExpand * 0.42))
+      setRawMorph('瞳小左', Math.min(0.32, pupilConstrict * 0.32))
+      setRawMorph('瞳小右', Math.min(0.32, pupilConstrict * 0.32))
+      setRawMorph('星目', pupilExpand > 0.55 ? (pupilExpand - 0.55) * 0.75 : 0)
+      setRawMorph('キリッ左', focusL * 0.55)
+      setRawMorph('キリッ右', focusL * 0.55)
+      setRawMorph('上左', browOUL)
+      setRawMorph('上右', browOUR)
+      setRawMorph('下左', browDL)
+      setRawMorph('下右', browDR)
+      setRawMorph('怒り左', Math.max(browDL * 0.7, sneer * 0.6))
+      setRawMorph('怒り右', Math.max(browDR * 0.7, sneer * 0.6))
+      setRawMorph('困る', browIn)
+      setRawMorph('口角上げ左', smileL)
+      setRawMorph('口角上げ右', smileR)
+      setRawMorph('口角下げ左', frownL)
+      setRawMorph('口角下げ右', frownR)
+      setRawMorph('口横縮小', pucker)
+      setRawMorph('う２', puff)
+      setRawMorph('鼻上', sneer)
+      setRawMorph('口左', mLeft)
+      setRawMorph('口右', mRight)
+      setRawMorph('齶左', jLeft)
+      setRawMorph('齶右', jRight)
+
+      // Independent Left & Right Eyeball Gaze + 3D Jaw Bone from face_bones_9
+      // Calibrated VRM Anatomical `tanh` Soft-Saturation Curve -> 100% of iris stays inside cornea, 0% white-sclera roll-back!
+      const fb0 = activeStream.face_bones_9?.[f0]
+      const fb1 = activeStream.face_bones_9?.[f1] || fb0
+      let lYawDeg = 0
+      let rYawDeg = 0
+      if (fb0 && fb1) {
+        const lerpFb = (k) => (1 - alpha) * fb0[k] + alpha * fb1[k]
+        const lEye = currentVrm.humanoid.getNormalizedBoneNode('leftEye')
+        const rEye = currentVrm.humanoid.getNormalizedBoneNode('rightEye')
+        const jawBone = currentVrm.humanoid.getNormalizedBoneNode('jaw')
+        const maxYawRad = isVrm0 ? 0.115 : 0.134      // +-6.6 deg on Mornye (VRM0) / +-7.7 deg on MIRAI (VRM1)
+        const maxPitchUpRad = isVrm0 ? 0.065 : 0.080  // +3.7 deg / +4.6 deg upward corneal safe limit
+        const maxPitchDnRad = isVrm0 ? 0.085 : 0.100  // -4.9 deg / -5.7 deg downward corneal safe limit
+        const softYaw = (rad) => maxYawRad * Math.tanh(rad / 0.27)
+        const softPitch = (rad) => {
+          const p = rad * (isVrm0 ? -1 : 1)
+          return p >= 0 ? maxPitchDnRad * Math.tanh(p / 0.23) : maxPitchUpRad * Math.tanh(p / 0.21)
+        }
+        const lPitch = softPitch(lerpFb(3))
+        const lYaw = softYaw(lerpFb(4))
+        const rPitch = softPitch(lerpFb(6))
+        const rYaw = softYaw(lerpFb(7))
+        if (lEye) lEye.quaternion.setFromEuler(new THREE.Euler(lPitch, lYaw, 0, 'YXZ'))
+        if (rEye) rEye.quaternion.setFromEuler(new THREE.Euler(rPitch, rYaw, 0, 'YXZ'))
+        if (jawBone) jawBone.quaternion.setFromEuler(new THREE.Euler(lerpFb(0) * (isVrm0 ? -0.55 : 0.55), lerpFb(1) * 0.45, 0))
+        lYawDeg = (lerpFb(4) * 180) / Math.PI
+        rYawDeg = (lerpFb(7) * 180) / Math.PI
+
+        // Never double-stack Left/Right/Up/Down morphs on top of humanoid leftEye/rightEye bones!
+        if (lEye || rEye) {
+          setRawMorph('Left', 0)
+          setRawMorph('Right', 0)
+          setRawMorph('Up', 0)
+          setRawMorph('Down', 0)
+        } else {
+          const avgYaw = 0.5 * (lerpFb(4) + lerpFb(7))
+          const avgPitch = -0.5 * (lerpFb(3) + lerpFb(6))
+          setRawMorph('Left', Math.max(0, Math.min(0.32, avgYaw * 0.95)))
+          setRawMorph('Right', Math.max(0, Math.min(0.32, -avgYaw * 0.95)))
+          setRawMorph('Up', Math.max(0, Math.min(0.28, avgPitch * 0.95)))
+          setRawMorph('Down', Math.max(0, Math.min(0.28, -avgPitch * 0.95)))
+        }
+      }
+      flushRawMorphOverrides()
+
+      // Live Micro-Organ HUD telemetry update
+      const mouthDom = Math.max(aa, oh, ou, ee, jaw, pucker)
+      const ot = activeStream.organ_telemetry?.[f0]
+      document.getElementById('hud-pupil').textContent = pupil.toFixed(3)
+      document.getElementById('hud-mouth').textContent = mouthDom.toFixed(3)
+      document.getElementById('hud-eyes-lr').textContent = `${lYawDeg.toFixed(1)}° / ${rYawDeg.toFixed(1)}°`
+      document.getElementById('hud-blink').textContent = `${Math.max(blL, archL).toFixed(2)} / ${Math.max(blR, archR).toFixed(2)}`
+      if (ot?.spd_eye_arm) {
+        document.getElementById('hud-organ-spd').textContent = `${ot.spd_eye_arm[0].toFixed(2)}x / ${ot.spd_eye_arm[1].toFixed(2)}x`
+      }
+      const hdCm = activeStream.min_hand_dist_cm?.[f0] ?? 99
+      const hdEl = document.getElementById('hud-hand-dist')
+      hdEl.textContent = `${hdCm.toFixed(2)} cm`
+      hdEl.className = hdCm >= 4.0 ? 'ok-txt' : (hdCm >= 2.5 ? 'warn-txt' : 'err-txt')
+
+      const bLbl = activeStream.beat_labels?.[f0] || ''
+      document.getElementById('live-beat-tag').textContent = bLbl
+      slider.value = String(Math.round((tSec / Math.max(0.01, activeStream.duration_sec)) * 1000))
+      timeReadout.textContent = `${tSec.toFixed(2)}s / ${activeStream.duration_sec.toFixed(2)}s`
+    }
+
+    function updateAuxQuadCameras(snapImmediate = false) {
+      if (!currentVrm?.humanoid) return
+      currentVrm.scene.updateMatrixWorld(true)
+      const headNd = currentVrm.humanoid.getRawBoneNode('head') || currentVrm.humanoid.getNormalizedBoneNode('head')
+      if (headNd) headNd.getWorldPosition(_vHeadW)
+      else _vHeadW.set(0, avatarHeadY, 0)
+
+      auxCamFace.position.set(_vHeadW.x * 0.6, _vHeadW.y + 0.045, _vHeadW.z + 0.50)
+      auxCamFace.lookAt(_vHeadW.x, _vHeadW.y + 0.035, _vHeadW.z)
+
+      const lhNd = currentVrm.humanoid.getRawBoneNode('leftMiddleProximal') || currentVrm.humanoid.getNormalizedBoneNode('leftHand')
+      const rhNd = currentVrm.humanoid.getRawBoneNode('rightMiddleProximal') || currentVrm.humanoid.getNormalizedBoneNode('rightHand')
+      if (lhNd) lhNd.getWorldPosition(_vLHandW)
+      else _vLHandW.set(0.22, avatarChestY * 0.72, 0.05)
+      if (rhNd) rhNd.getWorldPosition(_vRHandW)
+      else _vRHandW.set(-0.22, avatarChestY * 0.72, 0.05)
+
+      const restY = avatarChestY * 0.76
+      const lAct = Math.max(0, _vLHandW.y - restY) + Math.max(0, _vLHandW.z - 0.08) * 0.8
+      const rAct = Math.max(0, _vRHandW.y - restY) + Math.max(0, _vRHandW.z - 0.08) * 0.8
+      let tx = 0, ty = avatarChestY * 0.98, tz = 0.12, distZ = 0.52
+      if (lAct > 0.14 && rAct > 0.14) {
+        tx = 0.5 * (_vLHandW.x + _vRHandW.x)
+        ty = 0.5 * (_vLHandW.y + _vRHandW.y) + 0.03
+        tz = 0.5 * (_vLHandW.z + _vRHandW.z)
+        const span = _vLHandW.distanceTo(_vRHandW)
+        distZ = Math.max(0.46, Math.min(0.92, 0.40 + span * 0.85))
+      } else if (rAct >= lAct && rAct > 0.06) {
+        tx = _vRHandW.x
+        ty = _vRHandW.y + 0.03
+        tz = _vRHandW.z
+        distZ = 0.44
+      } else if (lAct > 0.06) {
+        tx = _vLHandW.x
+        ty = _vLHandW.y + 0.03
+        tz = _vLHandW.z
+        distZ = 0.44
+      } else {
+        tx = _vRHandW.x * 0.85
+        ty = _vRHandW.y + 0.02
+        tz = _vRHandW.z
+        distZ = 0.48
+      }
+      const lerpK = snapImmediate ? 1.0 : 0.22
+      _smoothHandTarget.lerp(new THREE.Vector3(tx, ty, tz), lerpK)
+      _smoothHandCamPos.lerp(new THREE.Vector3(tx * 0.85, ty + 0.02, tz + distZ), lerpK)
+      auxCamHands.position.copy(_smoothHandCamPos)
+      auxCamHands.lookAt(_smoothHandTarget)
+
+      auxCamSide.position.set(-2.55, avatarChestY * 0.88, 0.08)
+      auxCamSide.lookAt(0, avatarChestY * 0.80, 0.08)
+    }
+
+    function renderStageFrame() {
+      const sz = renderer.getSize(new THREE.Vector2())
+      const W = Math.max(2, Math.floor(sz.x))
+      const H = Math.max(2, Math.floor(sz.y))
+      if (activeCamPreset !== 'quad4') {
+        renderer.setScissorTest(false)
+        renderer.setViewport(0, 0, W, H)
+        camera.aspect = W / H
+        camera.updateProjectionMatrix()
+        renderer.render(scene, camera)
+        return
+      }
+      updateAuxQuadCameras(false)
+      renderer.setScissorTest(true)
+      const wL = Math.floor(W * 0.54)
+      const wR = W - wL
+      const h3 = Math.floor(H / 3)
+      const hTop = H - 2 * h3
+
+      // Panel 1: Left full height (Full Body 0 deg)
+      renderer.setViewport(0, 0, wL, H)
+      renderer.setScissor(0, 0, wL, H)
+      camera.aspect = wL / Math.max(1, H)
+      camera.updateProjectionMatrix()
+      renderer.render(scene, camera)
+
+      // Panel 2: Top-Right (Face / Iris / Sole Eyelid / 52-FACS)
+      renderer.setViewport(wL, 2 * h3, wR, hTop)
+      renderer.setScissor(wL, 2 * h3, wR, hTop)
+      auxCamFace.aspect = wR / Math.max(1, hTop)
+      auxCamFace.updateProjectionMatrix()
+      renderer.render(scene, auxCamFace)
+
+      // Panel 3: Middle-Right (30-Joint Hand & Finger Auto-Track)
+      renderer.setViewport(wL, h3, wR, h3)
+      renderer.setScissor(wL, h3, wR, h3)
+      auxCamHands.aspect = wR / Math.max(1, h3)
+      auxCamHands.updateProjectionMatrix()
+      renderer.render(scene, auxCamHands)
+
+      // Panel 4: Bottom-Right (+90 deg Side Profile)
+      renderer.setViewport(wL, 0, wR, h3)
+      renderer.setScissor(wL, 0, wR, h3)
+      auxCamSide.aspect = wR / Math.max(1, h3)
+      auxCamSide.updateProjectionMatrix()
+      renderer.render(scene, auxCamSide)
+      renderer.setScissorTest(false)
+    }
+
+    let manualFrameCaptureMode = false
+    const clock = new THREE.Clock()
+    function animate() {
+      requestAnimationFrame(animate)
+      if (manualFrameCaptureMode) return
+      const rawDt = clock.getDelta()
+      const wallDt = Math.min(0.45, Math.max(0.0, rawDt))
+
+      if (activeStream && isPlaying) {
+        if (!audioStartedForTurn && voiceAudio.src && playTimeSec + wallDt * playSpeed >= audioDelaySec) {
+          audioStartedForTurn = true
+          voiceAudio.playbackRate = playSpeed
+          voiceAudio.currentTime = Math.max(0, playTimeSec - audioDelaySec)
+          voiceAudio.play().catch(() => {})
+        }
+        // True 1:1 Wall-Clock & Hardware Audio-Clock Sync:
+        // Never clamp timeline `dt` to 0.05s (which previously caused 2x-3x slow-motion whenever WebGL ran < 20 FPS)!
+        if (
+          audioStartedForTurn &&
+          voiceAudio.src &&
+          !voiceAudio.paused &&
+          !voiceAudio.ended &&
+          Number.isFinite(voiceAudio.currentTime) &&
+          voiceAudio.currentTime > 0.01
+        ) {
+          playTimeSec = Math.max(playTimeSec, audioDelaySec + voiceAudio.currentTime)
+        } else {
+          playTimeSec += wallDt * playSpeed
+        }
+        if (playTimeSec >= activeStream.duration_sec) {
+          playTimeSec = activeStream.duration_sec
+          isPlaying = false
+          document.getElementById('btn-play-pause').textContent = 'Phát lại'
+        }
+        applyStreamAtTime(playTimeSec)
+      }
+
+      if (currentVrm) {
+        // Clamp spring-bone hair/skirt physics dt <= 1/60s while body motion stays at 100% real-time speed!
+        currentVrm.update(Math.min(0.0167, wallDt))
+        flushRawMorphOverrides()
+      }
+      controls.update()
+      renderStageFrame()
+    }
+    animate()
+
+    document.getElementById('btn-play-pause').addEventListener('click', () => {
+      if (!activeStream) return
+      if (!isPlaying) {
+        if (playTimeSec >= activeStream.duration_sec - 0.05) {
+          playTimeSec = 0
+          audioStartedForTurn = false
+          voiceAudio.pause()
+        }
+        isPlaying = true
+        document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
+      } else {
+        isPlaying = false
+        voiceAudio.pause()
+        document.getElementById('btn-play-pause').textContent = 'Tiếp tục'
+      }
+    })
+
+    slider.max = '1000'
+    slider.addEventListener('input', () => {
+      if (!activeStream) return
+      isPlaying = false
+      voiceAudio.pause()
+      document.getElementById('btn-play-pause').textContent = 'Tiếp tục'
+      playTimeSec = (Number(slider.value) / 1000) * activeStream.duration_sec
+      applyStreamAtTime(playTimeSec)
+    })
+
+    document.getElementById('speed-select').addEventListener('change', (e) => {
+      playSpeed = Number(e.target.value) || 1.0
+      voiceAudio.playbackRate = playSpeed
+    })
+
+    document.getElementById('vrm-select').addEventListener('change', (e) => {
+      loadCharacterVrm(`/static/models/${e.target.value}`)
+    })
+
+    document.getElementById('vrm-upload').addEventListener('change', async (e) => {
+      const f = e.target.files?.[0]
+      if (!f) return
+      const fd = new FormData()
+      fd.append('file', f)
+      const res = await fetch('/api/upload_vrm', { method: 'POST', body: fd })
+      const data = await res.json()
+      if (data.ok) {
+        const sel = document.getElementById('vrm-select')
+        const opt = document.createElement('option')
+        opt.value = data.filename
+        opt.textContent = `Nhân vật: ${data.filename}`
+        sel.appendChild(opt)
+        sel.value = data.filename
+        await loadCharacterVrm(data.url)
+      }
+    })
+
+    // Accessible WAI-ARIA Tabs with roving ArrowLeft/ArrowRight
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'))
+    function activateTab(tabEl) {
+      tabs.forEach((t) => {
+        const sel = t === tabEl
+        t.setAttribute('aria-selected', String(sel))
+        t.tabIndex = sel ? 0 : -1
+        const panel = document.getElementById(t.getAttribute('aria-controls'))
+        if (panel) panel.hidden = !sel
+      })
+      tabEl.focus()
+    }
+    tabs.forEach((t, idx) => {
+      t.addEventListener('click', () => activateTab(t))
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault()
+          activateTab(tabs[(idx + 1) % tabs.length])
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault()
+          activateTab(tabs[(idx - 1 + tabs.length) % tabs.length])
+        }
+      })
+    })
+
+    const chatHistory = []
+
+    function appendChatTurn(userMsg, aiMsg, latencyMs) {
+      const feed = document.getElementById('chat-feed')
+      if (chatHistory.length === 0) feed.innerHTML = ''
+      chatHistory.push({ role: 'user', text: userMsg })
+      chatHistory.push({ role: 'assistant', text: aiMsg })
+
+      const uDiv = document.createElement('div')
+      uDiv.style.cssText = 'color:#93c5fd; font-weight:600;'
+      uDiv.textContent = `Bạn: ${userMsg}`
+
+      const aDiv = document.createElement('div')
+      aDiv.style.cssText = 'color:#f1f5f9; padding-left:8px; border-left:2px solid var(--accent);'
+      aDiv.textContent = `Nhân vật (${Math.round(latencyMs || 0)} ms): ${aiMsg}`
+
+      feed.appendChild(uDiv)
+      feed.appendChild(aDiv)
+      feed.scrollTop = feed.scrollHeight
+    }
+
+    document.getElementById('btn-clear-chat').addEventListener('click', () => {
+      chatHistory.length = 0
+      document.getElementById('chat-feed').innerHTML =
+        '<div style="color:var(--text-2);">Đã xoá lịch sử hội thoại. Nhập tin nhắn mới để bắt đầu.</div>'
+    })
+
+    document.getElementById('btn-save-api-key').addEventListener('click', async () => {
+      const k = document.getElementById('inp-api-key').value.trim()
+      const m = document.getElementById('inp-api-model').value.trim()
+      if (!k) {
+        alert('Hãy dán API Key vào ô trước khi bấm Lưu Key.')
+        return
+      }
+      const r = await fetch('/api/set_api_key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: k, model: m }),
+      })
+      const d = await r.json()
+      if (r.ok && d.ok) {
+        document.getElementById('inp-api-key').value = ''
+        await pollStatus()
+        alert(`Đã lưu API Key (${d.api_llm.provider}: ${d.api_llm.model}) thành công!`)
+      } else {
+        alert(d.detail || 'Không lưu được API Key')
+      }
+    })
+
+    function captureCurrentVrmQuats() {
+      const snap = {}
+      if (!currentVrm?.humanoid) return snap
+      for (const vrmName of Object.values(CANONICAL_TO_VRM_BONE)) {
+        const nd = currentVrm.humanoid.getNormalizedBoneNode(vrmName)
+        if (nd) snap[vrmName] = nd.quaternion.clone()
+      }
+      return snap
+    }
+
+    function updateMetricsPanel(data) {
+      document.getElementById('dsl-editor').value = data.raw_dsl || data.b1_dsl || ''
+      document.getElementById('m-raw-dsl').value = data.raw_dsl || data.b1_dsl || ''
+      if (data.llm_source) document.getElementById('m-source').textContent = data.llm_source
+      if (data.decode_tps && Number(data.decode_tps) > 0) {
+        const b1Part = data.b1_gpu_ms ? ` · B1: ${Math.round(data.b1_gpu_ms)}ms` : ''
+        const pPart = data.prompt_ms ? ` · Prefill: ${Math.round(data.prompt_ms)}ms` : ''
+        document.getElementById('m-tps').textContent = `${data.decode_tps} tok/s${pPart}${b1Part}`
+      }
+      if (data.stream?.metrics) {
+        document.getElementById('m-onnx-ms').textContent = `${data.stream.metrics.onnx_flow_latency_ms} ms`
+        document.getElementById('m-dur').textContent = `${data.stream.duration_sec}s (${data.stream.num_frames} frames)`
+        document.getElementById('m-kin-ok').textContent = data.stream.metrics.kinematics_valid ? 'ĐẠT (100%)' : 'Cảnh báo'
+        document.getElementById('m-restraint').textContent = `${data.stream.metrics.natural_restraint_pct}%`
+        document.getElementById('m-min-hand').textContent = `${data.stream.metrics.min_hand_to_hand_cm} cm`
+        document.getElementById('m-hand-coll').textContent = `${data.stream.metrics.bilateral_hand_collision_pct}%`
+        document.getElementById('m-garment-pen').textContent = `${data.stream.metrics.garment_penetration_pct}%`
+      }
+    }
+
+    async function runSynthesizeStreamLive(payload) {
+      const runBtn = document.getElementById('btn-run-live')
+      runBtn.disabled = true
+      runBtn.textContent = 'Đang trả lời & sinh B1...'
+      document.getElementById('live-beat-tag').textContent = 'API sinh lời thoại -> Local GPU GGUF (~46 tok/s) đang sinh nhịp B1...'
+      voiceAudio.pause()
+      voiceAudio.removeAttribute('src')
+      isPlaying = false
+      hotSwapStartSec = null
+
+      let chatAppended = false
+      let lastChatDiv = null
+      let b1StartedForTurn = false
+
+      try {
+        const res = await fetch('/api/synthesize_motion_stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        if (!res.ok || !res.body) {
+          const errD = await res.json().catch(() => ({}))
+          alert(errD.detail || 'Lỗi luồng streaming')
+          return
+        }
+
+        const reader = res.body.getReader()
+        const dec = new TextDecoder()
+        let buf = ''
+
+        while (true) {
+          const { value, done } = await reader.read()
+          if (done) break
+          buf += dec.decode(value, { stream: true })
+          let nlIdx
+          while ((nlIdx = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, nlIdx).trim()
+            buf = buf.slice(nlIdx + 1)
+            if (!line) continue
+            const evt = JSON.parse(line)
+
+            if (evt.event === 'reply_ready') {
+              appendChatTurn(evt.user_text, evt.reply_text, evt.api_ms)
+              chatAppended = true
+              const feed = document.getElementById('chat-feed')
+              lastChatDiv = feed.lastElementChild
+              document.getElementById('inp-user').value = ''
+              document.getElementById('live-caption-text').textContent = evt.reply_text
+              document.getElementById('live-beat-tag').textContent = `Đã có lời thoại (${Math.round(evt.api_ms)}ms) -> Local GPU đang sinh nhịp B1...`
+            } else if (evt.event === 'b1_ready') {
+              b1StartedForTurn = true
+              activeStream = evt.stream
+              audioDelaySec = Number(evt.audio_delay_sec || 0)
+              audioStartedForTurn = false
+              if (evt.audio_url) {
+                voiceAudio.src = evt.audio_url
+                voiceAudio.load()
+              }
+              updateMetricsPanel({ ...evt, llm_source: `First-Beat B1 Live (${Math.round(evt.b1_gpu_ms)}ms GPU) — Đang hoàn tất nền (0 lặp lại)...` })
+              playTimeSec = 0
+              isPlaying = true
+              document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
+              applyStreamAtTime(0)
+              runBtn.textContent = 'Đang đồng bộ nền...'
+            } else if (evt.event === 'full_ready') {
+              if (!chatAppended) {
+                appendChatTurn(evt.user_text, evt.reply_text, evt.llm_latency_ms)
+                document.getElementById('inp-user').value = ''
+              } else if (lastChatDiv && evt.decode_tps) {
+                lastChatDiv.textContent = `Nhân vật (B1: ${Math.round(evt.llm_latency_ms)}ms · ${evt.decode_tps} tok/s): ${evt.reply_text}`
+              }
+
+              if (!b1StartedForTurn) {
+                activeStream = evt.stream
+                audioDelaySec = Number(evt.audio_delay_sec || 0)
+                audioStartedForTurn = false
+                if (evt.audio_url) {
+                  voiceAudio.src = evt.audio_url
+                  voiceAudio.load()
+                }
+                document.getElementById('live-caption-text').textContent = evt.reply_text || '[Chuyển động không lời]'
+                playTimeSec = 0
+                isPlaying = true
+                document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
+                applyStreamAtTime(0)
+              } else if (!evt.keep_current_stream && evt.stream) {
+                // Smooth 0.42s C1 quaternion crossfade at CURRENT playTimeSec — NEVER reset playTimeSec=0 or replay audio!
+                if (playTimeSec < evt.stream.duration_sec - 0.08) {
+                  hotSwapPoseMap = captureCurrentVrmQuats()
+                  hotSwapStartSec = playTimeSec
+                  activeStream = evt.stream
+                  isPlaying = true
+                  document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
+                } else {
+                  activeStream = evt.stream
+                  playTimeSec = evt.stream.duration_sec
+                  isPlaying = false
+                  document.getElementById('btn-play-pause').textContent = 'Phát lại'
+                  applyStreamAtTime(playTimeSec)
+                }
+              }
+              updateMetricsPanel(evt)
+            }
+          }
+        }
+      } finally {
+        runBtn.disabled = false
+        runBtn.textContent = 'Gửi & Diễn Hoạt Local (~46 tok/s)'
+      }
+    }
+
+    async function runSynthesize(payload) {
+      if (payload.mode === 'live_chat' && document.getElementById('chk-b1-stream')?.checked) {
+        return runSynthesizeStreamLive(payload)
+      }
+      const runBtn = document.getElementById('btn-run-live')
+      if (payload.mode === 'live_chat') {
+        runBtn.disabled = true
+        runBtn.textContent = 'Đang trả lời...'
+      }
+      document.getElementById('live-beat-tag').textContent = 'API Key sinh lời thoại -> Biên đạo Local GPU (~46 tok/s + Flow ONNX 30Hz)...'
+      voiceAudio.pause()
+      voiceAudio.removeAttribute('src')
+      isPlaying = false
+      hotSwapStartSec = null
+
+      let res, data
+      try {
+        res = await fetch('/api/synthesize_motion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        data = await res.json()
+      } finally {
+        runBtn.disabled = false
+        runBtn.textContent = 'Gửi & Diễn Hoạt Local (~46 tok/s)'
+      }
+      if (!res.ok || !data.ok) {
+        alert(data.detail || 'Lỗi suy luận')
+        return
+      }
+
+      if (payload.mode === 'live_chat') {
+        appendChatTurn(data.user_text, data.reply_text, data.llm_latency_ms)
+        document.getElementById('inp-user').value = ''
+      }
+
+      activeStream = data.stream
+      audioDelaySec = Number(data.audio_delay_sec || 0)
+      audioStartedForTurn = false
+      if (data.audio_url) {
+        voiceAudio.src = data.audio_url
+        voiceAudio.load()
+      }
+
+      document.getElementById('live-caption-text').textContent = data.reply_text || '[Chuyển động không lời]'
+      updateMetricsPanel(data)
+
+      playTimeSec = 0
+      isPlaying = true
+      document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
+      applyStreamAtTime(0)
+    }
+
+    document.getElementById('btn-run-live').addEventListener('click', () => {
+      const manualOn = document.getElementById('chk-manual-reply').checked
+      const mSpeed = Number(document.getElementById('motion-speed-select')?.value || 1.0)
+      runSynthesize({
+        mode: 'live_chat',
+        user_text: document.getElementById('inp-user').value,
+        reply_text: manualOn ? document.getElementById('inp-reply').value : '',
+        force_manual_reply: manualOn,
+        director_backend: 'hybrid_local_slm',
+        chat_history: chatHistory.slice(-6),
+        override_api_key: document.getElementById('inp-api-key').value.trim(),
+        override_api_model: document.getElementById('inp-api-model').value.trim(),
+        enable_tts: document.getElementById('chk-tts').checked,
+        motion_speed: mSpeed,
+        raw_llm_only: Boolean(document.getElementById('chk-raw-llm')?.checked),
+        persona_key: document.getElementById('persona-select')?.value || '',
+      })
+    })
+
+    // IME-safe Enter shortcut on inp-user
+    document.getElementById('inp-user').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault()
+        document.getElementById('btn-run-live').click()
+      }
+    })
+
+    document.getElementById('btn-run-dance').addEventListener('click', () => {
+      runSynthesize({ mode: 'preset_dance', enable_tts: true })
+    })
+
+    document.getElementById('btn-run-dsl').addEventListener('click', () => {
+      const mSpeed = Number(document.getElementById('motion-speed-select')?.value || 1.0)
+      runSynthesize({
+        mode: 'custom_dsl',
+        custom_dsl: document.getElementById('dsl-editor').value,
+        reply_text: document.getElementById('dsl-speech-txt').value,
+        enable_tts: Boolean(document.getElementById('dsl-speech-txt').value.trim()),
+        motion_speed: mSpeed,
+      })
+    })
+
+    const TURN_SHORT_LABELS = {
+      t01_long_listen_calm: 'T1: Nghe dài buông tay trọng lực',
+      t02_contrastive_123: 'T2: Giải thích 3 ý không lặp',
+      t03_midturn_pivot_pause: 'T3: Nghỉ lấy hơi khép môi',
+      t04_quiet_whisper_empathy: 'T4: Thì thầm đồng cảm',
+      t05_rapid_playful_banter: 'T5: Trêu đùa linh hoạt',
+      t06_sarcastic_begging_trap: 'T6: Bẫy trêu tay ăn xin',
+      t07_dynamic_shy_to_bright: 'T7: Ngại ngùng -> Tươi sáng',
+      t08_farewell_gravity_settle: 'T8: Chào kết & Hạ tay nghỉ',
+    }
+
+    async function initPresetsAndStatus() {
+      const pRes = await fetch('/api/presets')
+      const pData = await pRes.json()
+
+      const omniListEl = document.getElementById('omni-presets-list')
+      if (omniListEl && Array.isArray(pData.omni_presets)) {
+        omniListEl.innerHTML = ''
+        for (const op of pData.omni_presets) {
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.className = 'btn preset-btn'
+          btn.style.cssText = 'width:100%; border-color:#0369a1; background:#0c192c;'
+          btn.textContent = `🔬 ${op.label}`
+          btn.title = `User: ${op.user_text}\nHEF-Omni-DSL v2:\n${op.dsl}`
+          btn.addEventListener('click', () => {
+            runSynthesize({
+              mode: 'preset_omni',
+              preset_id: op.id,
+              enable_tts: document.getElementById('chk-tts').checked,
+            })
+          })
+          omniListEl.appendChild(btn)
+        }
+      }
+
+      const gridEl = document.getElementById('preset-turns-grid')
+      gridEl.innerHTML = ''
+      for (const tr of pData.hard_turns) {
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'btn preset-btn'
+        b.textContent = TURN_SHORT_LABELS[tr.id] || tr.id
+        b.title = `User: ${tr.user_text}\nAI: ${tr.mirai_text}`
+        b.addEventListener('click', () => {
+          runSynthesize({
+            mode: 'preset_turn',
+            preset_id: tr.id,
+            enable_tts: document.getElementById('chk-tts').checked,
+          })
+        })
+        gridEl.appendChild(b)
+      }
+      if (pData.hard_turns[0]) {
+        document.getElementById('dsl-editor').value = pData.hard_turns[0].raw_dsl
+      }
+    }
+
+    async function pollStatus() {
+      try {
+        const r = await fetch('/api/status')
+        const d = await r.json()
+        const apiInfo = d.api_llm || {}
+        const apiDot = document.getElementById('api-dot')
+        const apiBadge = document.getElementById('api-badge')
+        if (apiInfo.ready) {
+          apiDot.className = 'dot'
+          apiBadge.textContent = `API Trả Lời: ${apiInfo.model} (${apiInfo.masked_key})`
+        } else {
+          apiDot.className = 'dot warn'
+          apiBadge.textContent = 'API Key: Chưa cấu hình'
+        }
+
+        const mm = d.motion_model || {}
+        if (mm.file) {
+          document.getElementById('onnx-badge').textContent = `Flow ONNX: ${mm.file} (${mm.size_mb} MB · ${mm.cond_dim || 144}D->381D @ 30Hz)`
+          const fvSel = document.getElementById('flow-variant-select')
+          if (fvSel && mm.variant) fvSel.value = mm.variant
+        }
+
+        const llm = d.director_llm
+        const llmSel = document.getElementById('local-llm-select')
+        if (llmSel && llm.selected_key && document.activeElement !== llmSel) {
+          llmSel.value = llm.selected_key
+        }
+        const badge = document.getElementById('llm-badge')
+        const dot = document.getElementById('llm-dot')
+        const msg = document.getElementById('llm-detail-msg')
+        const fill = document.getElementById('llm-prog-fill')
+
+        msg.textContent = llm.message || ''
+        fill.style.width = `${Math.min(100, Number(llm.pct || 0))}%`
+        if (llm.state === 'ready') {
+          dot.className = 'dot'
+          const tpsTxt = llm.last_decode_tps ? ` · ${llm.last_decode_tps} tok/s` : ''
+          const tagShort = llm.is_omni_v2 ? 'HEF-Omni-Full55-v3 GGUF' : 'Qwen3.5-4B GGUF'
+          badge.textContent = `${tagShort}: Sẵn sàng (${llm.vram_alloc_mib} MiB${tpsTxt})`
+        } else if (llm.state === 'error') {
+          dot.className = 'dot err'
+          badge.textContent = 'Qwen3.5-4B: Xem chi tiết lỗi'
+        } else {
+          dot.className = 'dot warn'
+          badge.textContent = `Qwen3.5-4B: Đang nạp nền ${llm.pct || 0}%`
+        }
+      } catch {}
+    }
+
+    document.getElementById('flow-variant-select')?.addEventListener('change', async (e) => {
+      await fetch('/api/set_flow_variant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ variant: e.target.value }),
+      })
+      await pollStatus()
+    })
+
+    document.getElementById('local-llm-select')?.addEventListener('change', async (e) => {
+      const mk = e.target.value
+      const selEl = e.target
+      selEl.disabled = true
+      document.getElementById('llm-detail-msg').textContent = `Đang nạp ${mk} lên GPU RTX 3050 (port 7866)...`
+      try {
+        const r = await fetch('/api/set_director_model', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model_key: mk }),
+        })
+        const d = await r.json()
+        if (!r.ok) {
+          alert(d.detail || 'Không chuyển được Local Student GGUF')
+        }
+      } finally {
+        selEl.disabled = false
+        await pollStatus()
+      }
+    })
+
+    async function loadSevenModelComparisonCatalog() {
+      try {
+        const r = await fetch('/api/seven_model_benchmark')
+        const d = await r.json()
+        if (!d.ok || !d.ready || !Array.isArray(d.models) || !d.models.length) return
+        const mSel = document.getElementById('bench7-model-select')
+        const sSel = document.getElementById('bench7-scen-select')
+        if (mSel) {
+          mSel.innerHTML = ''
+          for (const m of d.models) {
+            const opt = document.createElement('option')
+            opt.value = m.model_id
+            opt.textContent = `${m.short_label} · ${m.run_host} (${m.mean_decode_tps} tok/s · Schema ${m.schema_pass_pct}% · Jerk ${m.mean_3d_jerk})`
+            mSel.appendChild(opt)
+          }
+        }
+        const scCatalog = Array.isArray(d.scenario_catalog) && d.scenario_catalog.length ? d.scenario_catalog : d.scenarios
+        if (sSel && Array.isArray(scCatalog) && scCatalog.length) {
+          const prev = sSel.value
+          sSel.innerHTML = ''
+          for (const sc of scCatalog) {
+            const opt = document.createElement('option')
+            opt.value = sc.id
+            opt.textContent = sc.title
+            sSel.appendChild(opt)
+          }
+          if ([...sSel.options].some((o) => o.value === prev)) sSel.value = prev
+        }
+        const tbl = document.getElementById('bench7-mini-table')
+        if (tbl) {
+          const rows = d.models
+            .map(
+              (m) =>
+                `<div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(51,65,85,0.45); padding:3px 0;">` +
+                `<span><strong>${m.short_label}</strong> <span style="color:var(--text-2);">(${m.hw_short})</span></span>` +
+                `<span>${m.mean_decode_tps} tok/s · ${m.vram_gb} GB · Eye≤${m.max_vrm_eye_deg}°</span>` +
+                `</div>`
+            )
+            .join('')
+          tbl.innerHTML = rows
+        }
+      } catch {}
+    }
+
+    document.getElementById('btn-play-bench7')?.addEventListener('click', async () => {
+      const mId = document.getElementById('bench7-model-select')?.value
+      const sId = document.getElementById('bench7-scen-select')?.value
+      const btn = document.getElementById('btn-play-bench7')
+      if (!mId || !sId) return
+      btn.disabled = true
+      btn.textContent = 'Đang tổng hợp quỹ đạo 3D & giọng đọc...'
+      voiceAudio.pause()
+      voiceAudio.removeAttribute('src')
+      isPlaying = false
+      try {
+        const res = await fetch('/api/play_seven_model_scenario', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model_id: mId,
+            scenario_id: sId,
+            enable_tts: document.getElementById('chk-tts')?.checked ?? true,
+            motion_speed: Number(document.getElementById('motion-speed-select')?.value || 1.0),
+            raw_llm_only: Boolean(document.getElementById('chk-raw-llm')?.checked),
+          }),
+        })
+        const data = await res.json()
+        if (!res.ok || !data.ok) {
+          alert(data.detail || 'Không phát được kịch bản đối chiếu')
+          return
+        }
+        appendChatTurn(data.user_text, data.reply_text, data.llm_latency_ms)
+        activeStream = data.stream
+        audioDelaySec = Number(data.audio_delay_sec || 0)
+        audioStartedForTurn = false
+        if (data.audio_url) {
+          voiceAudio.src = data.audio_url
+          voiceAudio.load()
+        }
+        document.getElementById('live-caption-text').textContent = data.reply_text || ''
+        updateMetricsPanel(data)
+        playTimeSec = 0
+        isPlaying = true
+        document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
+        applyStreamAtTime(0)
+      } finally {
+        btn.disabled = false
+        btn.textContent = '▶ Phát & Đối Chiếu Kết Quả 3D Của Model Này'
+      }
+    })
+
+    window.__HEF_OMNI_QA__ = {
+      isReady: () => Boolean(currentVrm),
+      setCameraPreset,
+      setManualCaptureMode: (flag) => {
+        manualFrameCaptureMode = Boolean(flag)
+        if (flag) {
+          isPlaying = false
+          voiceAudio.pause()
+        }
+      },
+      loadVrmByName: async (vrmName) => {
+        const sel = document.getElementById('vrm-select')
+        if (sel) sel.value = vrmName
+        await loadCharacterVrm(`/static/models/${vrmName}`)
+      },
+      loadSynthesisData: (data) => {
+        activeStream = data.stream
+        audioDelaySec = Number(data.audio_delay_sec || 0)
+        isPlaying = false
+        playTimeSec = 0
+        document.getElementById('live-caption-text').textContent = data.reply_text || ''
+        appendChatTurn(data.user_text || '', data.reply_text || '', data.llm_latency_ms || 0)
+        updateMetricsPanel(data)
+        applyStreamAtTime(0)
+        if (currentVrm) {
+          currentVrm.update(0.016)
+          flushRawMorphOverrides()
+        }
+        updateAuxQuadCameras(true)
+        renderStageFrame()
+      },
+      stepAndRenderAt: (tSec, dtSec = 1 / 30) => {
+        playTimeSec = tSec
+        applyStreamAtTime(tSec)
+        if (currentVrm) {
+          currentVrm.update(dtSec)
+          flushRawMorphOverrides()
+        }
+        controls.update()
+        renderStageFrame()
+      },
+    }
+
+    const initVrmName = new URLSearchParams(window.location.search).get('vrm') || 'MIRAI.vrm'
+    const vrmSelInit = document.getElementById('vrm-select')
+    if (vrmSelInit && [...vrmSelInit.options].some((o) => o.value === initVrmName)) {
+      vrmSelInit.value = initVrmName
+    }
+    await loadCharacterVrm(`/static/models/${initVrmName}`)
+    await initPresetsAndStatus()
+    await loadSevenModelComparisonCatalog()
+    await pollStatus()
+    setInterval(pollStatus, 4000)
+  </script>
+</body>
+</html>
