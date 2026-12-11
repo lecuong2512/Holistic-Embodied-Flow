@@ -1,0 +1,26 @@
+% Publication table for Holistic-Embodied-Flow (HEF) Multi-Scale EmbodiedDirector Suite
+\begin{table*}[t]
+\centering
+\caption{Multi-scale and cross-family EmbodiedDirector benchmark results under strict \texttt{RAW LLM 100\%} evaluation (deterministic post-grounder disabled) across 12 unseen physical and bilingual scenarios (\texttt{F8--F12}, \texttt{S1--S7}) driving coupled 55-bone \texttt{HolisticFlowDiT-8L} (\texttt{0.80\,cm} MPJPE).}
+\label{tab:hef_7tier_director}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Model Tier} & \textbf{Format / Precision} & \textbf{VRAM} & \textbf{Speed} & \textbf{RawStrict / JawLock} & \textbf{InDom / OOD\_Hard MPJPE} & \textbf{OOD\_Hard CE} & \textbf{F8 Foot Drift} & \textbf{F9 3-Beat Jerk} & \textbf{F10 Release} \\
+ &  & (GiB) & (tok/s) $\uparrow$ & (\%) $\uparrow$ & (cm) $\downarrow$ & $\downarrow$ & ($^\circ$) $\downarrow$ & ($^\circ/\text{s}^3$) $\downarrow$ & \texttt{[PREV\_TURN]} \\
+\midrule
+\textbf{Qwen3.5-27B} & NF4+BF16 LoRA (400L) & 17.30 & 3.9* & \textbf{100.0 / 100.0} & \textbf{1.07 / 1.03} & 0.0234 & \textbf{0.00} & 7,386.7 & \checkmark\,(\textbf{1,740}) \\
+\textbf{Qwen3.5-9B} & Pure BF16 LoRA (200L) & 17.20 & 10.0* & \textbf{100.0 / 100.0} & 2.60 / 4.25$^\dagger$ & 0.0448 & \textbf{0.00} & 14,058.6 & \checkmark\,(1,828) \\
+\textbf{Qwen3.5-4B (MaxPrec)} & \texttt{Q4\_K\_M} GGUF & 2.62 & 40.4 & \textbf{100.0 / 100.0} & \textbf{1.02} / 2.93 & \textbf{0.0230} & \textbf{0.00} & 6,565.6 & \checkmark\,(2,391) \\
+\textbf{Qwen3.5-4B (Slim)} & \texttt{Q3\_K\_M} GGUF & 2.04 & 40.0 & \textbf{100.0 / 100.0} & \textbf{1.02} / 2.93 & \textbf{0.0230} & \textbf{0.00} & 6,319.0 & \checkmark\,(2,684) \\
+\textbf{Gemma-4-E2B} & \texttt{Q4\_K\_M+F16-PLE} GGUF & 2.57 & 63.4 & 91.7 / \textbf{100.0} & 1.17 / 2.99 & 0.0340 & \textbf{0.00} & 8,853.2 & \checkmark\,(2,063) \\
+\textbf{Qwen3.5-2B} & \texttt{Q4\_K\_M} GGUF & 1.23 & 86.4 & \textbf{100.0 / 100.0} & 1.23 / 3.62 & 0.0280 & \textbf{0.00} & \textbf{5,264.1} & \checkmark\,(1,855) \\
+\textbf{Qwen3.5-0.8B} & \texttt{Q5\_K\_M} GGUF & \textbf{0.55} & \textbf{133.8} & \textbf{100.0 / 100.0} & 1.20 / 3.63 & 0.0308 & \textbf{0.00} & 27,667.9 & \checkmark\,(4,148) \\
+\midrule
+\textbf{Qwen3.5-122B-A10B} & MoE Teacher (AWQ LoRA) & 40.00 & 284.0 & \textbf{100.0 / 100.0} & 3.13 / 6.74 & 0.0464 & --- & 9,880.5 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1mm}
+\footnotesize{*HuggingFace eager PyTorch on A100-40GB; consumer tiers measured on local RTX 3050 4GB with \texttt{llama.cpp -ngl 99}. $^\dagger$1-epoch continual run (lowest \texttt{Joint-3D OOD\_CE = 0.0162}).}
+\end{table*}

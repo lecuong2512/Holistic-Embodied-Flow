@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HEF Standalone 3D Embodied QA Studio</title>
+  <title>Holistic-Embodied-Flow (HEF) — 4-View 3D Embodied Research Studio</title>
   <script type="importmap">
   {
     "imports": {
@@ -15,14 +15,16 @@
   </script>
   <style>
     :root {
-      --bg-0: #090d16;
-      --bg-1: #101726;
-      --bg-2: #172033;
-      --border: rgba(148, 163, 184, 0.2);
-      --text-0: #f1f5f9;
+      --bg-0: #070b14;
+      --bg-1: #0d1424;
+      --bg-2: #141e33;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-accent: rgba(56, 189, 248, 0.34);
+      --text-0: #f8fafc;
       --text-1: #cbd5e1;
       --text-2: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #2dd4bf;
       --accent-strong: #0284c7;
       --ok: #34d399;
       --warn: #fbbf24;
@@ -44,7 +46,7 @@
       top: 8px;
       z-index: 9999;
       background: var(--accent);
-      color: #090d16;
+      color: #070b14;
       padding: 8px 14px;
       border-radius: 6px;
       font-weight: 700;
@@ -55,22 +57,33 @@
       outline-offset: 2px;
     }
     .topbar {
-      height: 52px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
-      background: var(--bg-1);
+      padding: 0 14px;
+      background: linear-gradient(90deg, #0b1222 0%, #101a2f 55%, #0b1222 100%);
       border-bottom: 1px solid var(--border);
-      gap: 12px;
+      gap: 8px;
+      overflow: hidden;
+    }
+    body:not(.cinema-mode) #active-sub-pill {
+      display: none;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.01em;
+      font-size: 13.5px;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+    .brand-title {
+      background: linear-gradient(90deg, #f8fafc 0%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
     }
     .pill {
       display: inline-flex;
@@ -78,65 +91,99 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      background: var(--bg-2);
+      background: rgba(20, 30, 51, 0.9);
       border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .pill.tier-pill {
+      border-color: var(--border-accent);
+      background: rgba(14, 116, 144, 0.22);
+      color: #e0f2fe;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
     .dot.warn { background: var(--warn); }
     .dot.err { background: var(--err); }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
     .layout {
       display: grid;
-      grid-template-columns: 1fr 430px;
-      height: calc(100vh - 52px);
+      grid-template-columns: 1fr 410px;
+      height: calc(100vh - 48px);
+    }
+    body.cinema-mode .layout {
+      grid-template-columns: 1fr;
+    }
+    body.cinema-mode .side-panel,
+    body.cinema-mode .cinema-hide {
+      display: none !important;
+    }
+    .stage-column {
+      display: grid;
+      grid-template-rows: 1fr 120px;
+      height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--bg-0);
     }
     .stage-wrap {
       position: relative;
-      background: radial-gradient(circle at 50% 35%, #182640 0%, #090d16 78%);
+      background: radial-gradient(ellipse at 50% 42%, #13213a 0%, #09101f 68%, #060a13 100%);
       overflow: hidden;
+      min-height: 0;
     }
     #stage-canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
-    .cam-toolbar {
+    .quad-label {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
       pointer-events: none;
     }
-    .cam-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: rgba(16, 23, 38, 0.86);
-      backdrop-filter: blur(10px);
-      padding: 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      pointer-events: auto;
+    .stage-badge-right {
+      position: absolute;
+      right: calc(48% + 12px);
+      top: 10px;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      color: #ccfbf1;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
     }
     .btn {
       background: var(--bg-2);
       color: var(--text-0);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 5px 9px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
     }
-    .btn:hover { background: #22304a; border-color: rgba(56, 189, 248, 0.5); }
+    .btn:hover { background: #1e2d48; border-color: rgba(56, 189, 248, 0.5); }
     .btn.primary {
       background: var(--accent-strong);
       border-color: var(--accent);
@@ -145,70 +192,105 @@
     .btn.primary:hover { background: #0369a1; }
     .btn.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
+      background: rgba(56, 189, 248, 0.2);
       color: #e0f2fe;
     }
-    .hud-live {
-      position: absolute;
-      bottom: 72px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      pointer-events: none;
-      gap: 10px;
+    .bottom-dock {
+      height: 120px;
+      background: linear-gradient(180deg, #0d1526 0%, #080d19 100%);
+      border-top: 1px solid rgba(56, 189, 248, 0.22);
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 14px;
+      padding: 8px 16px 10px;
+      align-items: center;
     }
-    .caption-box {
-      max-width: 68%;
-      background: rgba(9, 13, 22, 0.86);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      backdrop-filter: blur(8px);
+    .dialogue-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      height: 100%;
+      justify-content: space-between;
     }
     .caption-beat {
-      font-size: 11px;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 10.5px;
       color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       font-variant-numeric: tabular-nums;
     }
-    .mini-telem {
-      background: rgba(9, 13, 22, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.55;
+    #live-caption-text {
+      font-size: 13px;
+      color: var(--text-0);
+      font-weight: 500;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .timeline-bar {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      height: 48px;
-      background: rgba(16, 23, 38, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .timeline-row {
       display: flex;
       align-items: center;
-      padding: 0 12px;
-      gap: 10px;
-      backdrop-filter: blur(10px);
+      gap: 8px;
     }
-    #timeline-slider { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    #timeline-slider { flex: 1; accent-color: var(--accent); cursor: pointer; height: 4px; }
     .time-readout {
-      font-size: 12px;
-      color: var(--text-1);
-      min-width: 96px;
+      font-size: 11px;
+      color: var(--text-2);
+      min-width: 82px;
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
+    .telemetry-dock {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 5px;
+    }
+    .telem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px 8px;
+    }
+    .telem-cell {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .telem-lbl {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-2);
+      font-weight: 600;
+    }
+    .telem-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-0);
+      white-space: nowrap;
+    }
+    .copyright-line {
+      font-size: 10px;
+      color: var(--text-2);
+      text-align: right;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copyright-line strong { color: #cbd5e1; }
     .side-panel {
       background: var(--bg-1);
       border-left: 1px solid var(--border);
@@ -324,74 +406,78 @@
 
   <header class="topbar">
     <div class="brand">
-      <span>HEF Standalone 3D Embodied QA</span>
-      <span class="pill" title="Tách biệt hoàn toàn khỏi MIRAI">Độc lập 100% (Port 7865)</span>
+      <span class="brand-title">Holistic-Embodied-Flow (HEF)</span>
+      <span class="pill tier-pill" id="active-tier-pill"><span class="dot"></span><span id="active-tier-text">EmbodiedDirector · HolisticFlowDiT (55-Bone &amp; 52-FACS @ 30 Hz)</span></span>
+      <span class="pill" id="active-sub-pill" style="color:var(--text-1);">RAW LLM 100% · Grounder OFF</span>
     </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <span class="pill"><span class="dot" id="api-dot"></span><span id="api-badge">API Key: Đang kiểm tra...</span></span>
-      <span class="pill"><span class="dot" id="onnx-dot"></span><span id="onnx-badge">Flow ONNX: omni_holistic_flow_8l.onnx (86.09 MB · 144D->381D @ 30Hz)</span></span>
-      <span class="pill"><span class="dot warn" id="llm-dot"></span><span id="llm-badge">HEF-Omni-v2 Qwen3.5-4B: Đang kiểm tra...</span></span>
+    <div class="top-controls">
+      <div role="group" aria-label="Camera presets" class="cinema-hide" style="display:flex; gap:4px;">
+        <button type="button" class="btn" data-cam="full">0° Full</button>
+        <button type="button" class="btn active" data-cam="quad4">4-View Grid</button>
+        <button type="button" class="btn" data-cam="face">Ocular &amp; FACS</button>
+        <button type="button" class="btn" data-cam="hands">30-Finger</button>
+        <button type="button" class="btn" data-cam="side90">+90° Profile</button>
+      </div>
+      <select id="vrm-select" class="cinema-hide" aria-label="Character VRM" style="width:168px; padding:4px 8px; font-size:11.5px;">
+        <option value="Mornye.vrm" selected>Mornye (Wuthering Waves)</option>
+      </select>
+      <label class="btn cinema-hide" style="display:inline-flex; align-items:center; margin:0;">
+        Upload .VRM
+        <input type="file" id="vrm-upload" accept=".vrm" style="display:none;" />
+      </label>
+      <button type="button" class="btn cinema-hide" id="btn-cinema-toggle" title="Chuyển chế độ toàn màn hình 16:9 chuẩn quay học thuật">🎬 Cinema 16:9</button>
+      <span class="pill cinema-hide" style="display:none;"><span class="dot" id="api-dot"></span><span id="api-badge"></span></span>
+      <span class="pill" id="onnx-pill"><span class="dot" id="onnx-dot"></span><span id="onnx-badge">FlowDiT-8L ONNX · 0.80 cm MPJPE</span></span>
+      <span class="pill cinema-hide" style="display:none;"><span class="dot warn" id="llm-dot"></span><span id="llm-badge"></span></span>
     </div>
   </header>
 
   <main id="content" tabindex="-1" class="layout">
-    <section class="stage-wrap" aria-label="Sân khấu 3D kiểm chứng khung xương và biểu cảm">
-      <canvas id="stage-canvas"></canvas>
+    <div class="stage-column">
+      <section class="stage-wrap" aria-label="Sân khấu 3D kiểm chứng khung xương 55 khớp và biểu cảm">
+        <canvas id="stage-canvas"></canvas>
 
-      <div id="quad4-overlay" hidden style="position:absolute; inset:0; pointer-events:none;">
-        <div style="position:absolute; left:54%; top:0; bottom:0; width:1px; background:rgba(56,189,248,0.35);"></div>
-        <div style="position:absolute; left:54%; right:0; top:33.33%; height:1px; background:rgba(56,189,248,0.35);"></div>
-        <div style="position:absolute; left:54%; right:0; top:66.66%; height:1px; background:rgba(56,189,248,0.35);"></div>
-        <span style="position:absolute; left:14px; top:56px; background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 1 · TOÀN THÂN 0° (Kiểm tra Tay nghỉ & Chân/Eo)</span>
-        <span style="position:absolute; left:calc(54% + 10px); top:56px; background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 2 · CẬN CẢNH CON NGƯƠI, MÍ SOLE &amp; MIỆNG 52-FACS</span>
-        <span style="position:absolute; left:calc(54% + 10px); top:calc(33.33% + 8px); background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 3 · CẬN CẢNH 30 KHỚP ĐỐT NGÓN TAY (Auto-Track)</span>
-        <span style="position:absolute; left:calc(54% + 10px); top:calc(66.66% + 8px); background:rgba(9,13,22,0.82); border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700;">GÓC 4 · NGANG +90° SOI QUỸ ĐẠO TAY, TỐC ĐỘ &amp; CỘT SỐNG</span>
-      </div>
+        <div id="quad4-overlay" style="position:absolute; inset:0; pointer-events:none;">
+          <div style="position:absolute; left:52%; top:0; bottom:0; width:1px; background:rgba(56,189,248,0.28);"></div>
+          <div style="position:absolute; left:52%; right:0; top:34%; height:1px; background:rgba(56,189,248,0.28);"></div>
+          <div style="position:absolute; left:52%; right:0; top:67%; height:1px; background:rgba(56,189,248,0.28);"></div>
+          <span class="quad-label" style="left:12px; top:10px;">CAM 1 · 0° FULL BODY &amp; PLANTED FEET</span>
+          <span class="stage-badge-right" id="stage-mode-badge">55/55 VRM BONES · 30 Hz</span>
+          <span class="quad-label" style="left:calc(52% + 10px); top:10px;">CAM 2 · OCULAR GAZE, PUPIL &amp; 52-FACS</span>
+          <span class="quad-label" style="left:calc(52% + 10px); top:calc(34% + 8px);">CAM 3 · 30-JOINT HAND &amp; WRIST TRACKER</span>
+          <span class="quad-label" style="left:calc(52% + 10px); top:calc(67% + 8px);">CAM 4 · +90° SAGITTAL SPINE &amp; LEG PROFILE</span>
+        </div>
+      </section>
 
-      <div class="cam-toolbar">
-        <div class="cam-group" role="group" aria-label="Góc máy quay kiểm định">
-          <button type="button" class="btn active" data-cam="full">Toàn thân 0°</button>
-          <button type="button" class="btn" data-cam="quad4">4 Góc QA Đồng Thời</button>
-          <button type="button" class="btn" data-cam="face">Cận cảnh Miệng & Mắt</button>
-          <button type="button" class="btn" data-cam="hands">Cận cảnh Bàn Tay</button>
-          <button type="button" class="btn" data-cam="side90">Ngang +90° Soi Tay</button>
+      <footer class="bottom-dock" aria-label="Chú thích hội thoại và chỉ số giải phẫu trực tiếp">
+        <div class="dialogue-dock">
+          <div class="caption-beat" id="live-beat-tag">READY · 55-Bone Neutral Gravity Rest (relaxed_side)</div>
+          <div id="live-caption-text">Select any EmbodiedDirector tier or enter a bilingual prompt to inspect coupled 55-bone &amp; 52-FACS motion synthesis.</div>
+          <div class="timeline-row">
+            <button type="button" class="btn primary cinema-hide" id="btn-play-pause" style="padding:3px 9px; font-size:11px;">Tạm dừng</button>
+            <input type="range" id="timeline-slider" min="0" max="1000" value="0" aria-label="Thanh tua khung hình 30Hz" />
+            <select id="speed-select" class="cinema-hide" aria-label="Tốc độ phát" style="width:68px; padding:3px 5px; font-size:11px;">
+              <option value="1">1.0x</option>
+              <option value="0.5">0.5x</option>
+              <option value="0.25">0.25x</option>
+            </select>
+            <span class="time-readout" id="time-readout">0.00s / 0.00s</span>
+          </div>
         </div>
 
-        <div class="cam-group" role="group" aria-label="Chọn mô hình nhân vật 3D">
-          <select id="vrm-select" aria-label="Chọn nhân vật VRM" style="width:155px; padding:5px 8px;">
-            <option value="MIRAI.vrm">Nhân vật: MIRAI.vrm</option>
-            <option value="Mornye.vrm">Nhân vật: Mornye.vrm</option>
-          </select>
-          <label class="btn" style="display:inline-flex; align-items:center; margin:0;">
-            Tải .VRM khác
-            <input type="file" id="vrm-upload" accept=".vrm" style="display:none;" />
-          </label>
+        <div class="telemetry-dock">
+          <div class="telem-grid">
+            <div class="telem-cell"><span class="telem-lbl">Pupil Dilation</span><span class="telem-val" id="hud-pupil">0.400</span></div>
+            <div class="telem-cell"><span class="telem-lbl">Mouth Aperture</span><span class="telem-val" id="hud-mouth">0.000</span></div>
+            <div class="telem-cell"><span class="telem-lbl">Gaze L / R</span><span class="telem-val" id="hud-eyes-lr">0.0° / 0.0°</span></div>
+            <div class="telem-cell"><span class="telem-lbl">Eyelid L / R</span><span class="telem-val" id="hud-blink">0.00 / 0.00</span></div>
+            <div class="telem-cell"><span class="telem-lbl">Organ @spd</span><span class="telem-val" id="hud-organ-spd">1.00x / 1.00x</span></div>
+            <div class="telem-cell"><span class="telem-lbl">Hand Clearance</span><span class="telem-val ok-txt" id="hud-hand-dist">-- cm</span></div>
+          </div>
+          <div class="copyright-line">Character: <strong>Mornye</strong> (<em>Wuthering Waves</em>) · <strong>&copy; Kuro Games</strong> — Non-Commercial Academic Research Demo</div>
         </div>
-      </div>
-
-      <div class="hud-live">
-        <div class="caption-box">
-          <div class="caption-beat" id="live-beat-tag">Sẵn sàng — Hai tay thả lỏng tự nhiên theo trọng lực (relaxed_side)</div>
-          <div id="live-caption-text">Chọn một kịch bản kiểm định vi cơ quan bên phải hoặc nhập yêu cầu chi tiết từng bộ phận để chạy trực tiếp.</div>
-        </div>
-        <div class="mini-telem">
-          <div>Con ngươi (Pupil): <strong id="hud-pupil">0.350</strong> · Khẩu hình: <strong id="hud-mouth">0.000</strong></div>
-          <div>Mắt L / R: <strong id="hud-eyes-lr">0.0° / 0.0°</strong> · Mí L / R: <strong id="hud-blink">0.00 / 0.00</strong></div>
-          <div>Tốc độ Mắt/Tay: <strong id="hud-organ-spd">1.0x / 1.0x</strong> · Hở 2 tay: <strong id="hud-hand-dist" class="ok-txt">-- cm</strong></div>
-        </div>
-      </div>
-
-      <div class="timeline-bar">
-        <button type="button" class="btn primary" id="btn-play-pause">Tạm dừng</button>
-        <input type="range" id="timeline-slider" min="0" max="100" value="0" aria-label="Thanh tua khung hình 30Hz" />
-        <select id="speed-select" aria-label="Tốc độ phát" style="width:82px; padding:5px 6px;">
-          <option value="1">1.0x</option>
-          <option value="0.5">0.5x</option>
-          <option value="0.25">0.25x</option>
-        </select>
-        <span class="time-readout" id="time-readout">0.00s / 0.00s</span>
-      </div>
-    </section>
+      </footer>
+    </div>
 
     <aside class="side-panel">
       <div class="tablist" role="tablist" aria-label="Bảng điều khiển QA">
@@ -407,7 +493,7 @@
             <button type="button" class="btn" id="btn-clear-chat" style="padding:3px 8px; font-size:11px;">Xoá hội thoại</button>
           </div>
           <div id="chat-feed" aria-live="polite" style="max-height:148px; overflow-y:auto; background:#0b101b; border:1px solid var(--border); border-radius:7px; padding:8px 10px; font-size:12px; line-height:1.45; display:flex; flex-direction:column; gap:6px;">
-            <div style="color:var(--text-2);">API Key <strong>chỉ sinh câu trả lời</strong>; toàn bộ biên đạo vi cơ quan chạy <strong>100% trên Local</strong> (Co-Trained <code>HEF-Omni-v2 Qwen3.5-4B + 200 LoRA</code> -&gt; <code>omni_holistic_flow_8l.onnx</code> <code>144D -&gt; 381D</code>).</div>
+            <div style="color:var(--text-2);">API Key <strong>chỉ sinh lời thoại</strong>; toàn bộ biên đạo 55 xương &amp; 52 FACS chạy <strong>100% trên Local</strong> (Co-Trained <code>EmbodiedDirector</code> -&gt; <code>HolisticFlowDiT ONNX</code> <code>144D -&gt; 381D @ 30 Hz</code>).</div>
           </div>
           <label for="inp-user">Tin nhắn của bạn (Enter để gửi ngay):</label>
           <textarea id="inp-user" rows="2" placeholder="Nhập câu trò chuyện bất kỳ rồi nhấn Enter..."></textarea>
@@ -468,43 +554,43 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Local Co-Trained HEF-Omni-Full55-v3 (5 Bản GGUF RTX 3050 + 2 Flow ONNX)</div>
+          <div class="card-title">Local Co-Trained HEF Embodied Directors (5 GGUF + 2 FlowDiT ONNX)</div>
           <div id="llm-detail-msg" style="font-size:11.5px; color:var(--text-1); line-height:1.4;">Đang kết nối...</div>
           <div class="prog-track"><div class="prog-fill" id="llm-prog-fill"></div></div>
           <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-            <label for="local-llm-select" style="white-space:nowrap; font-size:11.5px;">Local Student:</label>
+            <label for="local-llm-select" style="white-space:nowrap; font-size:11.5px;">Local Director:</label>
             <select id="local-llm-select" style="padding:4px 8px; font-size:11.5px;">
-              <option value="2b" selected>Qwen3.5-2B Q4_K_M Full55-v3 (1.23 GiB · 86.4 tok/s · 100% Schema)</option>
-              <option value="0.8b">Qwen3.5-0.8B Q5_K_M Full55-v3 (568 MB · 133.8 tok/s · Ultra-Edge)</option>
-              <option value="4b">Qwen3.5-4B Slim Q3_K_M Full55-v3 (2.04 GiB · 41.0 tok/s · Chủ lực RTX 3050)</option>
-              <option value="4b_q4">Qwen3.5-4B MaxPrec Q4_K_M Full55-v3 (2.62 GiB · 40.4 tok/s · Chính xác nhất)</option>
-              <option value="gemma4_e2b">Gemma-4-E2B Q4_K_M+F16-PLE Full55-v3 (2.57 GiB · 63.4 tok/s · Google Gemma 4)</option>
+              <option value="2b" selected>Qwen3.5-2B Q4_K_M (1.23 GiB · 86.4 tok/s · 100% Schema)</option>
+              <option value="0.8b">Qwen3.5-0.8B Q5_K_M (568 MB · 133.8 tok/s · Ultra-Edge)</option>
+              <option value="4b">Qwen3.5-4B Slim Q3_K_M (2.04 GiB · 40.0 tok/s · RTX 3050)</option>
+              <option value="4b_q4">Qwen3.5-4B MaxPrec Q4_K_M (2.62 GiB · 40.4 tok/s · Max Precision)</option>
+              <option value="gemma4_e2b">Gemma-4-E2B Q4_K_M+F16-PLE (2.57 GiB · 63.4 tok/s · Cross-Family)</option>
             </select>
           </div>
           <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-            <label for="flow-variant-select" style="white-space:nowrap; font-size:11.5px;">Flow DiT ONNX:</label>
+            <label for="flow-variant-select" style="white-space:nowrap; font-size:11.5px;">FlowDiT ONNX:</label>
             <select id="flow-variant-select" style="padding:4px 8px; font-size:11.5px;">
-              <option value="8l" selected>OmniFlow-8L-Full55-v3 Desktop (86.09 MB · 55 Xương · MPJPE 0.80cm)</option>
-              <option value="4l">OmniFlow-4L-Full55-v3 WebLite (20.73 MB · 55 Xương · MPJPE 1.01cm)</option>
+              <option value="8l" selected>HolisticFlowDiT-8L Desktop (86.09 MB · 55 Bones · 0.80 cm)</option>
+              <option value="4l">HolisticFlowDiT-4L WebLite (20.73 MB · 55 Bones · 1.01 cm)</option>
             </select>
           </div>
         </div>
 
         <div class="card" id="bench7-card">
-          <div class="card-title">So Sánh Cả 7 Phân Khúc HEF-Omni-Full55-v3 (4 Local RTX 3050 + 3 Colab A100)</div>
+          <div class="card-title">Multi-Scale EmbodiedDirector Benchmark (0.8B -> 122B)</div>
           <div style="font-size:11px; color:var(--text-2); line-height:1.35;">
-            Chạy đối chiếu trực tiếp <strong>12 kịch bản (F8..F12 55 Xương + S1..S7 Song ngữ)</strong> của <strong>5 bản GGUF Local RTX 3050</strong> (<code>0.8B</code>, <code>2B</code>, <code>Gemma-4-E2B</code>, <code>4B Slim/MaxPrec</code>) và <strong>3 bản lớn Colab A100</strong> (<code>9B</code>, <code>27B</code>, <code>122B Teacher</code>):
+            Replay <strong>12 physical &amp; bilingual scenarios (F8–F12 + S1–S7)</strong> across all <strong>8 released models</strong> on <strong>Mornye</strong> (<em>Wuthering Waves</em> · &copy; Kuro Games):
           </div>
           <div style="display:flex; flex-direction:column; gap:6px;">
-            <select id="bench7-model-select" aria-label="Chọn 1 trong 7 model đã kiểm thử" style="padding:5px 8px; font-size:11.5px;">
-              <option value="9b_a100">Đang nạp bảng đối chiếu 7 phân khúc Full55-v3...</option>
+            <select id="bench7-model-select" aria-label="Chọn model đối chiếu" style="padding:5px 8px; font-size:11.5px;">
+              <option value="27b_a100">Đang nạp bảng đối chiếu đa phân khúc...</option>
             </select>
-            <select id="bench7-scen-select" aria-label="Chọn kịch bản đối chiếu 7 model" style="padding:5px 8px; font-size:11.5px;">
-              <option value="F8_vi_planted_hip_torso_left" selected>F8 (55 Xương — Xoay hông &amp; thân trên chân trụ 0°)</option>
-              <option value="F9_vi_3step_sequential_chain">F9 (Chuỗi 3 nhịp tuần tự B1-&gt;B2-&gt;B3: Trái -&gt; Phải -&gt; Chữ V)</option>
-              <option value="F10_vi_crossturn_pose_release">F10 (Cách ly liên lượt [PREV_TURN]: Xả sạch 2 tay)</option>
-              <option value="F11_vi_shrug_wrist_vulcan_micro">F11 (Vi khớp Xương đòn + Cổ tay + Vulcan splay_4)</option>
-              <option value="F12_vi_lowerbody_high_knee_lift">F12 (Thân dưới 3 trục — Co cao gối trái)</option>
+            <select id="bench7-scen-select" aria-label="Chọn kịch bản đối chiếu" style="padding:5px 8px; font-size:11.5px;">
+              <option value="F8_vi_planted_hip_torso_left" selected>F8 (55 Bones — Planted-Foot Pelvis &amp; Torso Twist)</option>
+              <option value="F9_vi_3step_sequential_chain">F9 (3-Beat Sequential Chain: Head L -&gt; R -&gt; V-Sign)</option>
+              <option value="F10_vi_crossturn_pose_release">F10 ([PREV_TURN] Cross-Turn Pose Release)</option>
+              <option value="F11_vi_shrug_wrist_vulcan_micro">F11 (Clavicle Shrug + 3-DOF Wrist + Vulcan Split)</option>
+              <option value="F12_vi_lowerbody_high_knee_lift">F12 (3-DOF Lower Body — High-Knee Lift)</option>
             </select>
             <button type="button" class="btn primary" id="btn-play-bench7" style="width:100%; padding:7px;">
               ▶ Phát &amp; Đối Chiếu Kết Quả 3D Của Model Này
@@ -514,7 +600,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Kiểm Chứng Vi Cơ Quan HEF-Omni-v2 (144D -> 381D)</div>
+          <div class="card-title">Kiểm Chứng Vi Cơ Quan HEF (55-Bone · 144D -> 381D)</div>
           <div id="omni-presets-list" style="display:flex; flex-direction:column; gap:6px;"></div>
           <button type="button" class="btn primary" id="btn-run-dance" style="width:100%; padding:8px; margin-top:2px;">
             🎵 Chạy Điệu Nhảy 120 BPM (Kiểm chứng đan tay D01/D15 0% đâm xuyên)
@@ -624,29 +710,37 @@
     }
 
     const canvas = document.getElementById('stage-canvas')
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.35))
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25))
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.04
+    renderer.toneMappingExposure = 1.00
 
     const scene = new THREE.Scene()
-    scene.background = new THREE.Color(0x0b111e)
+    scene.background = new THREE.Color(0x0a101e)
 
-    const grid = new THREE.GridHelper(6, 24, 0x1e3a5f, 0x132036)
+    const grid = new THREE.GridHelper(5.2, 20, 0x26466d, 0x142238)
     scene.add(grid)
 
-    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.15)
+    const shadowDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(0.58, 48),
+      new THREE.MeshBasicMaterial({ color: 0x020617, transparent: true, opacity: 0.42, depthWrite: false })
+    )
+    shadowDisc.rotation.x = -Math.PI / 2
+    shadowDisc.position.y = 0.002
+    scene.add(shadowDisc)
+
+    const hemi = new THREE.HemisphereLight(0xf1f5f9, 0x1e293b, 1.08)
     scene.add(hemi)
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.35)
-    dirLight.position.set(1.4, 2.4, 2.2)
+    const dirLight = new THREE.DirectionalLight(0xfffaf2, 1.24)
+    dirLight.position.set(1.4, 2.4, 2.3)
     scene.add(dirLight)
-    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55)
-    rimLight.position.set(-1.6, 1.8, -1.5)
+    const rimLight = new THREE.DirectionalLight(0x67e8f9, 0.62)
+    rimLight.position.set(-1.7, 1.85, -1.5)
     scene.add(rimLight)
 
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 30)
-    camera.position.set(0, 1.15, 2.55)
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 30)
+    camera.position.set(0, 0.95, 3.30)
 
     const controls = new OrbitControls(camera, canvas)
     controls.target.set(0, 0.98, 0)
@@ -717,8 +811,9 @@
     }
 
     async function loadCharacterVrm(url) {
-      document.getElementById('live-beat-tag').textContent = `Đang tải mô hình 3D: ${url} ...`
-      const gltf = await loader.loadAsync(url)
+      const resolvedUrl = url.endsWith('/Mornye.vrm') ? url.replace('/Mornye.vrm', '/Mornye_web.vrm') : url
+      document.getElementById('live-beat-tag').textContent = `Đang tải mô hình 3D: Mornye (Wuthering Waves) ...`
+      const gltf = await loader.loadAsync(resolvedUrl)
       const vrm = gltf.userData.vrm
       if (!vrm) throw new Error('Tệp không chứa dữ liệu VRM hợp lệ')
 
@@ -800,15 +895,15 @@
       document.getElementById('live-beat-tag').textContent = `Đã nạp ${url.split('/').pop()} (${isVrm0 ? 'VRM 0.x' : 'VRM 1.0'} · ${rawMorphMeshes.reduce((a, m) => a + Object.keys(m.morphTargetDictionary).length, 0)} micro-morphs) — Sẵn sàng QA`
     }
 
-    let activeCamPreset = 'full'
-    const auxCamFace = new THREE.PerspectiveCamera(24, 1, 0.05, 20)
-    const auxCamHands = new THREE.PerspectiveCamera(28, 1, 0.05, 20)
+    let activeCamPreset = 'quad4'
+    const auxCamFace = new THREE.PerspectiveCamera(22, 1, 0.05, 20)
+    const auxCamHands = new THREE.PerspectiveCamera(27, 1, 0.05, 20)
     const auxCamSide = new THREE.PerspectiveCamera(30, 1, 0.05, 20)
     const _vHeadW = new THREE.Vector3()
     const _vLHandW = new THREE.Vector3()
     const _vRHandW = new THREE.Vector3()
-    const _smoothHandTarget = new THREE.Vector3(0.22, 1.12, 0.12)
-    const _smoothHandCamPos = new THREE.Vector3(0.25, 1.16, 0.68)
+    const _smoothHandTarget = new THREE.Vector3(0.24, 0.98, 0.14)
+    const _smoothHandCamPos = new THREE.Vector3(0.42, 1.02, 0.64)
 
     function setCameraPreset(preset) {
       activeCamPreset = preset
@@ -816,23 +911,23 @@
       const qOverlay = document.getElementById('quad4-overlay')
       if (qOverlay) qOverlay.hidden = preset !== 'quad4'
       if (preset === 'full') {
-        controls.target.set(0, avatarChestY * 0.90, 0)
-        camera.position.set(0, avatarChestY * 0.98, 2.95)
+        controls.target.set(0, avatarChestY * 0.77, 0)
+        camera.position.set(0, avatarChestY * 0.85, 3.22)
       } else if (preset === 'quad4') {
-        controls.target.set(0, avatarChestY * 0.78, 0)
-        camera.position.set(0, avatarChestY * 0.88, 3.45)
+        controls.target.set(0, avatarChestY * 0.72, 0)
+        camera.position.set(0, avatarChestY * 0.80, 3.52)
       } else if (preset === 'medium') {
-        controls.target.set(0, avatarChestY * 1.04, 0)
-        camera.position.set(0, avatarChestY * 1.12, 1.48)
+        controls.target.set(0, avatarChestY * 1.02, 0)
+        camera.position.set(0, avatarChestY * 1.10, 1.48)
       } else if (preset === 'face') {
-        controls.target.set(0, avatarHeadY + 0.03, 0)
-        camera.position.set(0, avatarHeadY + 0.05, 0.56)
+        controls.target.set(0, avatarHeadY + 0.025, 0)
+        camera.position.set(0, avatarHeadY + 0.035, 0.54)
       } else if (preset === 'hands') {
-        controls.target.set(0, avatarChestY * 0.98, 0.12)
-        camera.position.set(0.18, avatarChestY * 1.06, 0.78)
+        controls.target.set(0, avatarChestY * 0.96, 0.14)
+        camera.position.set(0.22, avatarChestY * 1.02, 0.76)
       } else if (preset === 'side90') {
-        controls.target.set(0, avatarChestY * 0.95, 0.08)
-        camera.position.set(1.85, avatarChestY * 1.02, 0.08)
+        controls.target.set(0, avatarChestY * 0.76, 0.05)
+        camera.position.set(-2.90, avatarChestY * 0.82, 0.05)
       }
       controls.update()
     }
@@ -1009,13 +1104,13 @@
         }
       }
 
-      // Isolated Micro-Mesh Overrides for MIRAI.vrm (57 Fcl_* morphs) & Mornye.vrm (116 左/右 morphs)
+      // Isolated Micro-Mesh Overrides for standard VRoid Fcl_* morphs & Mornye.vrm (116 左/右 morphs)
       // CRITICAL: Only engage subtle pupil constriction when explicitly commanded (< 0.28), NEVER blank out iris!
       activeRawMorphOverrides = {}
       const pupilConstrict = pupil < 0.28 ? Math.max(0, (0.28 - pupil) / 0.20) : 0
       const pupilExpand = pupil > 0.54 ? Math.max(0, (pupil - 0.54) / 0.36) : 0
 
-      // 1. MIRAI.vrm isolated VRoid Fcl_* micro-meshes (never forces eyes closed via Fcl_ALL_Joy or blanks iris via Iris_Hide!)
+      // 1. Standard VRoid Fcl_* micro-meshes (never forces eyes closed via Fcl_ALL_Joy or blanks iris via Iris_Hide!)
       setRawMorph('Fcl_ALL_Joy', 0)
       setRawMorph('Fcl_EYE_Close', 0)
       setRawMorph('Fcl_EYE_Close_L', blL)
@@ -1146,50 +1241,61 @@
       if (headNd) headNd.getWorldPosition(_vHeadW)
       else _vHeadW.set(0, avatarHeadY, 0)
 
-      auxCamFace.position.set(_vHeadW.x * 0.6, _vHeadW.y + 0.045, _vHeadW.z + 0.50)
-      auxCamFace.lookAt(_vHeadW.x, _vHeadW.y + 0.035, _vHeadW.z)
+      auxCamFace.position.set(_vHeadW.x * 0.55, _vHeadW.y + 0.035, _vHeadW.z + 0.52)
+      auxCamFace.lookAt(_vHeadW.x, _vHeadW.y + 0.025, _vHeadW.z)
 
-      const lhNd = currentVrm.humanoid.getRawBoneNode('leftMiddleProximal') || currentVrm.humanoid.getNormalizedBoneNode('leftHand')
-      const rhNd = currentVrm.humanoid.getRawBoneNode('rightMiddleProximal') || currentVrm.humanoid.getNormalizedBoneNode('rightHand')
+      const lhNd =
+        currentVrm.humanoid.getRawBoneNode('leftIndexIntermediate') ||
+        currentVrm.humanoid.getRawBoneNode('leftMiddleProximal') ||
+        currentVrm.humanoid.getNormalizedBoneNode('leftHand')
+      const rhNd =
+        currentVrm.humanoid.getRawBoneNode('rightIndexIntermediate') ||
+        currentVrm.humanoid.getRawBoneNode('rightMiddleProximal') ||
+        currentVrm.humanoid.getNormalizedBoneNode('rightHand')
       if (lhNd) lhNd.getWorldPosition(_vLHandW)
-      else _vLHandW.set(0.22, avatarChestY * 0.72, 0.05)
+      else _vLHandW.set(0.28, avatarChestY * 0.70, 0.08)
       if (rhNd) rhNd.getWorldPosition(_vRHandW)
-      else _vRHandW.set(-0.22, avatarChestY * 0.72, 0.05)
+      else _vRHandW.set(-0.28, avatarChestY * 0.70, 0.08)
 
-      const restY = avatarChestY * 0.76
-      const lAct = Math.max(0, _vLHandW.y - restY) + Math.max(0, _vLHandW.z - 0.08) * 0.8
-      const rAct = Math.max(0, _vRHandW.y - restY) + Math.max(0, _vRHandW.z - 0.08) * 0.8
-      let tx = 0, ty = avatarChestY * 0.98, tz = 0.12, distZ = 0.52
+      const restY = avatarChestY * 0.74
+      const lAct = Math.max(0, _vLHandW.y - restY) + Math.max(0, Math.abs(_vLHandW.x) - 0.28) * 0.65 + Math.max(0, _vLHandW.z - 0.08) * 0.8
+      const rAct = Math.max(0, _vRHandW.y - restY) + Math.max(0, Math.abs(_vRHandW.x) - 0.28) * 0.65 + Math.max(0, _vRHandW.z - 0.08) * 0.8
+      let tx = 0, ty = avatarChestY * 0.92, tz = 0.10, distZ = 0.56, sideOffX = 0.20
       if (lAct > 0.14 && rAct > 0.14) {
         tx = 0.5 * (_vLHandW.x + _vRHandW.x)
-        ty = 0.5 * (_vLHandW.y + _vRHandW.y) + 0.03
+        ty = 0.5 * (_vLHandW.y + _vRHandW.y) + 0.02
         tz = 0.5 * (_vLHandW.z + _vRHandW.z)
         const span = _vLHandW.distanceTo(_vRHandW)
-        distZ = Math.max(0.46, Math.min(0.92, 0.40 + span * 0.85))
-      } else if (rAct >= lAct && rAct > 0.06) {
+        distZ = Math.max(0.56, Math.min(1.05, 0.44 + span * 0.78))
+        sideOffX = 0.14
+      } else if (rAct >= lAct && rAct > 0.05) {
         tx = _vRHandW.x
-        ty = _vRHandW.y + 0.03
+        ty = Math.max(0.72, _vRHandW.y + 0.02)
         tz = _vRHandW.z
-        distZ = 0.44
-      } else if (lAct > 0.06) {
+        distZ = 0.46
+        sideOffX = tx >= 0 ? 0.20 : -0.20
+      } else if (lAct > 0.05) {
         tx = _vLHandW.x
-        ty = _vLHandW.y + 0.03
+        ty = Math.max(0.72, _vLHandW.y + 0.02)
         tz = _vLHandW.z
-        distZ = 0.44
+        distZ = 0.46
+        sideOffX = tx >= 0 ? 0.20 : -0.20
       } else {
-        tx = _vRHandW.x * 0.85
-        ty = _vRHandW.y + 0.02
-        tz = _vRHandW.z
-        distZ = 0.48
+        // At neutral rest, frame right hand from front-lateral angle clear of Mornye's cape sleeves
+        tx = _vRHandW.x
+        ty = Math.max(0.68, _vRHandW.y + 0.03)
+        tz = _vRHandW.z + 0.02
+        distZ = 0.52
+        sideOffX = tx >= 0 ? 0.24 : -0.24
       }
-      const lerpK = snapImmediate ? 1.0 : 0.22
+      const lerpK = snapImmediate ? 1.0 : 0.24
       _smoothHandTarget.lerp(new THREE.Vector3(tx, ty, tz), lerpK)
-      _smoothHandCamPos.lerp(new THREE.Vector3(tx * 0.85, ty + 0.02, tz + distZ), lerpK)
+      _smoothHandCamPos.lerp(new THREE.Vector3(tx + sideOffX, ty + 0.04, tz + distZ), lerpK)
       auxCamHands.position.copy(_smoothHandCamPos)
       auxCamHands.lookAt(_smoothHandTarget)
 
-      auxCamSide.position.set(-2.55, avatarChestY * 0.88, 0.08)
-      auxCamSide.lookAt(0, avatarChestY * 0.80, 0.08)
+      auxCamSide.position.set(-3.38, avatarChestY * 0.84, 0.05)
+      auxCamSide.lookAt(0, avatarChestY * 0.82, 0.05)
     }
 
     function renderStageFrame() {
@@ -1206,12 +1312,13 @@
       }
       updateAuxQuadCameras(false)
       renderer.setScissorTest(true)
-      const wL = Math.floor(W * 0.54)
+      const wL = Math.floor(W * 0.52)
       const wR = W - wL
-      const h3 = Math.floor(H / 3)
-      const hTop = H - 2 * h3
+      const hBot = Math.floor(H * 0.33)
+      const hMid = Math.floor(H * 0.33)
+      const hTop = H - hBot - hMid
 
-      // Panel 1: Left full height (Full Body 0 deg)
+      // Panel 1: Left full height (Full Body 0 deg & Planted Feet)
       renderer.setViewport(0, 0, wL, H)
       renderer.setScissor(0, 0, wL, H)
       camera.aspect = wL / Math.max(1, H)
@@ -1219,23 +1326,23 @@
       renderer.render(scene, camera)
 
       // Panel 2: Top-Right (Face / Iris / Sole Eyelid / 52-FACS)
-      renderer.setViewport(wL, 2 * h3, wR, hTop)
-      renderer.setScissor(wL, 2 * h3, wR, hTop)
+      renderer.setViewport(wL, hBot + hMid, wR, hTop)
+      renderer.setScissor(wL, hBot + hMid, wR, hTop)
       auxCamFace.aspect = wR / Math.max(1, hTop)
       auxCamFace.updateProjectionMatrix()
       renderer.render(scene, auxCamFace)
 
-      // Panel 3: Middle-Right (30-Joint Hand & Finger Auto-Track)
-      renderer.setViewport(wL, h3, wR, h3)
-      renderer.setScissor(wL, h3, wR, h3)
-      auxCamHands.aspect = wR / Math.max(1, h3)
+      // Panel 3: Middle-Right (30-Joint Hand & Wrist Tracker)
+      renderer.setViewport(wL, hBot, wR, hMid)
+      renderer.setScissor(wL, hBot, wR, hMid)
+      auxCamHands.aspect = wR / Math.max(1, hMid)
       auxCamHands.updateProjectionMatrix()
       renderer.render(scene, auxCamHands)
 
-      // Panel 4: Bottom-Right (+90 deg Side Profile)
-      renderer.setViewport(wL, 0, wR, h3)
-      renderer.setScissor(wL, 0, wR, h3)
-      auxCamSide.aspect = wR / Math.max(1, h3)
+      // Panel 4: Bottom-Right (+90 deg Sagittal Spine & Leg Profile)
+      renderer.setViewport(wL, 0, wR, hBot)
+      renderer.setScissor(wL, 0, wR, hBot)
+      auxCamSide.aspect = wR / Math.max(1, hBot)
       auxCamSide.updateProjectionMatrix()
       renderer.render(scene, auxCamSide)
       renderer.setScissorTest(false)
@@ -1728,7 +1835,9 @@
 
         const mm = d.motion_model || {}
         if (mm.file) {
-          document.getElementById('onnx-badge').textContent = `Flow ONNX: ${mm.file} (${mm.size_mb} MB · ${mm.cond_dim || 144}D->381D @ 30Hz)`
+          const is8L = (mm.variant || '8l') === '8l'
+          const flowLbl = is8L ? 'HolisticFlowDiT-8L ONNX · 0.80 cm' : 'HolisticFlowDiT-4L WebLite · 1.01 cm'
+          document.getElementById('onnx-badge').textContent = flowLbl
           const fvSel = document.getElementById('flow-variant-select')
           if (fvSel && mm.variant) fvSel.value = mm.variant
         }
@@ -1748,14 +1857,13 @@
         if (llm.state === 'ready') {
           dot.className = 'dot'
           const tpsTxt = llm.last_decode_tps ? ` · ${llm.last_decode_tps} tok/s` : ''
-          const tagShort = llm.is_omni_v2 ? 'HEF-Omni-Full55-v3 GGUF' : 'Qwen3.5-4B GGUF'
-          badge.textContent = `${tagShort}: Sẵn sàng (${llm.vram_alloc_mib} MiB${tpsTxt})`
+          badge.textContent = `HEF Director GGUF: Ready (${llm.vram_alloc_mib} MiB${tpsTxt})`
         } else if (llm.state === 'error') {
           dot.className = 'dot err'
-          badge.textContent = 'Qwen3.5-4B: Xem chi tiết lỗi'
+          badge.textContent = 'Director LLM: Error'
         } else {
           dot.className = 'dot warn'
-          badge.textContent = `Qwen3.5-4B: Đang nạp nền ${llm.pct || 0}%`
+          badge.textContent = `Director LLM: Standby`
         }
       } catch {}
     }
@@ -1881,9 +1989,31 @@
       }
     })
 
+    function setActiveModelBanner(title, subtitle = 'RAW LLM 100% · Grounder OFF', stageTag = '55/55 VRM BONES · 30 Hz') {
+      const tEl = document.getElementById('active-tier-text')
+      const sEl = document.getElementById('active-sub-pill')
+      const bEl = document.getElementById('stage-mode-badge')
+      if (tEl && title) tEl.textContent = title
+      if (sEl && subtitle) sEl.textContent = subtitle
+      if (bEl && stageTag) bEl.textContent = stageTag
+    }
+
+    function setCinemaMode(enabled) {
+      document.body.classList.toggle('cinema-mode', Boolean(enabled))
+      const btn = document.getElementById('btn-cinema-toggle')
+      if (btn) btn.classList.toggle('active', Boolean(enabled))
+      resizeStage()
+      renderStageFrame()
+    }
+    document.getElementById('btn-cinema-toggle')?.addEventListener('click', () => {
+      setCinemaMode(!document.body.classList.contains('cinema-mode'))
+    })
+
     window.__HEF_OMNI_QA__ = {
       isReady: () => Boolean(currentVrm),
       setCameraPreset,
+      setCinemaMode,
+      setActiveModelBanner,
       setManualCaptureMode: (flag) => {
         manualFrameCaptureMode = Boolean(flag)
         if (flag) {
@@ -1924,11 +2054,16 @@
       },
     }
 
-    const initVrmName = new URLSearchParams(window.location.search).get('vrm') || 'MIRAI.vrm'
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.get('cinema') === '1') {
+      document.body.classList.add('cinema-mode')
+    }
+    const initVrmName = urlParams.get('vrm') || 'Mornye.vrm'
     const vrmSelInit = document.getElementById('vrm-select')
     if (vrmSelInit && [...vrmSelInit.options].some((o) => o.value === initVrmName)) {
       vrmSelInit.value = initVrmName
     }
+    resizeStage()
     await loadCharacterVrm(`/static/models/${initVrmName}`)
     await initPresetsAndStatus()
     await loadSevenModelComparisonCatalog()

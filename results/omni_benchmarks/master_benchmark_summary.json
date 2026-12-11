@@ -1,5 +1,5 @@
 {
-  "benchmark_suite": "HEF-Omni-400K-Bilingual-Context-Persona-Mood-Reply-Teacher122B-First-RAW-UnGrounded",
+  "benchmark_suite": "HEF-Bilingual-Context-Persona-Mood-Reply-Teacher122B-First-RAW-UnGrounded",
   "corpus_total": 400000,
   "flow_foundation_400k": {
     "FlowDiT_8L": {
@@ -24,7 +24,7 @@
       "best_sft_epoch": 2,
       "early_stopped_at_epoch": null,
       "elapsed_sec": 11117.2,
-      "lora_checkpoint": "cyankiwi__Qwen3.5-122B-A10B-AWQ-4bit_omni_400k_lora.pt",
+      "lora_checkpoint": "cyankiwi__Qwen3.5-122B-A10B-AWQ-4bit_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.3462,
         "Val_CE": 1.2107,
@@ -35,7 +35,7 @@
         "Digit10_OpenCurlAcc_pct": 84.6,
         "OcularGaze_MAE_deg": 6.45,
         "AsymSoleLid_Acc_pct": 15.0,
-        "note": "Cached Zero-Shot Pre-Train Baseline on HEF-Omni-400K Val_OOD_Natural"
+        "note": "Cached Zero-Shot Pre-Train Baseline on HEF Val_OOD_Natural"
       },
       "Final_Val3D": {
         "E2E_3D_Composite_Score": 0.91,
@@ -178,7 +178,7 @@
     },
     "Qwen/Qwen3.5-4B": {
       "model_id": "Qwen/Qwen3.5-4B",
-      "role_tier": "Wave1_Local_Priority1_RTX3050_Flagship (Qwen3.5-4B Full55-v3 -> Slim Q3_K_M 2.04GiB & Q4_K_M)",
+      "role_tier": "Wave1_Local_Priority1_RTX3050_Flagship (Qwen3.5-4B 55-Bone -> Slim Q3_K_M 2.04GiB & Q4_K_M)",
       "pure_bf16_training": true,
       "lora_r": 32,
       "trainable_lora_M": 60.948,
@@ -188,7 +188,7 @@
       "best_sft_epoch": 2,
       "early_stopped_at_epoch": null,
       "elapsed_sec": 12976.9,
-      "lora_checkpoint": "Qwen__Qwen3.5-4B_omni_400k_lora.pt",
+      "lora_checkpoint": "Qwen__Qwen3.5-4B_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.7833,
         "Val_CE": 0.2152,
@@ -429,11 +429,11 @@
         "ram_used_gb": 11.1,
         "ram_total_gb": 83.47
       },
-      "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+      "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
     },
     "Qwen/Qwen3.5-2B": {
       "model_id": "Qwen/Qwen3.5-2B",
-      "role_tier": "Wave1_Local_Priority2_RTX3050_SweetSpot_90tps (Qwen3.5-2B Full55-v3 -> Q4_K_M)",
+      "role_tier": "Wave1_Local_Priority2_RTX3050_SweetSpot_90tps (Qwen3.5-2B 55-Bone -> Q4_K_M)",
       "pure_bf16_training": true,
       "lora_r": 32,
       "trainable_lora_M": 31.261,
@@ -443,7 +443,7 @@
       "best_sft_epoch": 1,
       "early_stopped_at_epoch": 2,
       "elapsed_sec": 8661.9,
-      "lora_checkpoint": "Qwen__Qwen3.5-2B_omni_400k_lora.pt",
+      "lora_checkpoint": "Qwen__Qwen3.5-2B_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.7276,
         "Val_CE": 0.2439,
@@ -684,11 +684,11 @@
         "ram_used_gb": 11.25,
         "ram_total_gb": 83.47
       },
-      "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+      "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
     },
     "Qwen/Qwen3.5-0.8B": {
       "model_id": "Qwen/Qwen3.5-0.8B",
-      "role_tier": "Wave1_StreamB_Local_Priority3_RTX3050_UltraFast_133tps (Qwen3.5-0.8B Full55-v3 -> Q5_K_M)",
+      "role_tier": "Wave1_StreamB_Local_Priority3_RTX3050_UltraFast_133tps (Qwen3.5-0.8B 55-Bone -> Q5_K_M)",
       "pure_bf16_training": true,
       "lora_r": 32,
       "trainable_lora_M": 20.447,
@@ -698,7 +698,7 @@
       "best_sft_epoch": 2,
       "early_stopped_at_epoch": null,
       "elapsed_sec": 7268.6,
-      "lora_checkpoint": "Qwen__Qwen3.5-0.8B_omni_400k_lora.pt",
+      "lora_checkpoint": "Qwen__Qwen3.5-0.8B_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.6982,
         "Val_CE": 0.2807,
@@ -939,11 +939,11 @@
         "ram_used_gb": 9.47,
         "ram_total_gb": 83.47
       },
-      "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+      "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
     },
     "google/gemma-4-E2B-it": {
       "model_id": "google/gemma-4-E2B-it",
-      "role_tier": "Wave1_StreamB_Local_Priority4_RTX3050_CrossFamily_Edge (Gemma-4-E2B Full55-v3 -> Q3_K_S)",
+      "role_tier": "Wave1_StreamB_Local_Priority4_RTX3050_CrossFamily_Edge (Gemma-4-E2B 55-Bone -> Q3_K_S)",
       "pure_bf16_training": true,
       "lora_r": 24,
       "trainable_lora_M": 36.237,
@@ -953,7 +953,7 @@
       "best_sft_epoch": 1,
       "early_stopped_at_epoch": 2,
       "elapsed_sec": 16705.6,
-      "lora_checkpoint": "google__gemma-4-E2B-it_omni_400k_lora.pt",
+      "lora_checkpoint": "google__gemma-4-E2B-it_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.6714,
         "Val_CE": 0.3173,
@@ -1194,11 +1194,11 @@
         "ram_used_gb": 6.74,
         "ram_total_gb": 83.47
       },
-      "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+      "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
     },
     "Qwen/Qwen3.5-9B": {
       "model_id": "Qwen/Qwen3.5-9B",
-      "role_tier": "Wave2_HigherTier1_Desktop_Prosumer_16GB (Qwen3.5-9B Pure BF16 Full55-v3)",
+      "role_tier": "Wave2_HigherTier1_Desktop_Prosumer_16GB (Qwen3.5-9B Pure BF16 55-Bone)",
       "pure_bf16_training": true,
       "lora_r": 32,
       "trainable_lora_M": 80.216,
@@ -1208,7 +1208,7 @@
       "best_sft_epoch": 1,
       "early_stopped_at_epoch": null,
       "elapsed_sec": 5190.4,
-      "lora_checkpoint": "Qwen__Qwen3.5-9B_omni_400k_lora.pt",
+      "lora_checkpoint": "Qwen__Qwen3.5-9B_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.663,
         "Val_CE": 0.1986,
@@ -1409,11 +1409,11 @@
         "ram_used_gb": 7.3,
         "ram_total_gb": 83.47
       },
-      "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+      "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
     },
     "Qwen/Qwen3.5-27B": {
       "model_id": "Qwen/Qwen3.5-27B",
-      "role_tier": "Wave2_HigherTier2_Workstation_32GB (Qwen3.5-27B NF4+BF16 Full55-v3)",
+      "role_tier": "Wave2_HigherTier2_Workstation_32GB (Qwen3.5-27B NF4+BF16 55-Bone)",
       "pure_bf16_training": false,
       "lora_r": 24,
       "trainable_lora_M": 163.185,
@@ -1423,7 +1423,7 @@
       "best_sft_epoch": 1,
       "early_stopped_at_epoch": null,
       "elapsed_sec": 23306.8,
-      "lora_checkpoint": "Qwen__Qwen3.5-27B_omni_400k_lora.pt",
+      "lora_checkpoint": "Qwen__Qwen3.5-27B_hef_director_lora.pt",
       "ZeroShot_Epoch0_ValOOD3D": {
         "E2E_3D_Composite_Score": 0.7236,
         "Val_CE": 0.4241,
@@ -1624,7 +1624,7 @@
         "ram_used_gb": 8.73,
         "ram_total_gb": 83.47
       },
-      "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+      "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
     }
   },
   "teacher_122b_distilled_gold_verified": 300

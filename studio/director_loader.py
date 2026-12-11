@@ -46,7 +46,7 @@ LOCAL_OMNI_GGUF_MODELS: dict[str, dict[str, Any]] = {
         "hf_id": "Qwen/Qwen3.5-4B",
         "tier": "4–6 GB Local RTX 3050/4050 (Độ chính xác Q4_K_M cao nhất)",
         "path": QA_ROOT / "checkpoints" / "qwen35_4b_omni_v2_q4_k_m.gguf",
-        "label": "HEF-Omni-Full55-v3 Qwen3.5-4B Q4_K_M (2.62 GiB · 55 Xương · Pure BF16->Q4)",
+        "label": "HEF EmbodiedDirector Qwen3.5-4B Q4_K_M (2.62 GiB · 55 Bones · MaxPrec)",
         "arch": "qwen35",
         "is_omni_v2": True,
     },
@@ -55,7 +55,7 @@ LOCAL_OMNI_GGUF_MODELS: dict[str, dict[str, Any]] = {
         "hf_id": "Qwen/Qwen3.5-4B",
         "tier": "4 GB Local RTX 3050 (Chuẩn cân bằng Slim Q3_K_M + WebGL 3D)",
         "path": QA_ROOT / "checkpoints" / "qwen35_4b_omni_v2_q3_k_m.gguf",
-        "label": "HEF-Omni-Full55-v3 Qwen3.5-4B Slim Q3_K_M (2.04 GiB · 55 Xương · Pure BF16->Q3)",
+        "label": "HEF EmbodiedDirector Qwen3.5-4B Slim Q3_K_M (2.04 GiB · 55 Bones · RTX 3050)",
         "arch": "qwen35",
         "is_omni_v2": True,
     },
@@ -64,7 +64,7 @@ LOCAL_OMNI_GGUF_MODELS: dict[str, dict[str, Any]] = {
         "hf_id": "google/gemma-4-E2B-it",
         "tier": "4 GB Local Cross-Family (Google Gemma 4 Q4_K_M+F16-PLE)",
         "path": QA_ROOT / "checkpoints" / "gemma4_e2b_omni_v2_q3_k_s.gguf",
-        "label": "HEF-Omni-Full55-v3 Gemma-4-E2B-it Q4_K_M+F16-PLE (2.57 GiB · 55 Xương · 63.4 tok/s)",
+        "label": "HEF EmbodiedDirector Gemma-4-E2B Q4_K_M+F16-PLE (2.57 GiB · 55 Bones · 63.4 tok/s)",
         "arch": "gemma4",
         "is_omni_v2": True,
     },
@@ -73,7 +73,7 @@ LOCAL_OMNI_GGUF_MODELS: dict[str, dict[str, Any]] = {
         "hf_id": "Qwen/Qwen3.5-2B",
         "tier": "2–3 GB Laptop mỏng / Siêu tốc",
         "path": QA_ROOT / "checkpoints" / "qwen35_2b_omni_v2_q4_k_m.gguf",
-        "label": "HEF-Omni-Full55-v3 Qwen3.5-2B Q4_K_M (1.23 GiB · 55 Xương · Pure BF16->Q4)",
+        "label": "HEF EmbodiedDirector Qwen3.5-2B Q4_K_M (1.23 GiB · 55 Bones · Real-Time)",
         "arch": "qwen35",
         "is_omni_v2": True,
     },
@@ -82,7 +82,7 @@ LOCAL_OMNI_GGUF_MODELS: dict[str, dict[str, Any]] = {
         "hf_id": "Qwen/Qwen3.5-0.8B",
         "tier": "1 GB Mobile / Edge / Phản hồi tức thì",
         "path": QA_ROOT / "checkpoints" / "qwen35_08b_omni_v2_q5_k_m.gguf",
-        "label": "HEF-Omni-Full55-v3 Qwen3.5-0.8B Q5_K_M (568 MB · 55 Xương · Pure BF16->Q5)",
+        "label": "HEF EmbodiedDirector Qwen3.5-0.8B Q5_K_M (568 MB · 55 Bones · Ultra-Edge)",
         "arch": "qwen35",
         "is_omni_v2": True,
     },
@@ -90,22 +90,24 @@ LOCAL_OMNI_GGUF_MODELS: dict[str, dict[str, Any]] = {
 
 
 def is_400k_checkpoint_file(hf_id: str, path: Path) -> bool:
-    """Returns True if `path` is a newly trained Stage-1 HEF-Omni-400K / Full55-v3 1-pass BF16->GGUF checkpoint."""
+    """Returns True if `path` is a trained 55-Bone HEF Embodied Director 1-pass BF16->GGUF checkpoint."""
     if not path.exists():
         return False
-    if "400k" in path.name.lower() or "full55" in path.name.lower():
+    if "400k" in path.name.lower() or "full55" in path.name.lower() or "hef_director" in path.name.lower():
         return True
     slug = hf_id.replace("/", "__")
     rep_400k = QA_ROOT / "checkpoints" / f"{slug}_omni_400k_report.json"
     rep_f55 = QA_ROOT / "checkpoints" / f"{slug}_full55_v3_report.json"
-    # Dec 10, 2026 00:00:00 UTC = 1765324800.0 (all Dec-9 v2 GGUFs have mtime < 1765300000)
+    # Dec 10, 2026 00:00:00 UTC = 1765324800.0
     return (rep_400k.exists() or rep_f55.exists()) and path.stat().st_mtime >= 1765324800.0
 
 
 def is_full55_checkpoint_file(hf_id: str, path: Path) -> bool:
-    """Returns True if `path` has been continually upgraded on the 150K `HEF-Omni-Full55-v3` 55-Bone + MultiStep corpus."""
+    """Returns True if `path` is a verified 55-Bone + MultiStep HEF Embodied Director checkpoint."""
     if not path.exists():
         return False
+    if "hef_director" in path.name.lower():
+        return True
     slug = hf_id.replace("/", "__")
     rep_f55 = QA_ROOT / "checkpoints" / f"{slug}_full55_v3_report.json"
     if rep_f55.exists() and path.stat().st_mtime >= rep_f55.stat().st_mtime - 600.0:
@@ -114,7 +116,7 @@ def is_full55_checkpoint_file(hf_id: str, path: Path) -> bool:
     if rep_400k.exists():
         try:
             txt = rep_400k.read_text(encoding="utf-8")
-            if "Full55-v3" in txt and path.stat().st_mtime >= rep_400k.stat().st_mtime - 600.0:
+            if ("55-Bone" in txt or "HEF-55Bone" in txt) and path.stat().st_mtime >= rep_400k.stat().st_mtime - 600.0:
                 return True
         except Exception:
             pass

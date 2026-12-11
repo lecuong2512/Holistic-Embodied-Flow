@@ -1,0 +1,258 @@
+{
+  "release": "Holistic-Embodied-Flow (HEF) — First Public Release (v1.0)",
+  "status": "ACCEPTED_AND_LOCKED",
+  "released_at": "2026-12-12T01:20:00+07:00",
+  "active_vrm_bones": 55,
+  "control_dim": "144D -> 381D @ 30Hz",
+  "character_asset_attribution": {
+    "character": "Mornye",
+    "source_game": "Wuthering Waves",
+    "copyright_owner": "Kuro Games",
+    "usage": "Non-commercial academic research visual demonstrations only",
+    "vrm_redistribution": "Proprietary character .vrm files are NOT included or redistributed in GitHub or Hugging Face repositories."
+  },
+  "deployment_tiers_locked": "6 / 6 Deployed Director Tiers (0.8B, 2B, Gemma-4-E2B, 4B Slim/MaxPrec, 9B, 27B) + 122B-A10B MoE Teacher + 2 / 2 HolisticFlowDiT ONNX Engines",
+  "total_model_artifacts": 11,
+  "missing_files": 0,
+  "total_model_size_bytes": 10397240986,
+  "total_model_size_gb": 9.683,
+  "artifacts": [
+    {
+      "group": "embodied_director_llm_gguf",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-0.8B-GGUF",
+      "filename": "hef_director_qwen35_0.8b_q5_k_m.gguf",
+      "size_bytes": 595420256,
+      "size_mb": 567.84,
+      "sha256": "d4e406e48819858eaad3781a7aa85e4017fff84f0333b533590f547ea3a5a11c",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-0.8B",
+        "quantization_or_precision": "Q5_K_M",
+        "tier": "Ultra-Edge <=1GB",
+        "vram_gib": 0.55,
+        "tok_per_s": 133.8,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 1.2,
+        "ood_hard_mpjpe_cm": 3.63,
+        "ood_hard_raw_e2e": 0.9293
+      }
+    },
+    {
+      "group": "embodied_director_llm_gguf",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-2B-GGUF",
+      "filename": "hef_director_qwen35_2b_q4_k_m.gguf",
+      "size_bytes": 1322976288,
+      "size_mb": 1261.69,
+      "sha256": "e6f57ef2adb44b46c6e1f0c6b78b31af3d5d3905743d8a09277ca24dc67aaeb7",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-2B",
+        "quantization_or_precision": "Q4_K_M",
+        "tier": "Sweet-Spot 2-3GB",
+        "vram_gib": 1.23,
+        "tok_per_s": 86.4,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 1.23,
+        "ood_hard_mpjpe_cm": 3.62,
+        "f9_rms_jerk": 5264.1
+      }
+    },
+    {
+      "group": "embodied_director_llm_gguf",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Gemma4-E2B-GGUF",
+      "filename": "hef_director_gemma4_e2b_q4_k_m_f16ple.gguf",
+      "size_bytes": 2756863968,
+      "size_mb": 2629.15,
+      "sha256": "79e933d169d410c28a442d22fe8a567b2e1ef39a1d7994586ab56a2096139589",
+      "metrics": {
+        "base_model": "google/gemma-4-E2B-it",
+        "quantization_or_precision": "Q4_K_M+F16-PLE",
+        "tier": "Cross-Family 4GB",
+        "vram_gib": 2.57,
+        "tok_per_s": 63.4,
+        "raw_strict_pct": 91.7,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 1.17,
+        "ood_hard_mpjpe_cm": 2.99,
+        "ood_hard_raw_e2e": 0.9257
+      }
+    },
+    {
+      "group": "embodied_director_llm_gguf",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-4B-GGUF",
+      "filename": "hef_director_qwen35_4b_slim_q3_k_m.gguf",
+      "size_bytes": 2190957824,
+      "size_mb": 2089.46,
+      "sha256": "1d1a7dfb9f177c85dbc2a5c16578e12e5d18f4aca27bf48ece191aee26ef50d8",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-4B",
+        "quantization_or_precision": "Slim Q3_K_M",
+        "tier": "RTX 3050 4GB Flagship Slim",
+        "vram_gib": 2.04,
+        "tok_per_s": 40.0,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 1.02,
+        "ood_hard_mpjpe_cm": 2.93,
+        "ood_hard_raw_e2e": 0.9396
+      }
+    },
+    {
+      "group": "embodied_director_llm_gguf",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-4B-GGUF",
+      "filename": "hef_director_qwen35_4b_q4_k_m.gguf",
+      "size_bytes": 2815884544,
+      "size_mb": 2685.44,
+      "sha256": "407b83158cc7817594d8d2a7e5f5429df42add709ff68e4af79d19855c69ff8d",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-4B",
+        "quantization_or_precision": "Q4_K_M MaxPrec",
+        "tier": "4-6GB Max Precision",
+        "vram_gib": 2.62,
+        "tok_per_s": 40.4,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 1.02,
+        "ood_hard_mpjpe_cm": 2.93,
+        "ood_hard_raw_e2e": 0.9396
+      }
+    },
+    {
+      "group": "embodied_director_llm_lora",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-9B-LoRA",
+      "filename": "hef_director_qwen35_9b_lora.pt",
+      "size_bytes": 160562927,
+      "size_mb": 153.12,
+      "sha256": "674700abfaf979b5a4eaabae62c5153118e1485fe4dde844bd32d981addd115d",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-9B",
+        "quantization_or_precision": "Pure BF16 LoRA (200 layers, 80.22M)",
+        "tier": "12-16GB Desktop Prosumer",
+        "vram_gib": 17.2,
+        "tok_per_s": 10.0,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "joint3d_ood_ce": 0.0162,
+        "indomain_mpjpe_cm": 2.6,
+        "ood_hard_mpjpe_cm": 4.25
+      }
+    },
+    {
+      "group": "embodied_director_llm_lora",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-27B-LoRA",
+      "filename": "hef_director_qwen35_27b_lora.pt",
+      "size_bytes": 326631093,
+      "size_mb": 311.5,
+      "sha256": "a84284457534031a30f2d484f81db821fc8867c104dd291b206f69dacb00ddb2",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-27B",
+        "quantization_or_precision": "NF4+BF16 LoRA (400 layers, 163.18M)",
+        "tier": "24-32GB Workstation Flagship",
+        "vram_gib": 17.3,
+        "tok_per_s": 3.9,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 1.07,
+        "ood_hard_mpjpe_cm": 1.03,
+        "ood_hard_raw_e2e": 0.9656,
+        "self_collision_pct": 0.0,
+        "f10_rms_jerk": 1740.3
+      }
+    },
+    {
+      "group": "embodied_director_llm_teacher",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-122B-A10B-Teacher-LoRA",
+      "filename": "hef_director_qwen35_122b_a10b_teacher_lora.pt",
+      "size_bytes": 115815287,
+      "size_mb": 110.45,
+      "sha256": "5fbccd024276cc8a54e21d2467b58d3dbc900c9e07825cc8c914f90fca22c6a3",
+      "metrics": {
+        "base_model": "Qwen/Qwen3.5-122B-A10B",
+        "quantization_or_precision": "AWQ-4bit + LoRA",
+        "tier": "Flagship MoE Teacher",
+        "tok_per_s": 284.0,
+        "raw_strict_pct": 100.0,
+        "jaw_lock_pct": 100.0,
+        "indomain_mpjpe_cm": 3.13,
+        "ood_hard_mpjpe_cm": 6.74
+      }
+    },
+    {
+      "group": "embodied_director_llm_teacher",
+      "hf_repo": "lecuong25/HEF-EmbodiedDirector-Qwen3.5-122B-A10B-Teacher-LoRA",
+      "filename": "teacher_122b_gold_distill.jsonl.gz",
+      "size_bytes": 94081,
+      "size_mb": 0.09,
+      "sha256": "27bc5679a3a5428a8513fe3de4e1fdba79243c9a2796f888f21212af1645c825",
+      "metrics": {
+        "description": "Distilled 122B Flagship MoE Teacher gold bank powering all 6 Student and Workstation tiers (0.8B -> 27B)"
+      }
+    },
+    {
+      "group": "motion_expression_flowdit_onnx",
+      "hf_repo": "lecuong25/HEF-OmniHolisticFlowDiT-8L-ONNX",
+      "filename": "holistic_flow_dit_8l.onnx",
+      "size_bytes": 90268040,
+      "size_mb": 86.09,
+      "sha256": "e8aac489bd840614c8f8505df25b28f33bd8fb7873e90ed1f82a23e86c10d201",
+      "metrics": {
+        "model": "HolisticFlowDiT-8L",
+        "tier": "Desktop / Local GPU-CPU",
+        "control_dim": "144D -> 381D @ 30Hz",
+        "active_vrm_bones": 55,
+        "mpjpe_cm": 0.8,
+        "facs52_mae": 0.005,
+        "ocular_mae_deg": 0.05,
+        "ort_parity": 4.77e-07
+      }
+    },
+    {
+      "group": "motion_expression_flowdit_onnx",
+      "hf_repo": "lecuong25/HEF-OmniHolisticFlowDiT-4L-WebLite-ONNX",
+      "filename": "holistic_flow_dit_4l_weblite.onnx",
+      "size_bytes": 21734704,
+      "size_mb": 20.73,
+      "sha256": "2af4f53b9ff3f05b2fa09ade869e2d9265dbb34b8d4a7cb3a487a3ef346fc339",
+      "metrics": {
+        "model": "HolisticFlowDiT-4L-WebLite",
+        "tier": "WebLite / Ultra-Light (4,707 FPS CPU)",
+        "control_dim": "144D -> 381D @ 30Hz",
+        "active_vrm_bones": 55,
+        "mpjpe_cm": 1.01,
+        "facs52_mae": 0.006,
+        "ocular_mae_deg": 0.05,
+        "ort_parity": 4.77e-07
+      }
+    }
+  ],
+  "stage2_status": "FROZEN_PENDING_GPU_CU",
+  "stage2_frozen_at": "2026-12-11T23:40:04+07:00",
+  "github_repository": "https://github.com/lecuong2512/Holistic-Embodied-Flow",
+  "huggingface_namespace": "https://huggingface.co/lecuong25",
+  "huggingface_collections": {
+    "embodied_director_llms": {
+      "status": "PUBLISHED",
+      "title": "HEF Embodied Director LLMs (55-Bone & 52-FACS)",
+      "url": "https://huggingface.co/collections/lecuong25/hef-embodied-director-llms-55-bone-and-52-facs-6b1c335bda41196c792cb5a5",
+      "count": 7
+    },
+    "motion_expression_flowdit": {
+      "status": "PENDING_24H_HF_QUOTA",
+      "title": "HEF Motion & Facial Expression FlowDiT (381D)",
+      "url": null,
+      "count": 2,
+      "note": "Both ONNX repositories are live and public; Hugging Face enforces a 1 collection creation per day limit on new accounts (~23h remaining)."
+    }
+  },
+  "huggingface_repositories": {
+    "lecuong25/HEF-EmbodiedDirector-Qwen3.5-27B-LoRA": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Qwen3.5-27B-LoRA",
+    "lecuong25/HEF-EmbodiedDirector-Qwen3.5-9B-LoRA": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Qwen3.5-9B-LoRA",
+    "lecuong25/HEF-EmbodiedDirector-Qwen3.5-4B-GGUF": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Qwen3.5-4B-GGUF",
+    "lecuong25/HEF-EmbodiedDirector-Gemma4-E2B-GGUF": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Gemma4-E2B-GGUF",
+    "lecuong25/HEF-EmbodiedDirector-Qwen3.5-2B-GGUF": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Qwen3.5-2B-GGUF",
+    "lecuong25/HEF-EmbodiedDirector-Qwen3.5-0.8B-GGUF": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Qwen3.5-0.8B-GGUF",
+    "lecuong25/HEF-EmbodiedDirector-Qwen3.5-122B-A10B-Teacher-LoRA": "https://huggingface.co/lecuong25/HEF-EmbodiedDirector-Qwen3.5-122B-A10B-Teacher-LoRA",
+    "lecuong25/HEF-OmniHolisticFlowDiT-8L-ONNX": "https://huggingface.co/lecuong25/HEF-OmniHolisticFlowDiT-8L-ONNX",
+    "lecuong25/HEF-OmniHolisticFlowDiT-4L-WebLite-ONNX": "https://huggingface.co/lecuong25/HEF-OmniHolisticFlowDiT-4L-WebLite-ONNX"
+  }
+}

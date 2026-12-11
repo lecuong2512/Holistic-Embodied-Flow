@@ -10,7 +10,7 @@
   "best_sft_epoch": 2,
   "early_stopped_at_epoch": null,
   "elapsed_sec": 11117.2,
-  "lora_checkpoint": "cyankiwi__Qwen3.5-122B-A10B-AWQ-4bit_omni_400k_lora.pt",
+  "lora_checkpoint": "cyankiwi__Qwen3.5-122B-A10B-AWQ-4bit_hef_director_lora.pt",
   "ZeroShot_Epoch0_ValOOD3D": {
     "E2E_3D_Composite_Score": 0.3462,
     "Val_CE": 1.2107,
@@ -21,7 +21,7 @@
     "Digit10_OpenCurlAcc_pct": 84.6,
     "OcularGaze_MAE_deg": 6.45,
     "AsymSoleLid_Acc_pct": 15.0,
-    "note": "Cached Zero-Shot Pre-Train Baseline on HEF-Omni-400K Val_OOD_Natural"
+    "note": "Cached Zero-Shot Pre-Train Baseline on HEF Val_OOD_Natural"
   },
   "Final_Val3D": {
     "E2E_3D_Composite_Score": 0.91,

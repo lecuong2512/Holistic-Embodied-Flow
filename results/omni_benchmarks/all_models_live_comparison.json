@@ -1,18 +1,180 @@
 {
-  "generated_at": "2026-12-10T21:47:28Z",
+  "generated_at": "2026-12-11T06:36:30Z",
+  "corpus": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Bilingual)",
+  "local_gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB GDDR6 · Vulkan0 NV_coopmat2v)",
+  "cloud_gpu": "Google Colab Pro+ NVIDIA A100-SXM4-40GB (Wave 2 Higher Tiers)",
+  "scenarios": [
+    {
+      "id": "F8_vi_planted_hip_torso_left",
+      "title": "F8 (55 Xương — Xoay hông & thân trên chân trụ 0°): Bàn chân bám sàn 0°, hông+thân xoay trái, mặt nhìn thẳng",
+      "lang": "vi",
+      "domain": "F1_planted_pelvis_closed_chain"
+    },
+    {
+      "id": "F9_vi_3step_sequential_chain",
+      "title": "F9 (Chuỗi 3 nhịp tuần tự B1->B2->B3): Quay đầu sang trái -> quay sang phải -> giơ cao tay phải chữ V",
+      "lang": "vi",
+      "domain": "F3_multistep_sequential_chain"
+    },
+    {
+      "id": "F10_vi_crossturn_pose_release",
+      "title": "F10 (Cách ly liên lượt [PREV_TURN]): Lượt trước giơ 2 tay ngang -> Lượt mới chỉ quay đầu trái (0% dính tay cũ)",
+      "lang": "vi",
+      "domain": "F4_crossturn_pose_release"
+    },
+    {
+      "id": "F11_vi_shrug_wrist_vulcan_micro",
+      "title": "F11 (Vi khớp Xương đòn + Cổ tay + Vulcan splay_4): Nhún vai trái + Bẻ ngửa cổ tay trái + Tay phải chào Vulcan",
+      "lang": "vi",
+      "domain": "F2_clavicle_wrist_vulcan"
+    },
+    {
+      "id": "F12_vi_lowerbody_high_knee_lift",
+      "title": "F12 (Thân dưới 3 trục — Co cao gối trái): Nhấc chân trái co cao gối giữ thăng bằng, hai tay thả lỏng tự nhiên",
+      "lang": "vi",
+      "domain": "F2_lowerbody_3axis_leg"
+    },
+    {
+      "id": "S1_vi_persona_context_subtext",
+      "title": "S1 (VI Ngữ cảnh & Tính cách Mornye): Phản ứng tinh tế theo tâm trạng & lời thoại (0 từ khóa ra lệnh)",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S2_en_persona_context_subtext",
+      "title": "S2 (EN Situational Subtext): Trấn an người dùng hồi hộp thuyết trình bằng tiếng Anh tự nhiên",
+      "lang": "en",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S3_vi_vsign30_cheek_fast",
+      "title": "S3 (VI Chữ V 30 khớp ngón + Tốc độ nhanh): Giơ chữ V chuẩn từng đốt ngón & biểu cảm ân cần",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S4_vi_half_asym_lids_splay",
+      "title": "S4 (VI Mắt nhắm mắt mở bất đối xứng): Mí mắt half_asym 0.65/0.06 + Xòe căng 5 ngón tay",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S5_en_diff_speed_ocular_micro",
+      "title": "S5 (EN Tốc độ lệch pha Vi cơ quan): Con ngươi @0.38x + Đồng tử 0.22 vs Tay chạm má @2.29x",
+      "lang": "en",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S6_vi_multiturn_retry_lamlai",
+      "title": "S6 (VI Đa lượt 'Làm lại đi'): Khôi phục đúng động tác lượt trước từ [PREV_TURN] (0% đứng im)",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S7_vi_silent_listening_jaw0",
+      "title": "S7 (VI Lắng nghe im lặng [listen]): Kiểm chứng khóa kín xương hàm 0.000 (0% lỗi mở miệng liên tục)",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    }
+  ],
+  "scenario_catalog": [
+    {
+      "id": "F8_vi_planted_hip_torso_left",
+      "title": "F8 (55 Xương — Xoay hông & thân trên chân trụ 0°): Bàn chân bám sàn 0°, hông+thân xoay trái, mặt nhìn thẳng",
+      "lang": "vi",
+      "domain": "F1_planted_pelvis_closed_chain"
+    },
+    {
+      "id": "F9_vi_3step_sequential_chain",
+      "title": "F9 (Chuỗi 3 nhịp tuần tự B1->B2->B3): Quay đầu sang trái -> quay sang phải -> giơ cao tay phải chữ V",
+      "lang": "vi",
+      "domain": "F3_multistep_sequential_chain"
+    },
+    {
+      "id": "F10_vi_crossturn_pose_release",
+      "title": "F10 (Cách ly liên lượt [PREV_TURN]): Lượt trước giơ 2 tay ngang -> Lượt mới chỉ quay đầu trái (0% dính tay cũ)",
+      "lang": "vi",
+      "domain": "F4_crossturn_pose_release"
+    },
+    {
+      "id": "F11_vi_shrug_wrist_vulcan_micro",
+      "title": "F11 (Vi khớp Xương đòn + Cổ tay + Vulcan splay_4): Nhún vai trái + Bẻ ngửa cổ tay trái + Tay phải chào Vulcan",
+      "lang": "vi",
+      "domain": "F2_clavicle_wrist_vulcan"
+    },
+    {
+      "id": "F12_vi_lowerbody_high_knee_lift",
+      "title": "F12 (Thân dưới 3 trục — Co cao gối trái): Nhấc chân trái co cao gối giữ thăng bằng, hai tay thả lỏng tự nhiên",
+      "lang": "vi",
+      "domain": "F2_lowerbody_3axis_leg"
+    },
+    {
+      "id": "S1_vi_persona_context_subtext",
+      "title": "S1 (VI Ngữ cảnh & Tính cách Mornye): Phản ứng tinh tế theo tâm trạng & lời thoại (0 từ khóa ra lệnh)",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S2_en_persona_context_subtext",
+      "title": "S2 (EN Situational Subtext): Trấn an người dùng hồi hộp thuyết trình bằng tiếng Anh tự nhiên",
+      "lang": "en",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S3_vi_vsign30_cheek_fast",
+      "title": "S3 (VI Chữ V 30 khớp ngón + Tốc độ nhanh): Giơ chữ V chuẩn từng đốt ngón & biểu cảm ân cần",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S4_vi_half_asym_lids_splay",
+      "title": "S4 (VI Mắt nhắm mắt mở bất đối xứng): Mí mắt half_asym 0.65/0.06 + Xòe căng 5 ngón tay",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S5_en_diff_speed_ocular_micro",
+      "title": "S5 (EN Tốc độ lệch pha Vi cơ quan): Con ngươi @0.38x + Đồng tử 0.22 vs Tay chạm má @2.29x",
+      "lang": "en",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S6_vi_multiturn_retry_lamlai",
+      "title": "S6 (VI Đa lượt 'Làm lại đi'): Khôi phục đúng động tác lượt trước từ [PREV_TURN] (0% đứng im)",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    },
+    {
+      "id": "S7_vi_silent_listening_jaw0",
+      "title": "S7 (VI Lắng nghe im lặng [listen]): Kiểm chứng khóa kín xương hàm 0.000 (0% lỗi mở miệng liên tục)",
+      "lang": "vi",
+      "domain": "400k_bilingual"
+    }
+  ],
   "models": [
     {
-      "key": "27b_a100",
-      "hf_id": "Qwen/Qwen3.5-27B",
-      "label": "27B NF4+BF16 (Full55-v3 · A100)",
+      "model_id": "27b_a100",
+      "short_key": "27b_a100",
+      "base_hf_id": "Qwen/Qwen3.5-27B",
+      "short_label": "Qwen3.5-27B (NF4+BF16 LoRA)",
+      "display_name": "Qwen/Qwen3.5-27B — Workstation Flagship (NF4+BF16 LoRA)",
+      "run_host": "Colab A100 40GB",
+      "hw_short": "Colab A100",
+      "is_local_runnable": false,
       "is_full55": true,
       "vram_mib": 29238.8,
+      "vram_gb": 28.55,
       "mean_decode_tps": 3.9,
       "mean_wall_ms": 159930.2,
-      "strict_schema_pct": 100.0,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 8471.0,
+      "max_vrm_eye_deg": 5.14,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=-0.2,2.5|-0.2,2.5|p:0.68,f:0.58@0.71 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@0.55 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.55,0.55,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.55 HEAD=-0.1,0.9,-5.0,0.22@0.55 TORSO=-3.0,0.0,0.0@0.55 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@0.55 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.51|spd:0.49,h:0.64 RA=chest_heart|-0.07,-0.08,0.17|el:22|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.58|spd:0.55,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -41,6 +203,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.3,0.5|-0.3,0.5|p:0.44,f:0.58@0.82 LID=0.00,0.00|slow_blink|b:0.40,s:0.00@0.75 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.75 HEAD=-0.2,0.2,3.0,0.22@0.75 TORSO=4.0,0.0,0.0@0.75 LEGS=-0.3,0.0,0,0,0,0,0,0,0.00,0.00,0@0.75 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.63|spd:0.60,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -69,6 +234,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.8,1.5|-0.8,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.9;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.9;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -97,6 +265,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.8,1.5|-0.8,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -125,6 +296,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.1,4.5|8.1,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -153,6 +327,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.2,2.0|-0.2,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -181,6 +358,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=3.1,2.0|3.1,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -209,6 +389,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-37.4,1.5,0.0,0.12@1.33 TORSO=0.0,24.0,0.0;ch:0,8@1.33 LEGS=2.5,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:26,0,0@1.33 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.40|spd:1.33,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.40|spd:1.33,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -239,6 +422,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.58 POSTURE=stand\nB1 DUR=1.46 INT=speech_natural_explain CLS=\"Quay đầu sang trái\" EYE=11.0,1.0|11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=39.8,0.0,0.0,0.20@1.13 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB2 DUR=1.46 INT=speech_natural_explain CLS=\"quay sang phải\" EYE=-11.0,1.0|-11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-35.7,0.0,0.0,0.20@1.11 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB3 DUR=1.43 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.42 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=head_salute|0.18,0.22,0.16|el:56|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.49|spd:1.42,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -269,6 +455,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.10 INT=speech_warm_empathetic CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhi\" EYE=11.0,1.0|11.0,1.0|p:0.40,f:0.52@1.00 LID=0.00,0.00|open|b:0.35,s:0.00@0.95 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.95 HEAD=39.8,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -300,6 +489,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.65 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bà\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.31 TORSO=0.0,0.0,0.0@1.31 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=forward_offer|0.12,-0.10,0.38|el:38|pm:fwd|w:0.00|sh:22,0|fg:0.05,0.00,0.00,0.00,0.00;hk:-0.9;sp:-3;op:0.15;wv:0.00@1.38|spd:1.31,h:0.64 RA=shoulder_wave|0.22,0.16,0.22|el:56|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.96,0.96;hk:0.0;sp:30;op:0.90;wv:0.00@1.38|spd:1.31,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -331,6 +523,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.64 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân t\" EYE=0.0,1.0|0.0,1.0|p:0.42,f:0.62@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=4.0,0.0,62,0,0,0,18,0,0.00,0.00,0;sw:32,0@1.43 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.50|spd:1.43,h:0.64 RA=waist_center|-0.04,-0.24,0.22|el:30|pm:each|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.50|spd:1.43,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -364,17 +559,28 @@
       }
     },
     {
-      "key": "9b_a100",
-      "hf_id": "Qwen/Qwen3.5-9B",
-      "label": "9B Pure-BF16 (Full55-v3 · A100)",
+      "model_id": "9b_a100",
+      "short_key": "9b_a100",
+      "base_hf_id": "Qwen/Qwen3.5-9B",
+      "short_label": "Qwen3.5-9B (Pure BF16 LoRA)",
+      "display_name": "Qwen/Qwen3.5-9B — Desktop Prosumer (Pure BF16 LoRA)",
+      "run_host": "Colab A100 40GB",
+      "hw_short": "Colab A100",
+      "is_local_runnable": false,
       "is_full55": true,
       "vram_mib": 26260.7,
+      "vram_gb": 25.65,
       "mean_decode_tps": 10.0,
       "mean_wall_ms": 61733.6,
-      "strict_schema_pct": 100.0,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 8853.4,
+      "max_vrm_eye_deg": 5.14,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=-0.6,3.3|-0.6,3.3|p:0.68,f:0.58@0.93 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@0.74 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.60,0.60,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.74 HEAD=-0.2,1.2,-5.0,0.22@0.74 TORSO=-3.0,0.0,0.0@0.74 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@0.74 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.62|spd:0.59,h:0.64 RA=chest_heart|-0.07,-0.08,0.17|el:22|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.78|spd:0.74,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -403,6 +609,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.3,0.9|-0.3,0.9|p:0.44,f:0.60@0.75 LID=0.00,0.00|slow_blink|b:0.35,s:0.00@0.75 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.75 HEAD=-0.1,0.3,3.0,0.15@0.75 TORSO=4.0,0.0,0.0@0.75 LEGS=1.1,0.0,0,0,0,0,0,0,0.00,0.00,0@0.75 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -431,6 +640,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -459,6 +671,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -487,6 +702,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.1,4.5|8.1,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -515,6 +733,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.3,2.0|-0.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=smirk_right|br:0.12,0.60,0.00,0.12,0.86|ck:0.06,0.58,0.00,0.00|mo:0.05,0.85,0.00,0.00,0.00,-0.40,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -543,6 +764,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=3.8,2.0|3.8,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -571,6 +795,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.27 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=6.0,1.5,3.0,0.15@1.31 TORSO=0.0,25.0,0.0;ch:0,10@1.31 LEGS=3.2,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:25,0,0@1.31 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.38|spd:1.31,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.38|spd:1.31,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -601,6 +828,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=1.51 INT=speech_present_guide CLS=\"Quay đầu sang trái\" EYE=11.0,1.0|11.0,1.0|p:0.40,f:0.65@1.35 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=34.4,0.0,0.0,0.20@1.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:1.21,h:0.64\nB2 DUR=1.57 INT=speech_present_guide CLS=\"quay sang phải\" EYE=0.0,-1.5|0.0,-1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-5.0,0.0,0.0,0.12@1.31 TORSO=0.0,-12.0,0.0@1.31 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,-32@1.31 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.38|spd:1.31,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.38|spd:1.31,h:0.64\nB3 DUR=1.57 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,1.5,0.0,0.18@1.11 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=shoulder_wave|0.22,0.16,0.22|el:56|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.17|spd:1.11,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -631,6 +861,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.01 INT=speech_present_guide CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhi\" EYE=11.0,1.0|11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|slow_blink|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=35.6,0.0,0.0,0.20@1.21 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -662,6 +895,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.66 POSTURE=stand\nB1 DUR=2.11 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bả\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.41 TORSO=0.0,0.0,0.0@1.41 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0;ab:31,0@1.41 LA=forward_offer|0.12,-0.10,0.38|el:38|pm:fwd|w:0.00|wr:19,0|fg:0.90,0.00,0.00,0.00,0.00;hk:0.0;sp:20;op:0.95;wv:0.00@1.48|spd:1.41,h:0.64 RA=forward_point|0.18,0.06,0.42|el:22|pm:fwd|w:0.00|fg:0.00,0.00,0.96,0.96,0.00;hk:0.0;sp:2;op:0.02;wv:0.00@1.48|spd:1.41,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -693,6 +929,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.11 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân t\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.33 TORSO=0.0,0.0,0.0@1.33 LEGS=-3.4,0.0,0,18,0,0,0,10,0.00,0.00,0;sw:31,0@1.33 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.40|spd:1.33,h:0.64 RA=hip_akimbo|0.16,-0.24,0.04|el:54|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.40|spd:1.33,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -726,17 +965,28 @@
       }
     },
     {
-      "key": "4b_q4",
-      "hf_id": "Qwen/Qwen3.5-4B",
-      "label": "4B Q4_K_M (Full55-v3)",
+      "model_id": "4b_q4",
+      "short_key": "4b_q4",
+      "base_hf_id": "Qwen/Qwen3.5-4B",
+      "short_label": "Qwen3.5-4B (MaxPrec Q4_K_M)",
+      "display_name": "Qwen/Qwen3.5-4B — Local Max Precision (Q4_K_M GGUF)",
+      "run_host": "Local RTX 3050",
+      "hw_short": "Local RTX 3050",
+      "is_local_runnable": true,
       "is_full55": true,
       "vram_mib": 2685.4,
+      "vram_gb": 2.62,
       "mean_decode_tps": 40.4,
       "mean_wall_ms": 15559.0,
-      "strict_schema_pct": 100.0,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 8536.5,
+      "max_vrm_eye_deg": 5.14,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam\" EYE=-0.3,2.9|-0.3,2.9|p:0.68,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.1,1.0,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -765,6 +1015,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.3,0.2|-0.3,0.2|p:0.44,f:0.58@1.39 LID=0.00,0.00|open|b:0.35,s:0.00@1.11 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.59,0.59,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.11 HEAD=-0.2,0.1,3.0,0.22@1.11 TORSO=4.0,0.0,0.0@1.11 LEGS=1.5,0.0,0,0,0,0,0,0,0.00,0.00,0@1.11 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.93|spd:0.89,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.17|spd:1.11,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -793,6 +1046,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -821,6 +1077,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -849,6 +1108,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.4,4.5|8.4,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -877,6 +1139,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.3,2.0|-0.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -905,6 +1170,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=4.0,2.0|4.0,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -933,6 +1201,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.34 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=6.0,1.5,3.0,0.15@1.47 TORSO=0.0,28.0,0.0;ch:0,9@1.47 LEGS=2.6,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:25,0,0@1.47 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.54|spd:1.47,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.54|spd:1.47,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -963,6 +1234,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.58 POSTURE=stand\nB1 DUR=1.42 INT=speech_natural_explain CLS=\"Quay đầu sang trái\" EYE=11.0,1.0|11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=34.8,0.0,0.0,0.20@1.56 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB2 DUR=1.42 INT=speech_natural_explain CLS=\"quay đầu sang phải\" EYE=-11.0,1.0|-11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-35.7,0.0,0.0,0.20@1.46 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB3 DUR=1.45 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.34 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.41|spd:1.34,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -993,6 +1267,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.13 INT=speech_warm_empathetic CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự n\" EYE=10.5,1.0|10.5,1.0|p:0.42,f:0.62@1.20 LID=0.00,0.00|slow_blink|b:0.35,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=34.9,0.0,0.0,0.20@1.57 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1024,6 +1301,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.65 POSTURE=stand\nB1 DUR=2.34 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và b\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.34 TORSO=0.0,0.0,0.0@1.34 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=low_open_hip|0.16,-0.30,0.18|el:28|pm:up|w:0.00|sh:22,0|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@1.41|spd:1.34,h:0.64 RA=shoulder_wave|0.22,0.16,0.22|el:56|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.41|spd:1.34,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1055,6 +1335,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.64 POSTURE=stand\nB1 DUR=2.31 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân t\" EYE=0.0,1.0|0.0,1.0|p:0.42,f:0.62@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,62,0,0,0,18,0,0.00,0.00,0;sw:34,0@1.17 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.23|spd:1.17,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.23|spd:1.17,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1088,17 +1371,28 @@
       }
     },
     {
-      "key": "4b",
-      "hf_id": "Qwen/Qwen3.5-4B",
-      "label": "4B Q3_K_M (Full55-v3)",
+      "model_id": "4b",
+      "short_key": "4b",
+      "base_hf_id": "Qwen/Qwen3.5-4B",
+      "short_label": "Qwen3.5-4B (Slim Q3_K_M)",
+      "display_name": "Qwen/Qwen3.5-4B — Local Flagship RTX 3050 (Slim Q3_K_M GGUF)",
+      "run_host": "Local RTX 3050",
+      "hw_short": "Local RTX 3050",
+      "is_local_runnable": true,
       "is_full55": true,
       "vram_mib": 2089.5,
+      "vram_gb": 2.04,
       "mean_decode_tps": 39.9,
       "mean_wall_ms": 15956.0,
-      "strict_schema_pct": 100.0,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 8422.6,
+      "max_vrm_eye_deg": 5.14,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=-0.3,2.7|-0.3,2.7|p:0.68,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.1,0.9,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1127,6 +1421,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.4,0.3|-0.4,0.3|p:0.44,f:0.58@1.29 LID=0.00,0.00|open|b:0.35,s:0.00@1.03 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.59,0.59,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.03 HEAD=-0.2,0.1,3.0,0.22@1.03 TORSO=4.0,0.0,0.0@1.03 LEGS=-1.7,0.0,0,0,0,0,0,0,0.00,0.00,0@1.03 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.87|spd:0.82,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.08|spd:1.03,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1155,6 +1452,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.4,1.5|-0.4,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1183,6 +1483,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.4,1.5|-0.4,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1211,6 +1514,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.4,4.5|8.4,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1239,6 +1545,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.3,2.0|-0.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1267,6 +1576,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=4.0,2.0|4.0,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1295,6 +1607,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.34 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=6.0,1.5,3.0,0.15@1.42 TORSO=0.0,27.0,0.0;ch:0,8@1.42 LEGS=2.6,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:25,0,0@1.42 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.49|spd:1.42,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.49|spd:1.42,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1325,6 +1640,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.62 POSTURE=stand\nB1 DUR=1.47 INT=speech_natural_explain CLS=\"quay đầu sang trái\" EYE=11.0,1.0|11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=34.9,0.0,0.0,0.20@1.57 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB2 DUR=1.47 INT=speech_natural_explain CLS=\"quay đầu sang phải\" EYE=-11.0,1.0|-11.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-35.7,0.0,0.0,0.20@1.46 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB3 DUR=1.47 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.47 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.54|spd:1.47,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1355,6 +1673,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.17 INT=speech_warm_empathetic CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự n\" EYE=10.5,1.0|10.5,1.0|p:0.42,f:0.62@1.35 LID=0.00,0.00|slow_blink|b:0.35,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=34.9,0.0,0.0,0.20@1.27 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1386,6 +1707,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.65 POSTURE=stand\nB1 DUR=2.34 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và b\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.34 TORSO=0.0,0.0,0.0@1.34 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=low_open_hip|0.16,-0.30,0.18|el:28|pm:in|w:0.00|sh:22,0|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.41|spd:1.34,h:0.64 RA=shoulder_wave|0.22,0.16,0.22|el:56|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.41|spd:1.34,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1417,6 +1741,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.64 POSTURE=stand\nB1 DUR=2.32 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân t\" EYE=0.0,1.0|0.0,1.0|p:0.42,f:0.62@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,62,0,0,0,18,0,0.00,0.00,0;sw:34,0@1.47 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.54|spd:1.47,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.54|spd:1.47,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1450,17 +1777,28 @@
       }
     },
     {
-      "key": "gemma4_e2b",
-      "hf_id": "google/gemma-4-E2B-it",
-      "label": "Gemma-4-E2B Q3_K_S (Full55-v3)",
+      "model_id": "gemma4_e2b",
+      "short_key": "gemma4_e2b",
+      "base_hf_id": "google/gemma-4-E2B-it",
+      "short_label": "Gemma-4-E2B (Q4_K_M + F16-PLE)",
+      "display_name": "google/gemma-4-E2B-it — Cross-Family Local (Q4_K_M + F16-PLE GGUF)",
+      "run_host": "Local RTX 3050",
+      "hw_short": "Local RTX 3050",
+      "is_local_runnable": true,
       "is_full55": true,
       "vram_mib": 2629.2,
+      "vram_gb": 2.57,
       "mean_decode_tps": 63.4,
       "mean_wall_ms": 9815.5,
-      "strict_schema_pct": 91.7,
+      "schema_pass_pct": 91.7,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 8907.1,
+      "max_vrm_eye_deg": 5.88,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=1.4,3.0|1.4,3.0|p:0.68,f:0.58@0.80 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@0.64 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.55,0.55,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.64 HEAD=0.3,1.0,3.0,0.22@0.64 TORSO=-3.0,0.0,0.0@0.64 LEGS=-1.2,0.0,0,0,20,20,0,0,0.00,0.00,0@0.64 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.54|spd:0.51,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.67|spd:0.64,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1489,6 +1827,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=0.0,1.0|0.0,1.0|p:0.42,f:0.62@1.30 LID=0.00,0.00|open|b:0.35,s:0.00@1.04 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.04 HEAD=0.0,0.0,3.0,0.28@1.04 TORSO=4.0,0.0,0.0@1.04 LEGS=1.1,0.0,0,0,0,0,0,0,0.00,0.00,0@1.04 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.87|spd:0.83,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.09|spd:1.04,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1517,6 +1858,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=0.7,1.5|0.7,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1545,6 +1889,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1573,6 +1920,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.2,4.5|8.2,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1601,6 +1951,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=0.0,2.0|0.0,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1629,6 +1982,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=3.8,2.0|3.8,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1657,6 +2013,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng \" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=6.0,1.5,0.0,0.12@1.11 TORSO=0.0,16.0,0.0@1.11 LEGS=2.2,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:26,0,0@1.11 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.17|spd:1.11,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.17|spd:1.11,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1687,6 +2046,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.58 POSTURE=stand\nB1 DUR=1.49 INT=speech_natural_explain CLS=\"quay đầu sang trái\" EYE=0.0,0.0|0.0,0.0|p:0.35,f:0.40@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=34.0,0.0,0.0,0.20@1.09 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB2 DUR=1.49 INT=speech_natural_explain CLS=\"quay đầu sang phải\" EYE=7.0,1.0|7.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-4.0,0.0,0.0,0.20@1.31 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB3 DUR=1.49 INT=speech_natural_explain CLS=\"high_wave_right\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,1.5,0.0,0.20@1.21 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:8;op:0.25;wv:0.00@1.00|spd:0.90,h:0.64 RA=high_wave|0.24,0.60,0.38|el:64|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.88@1.27|spd:1.21,h:0.64",
           "strict_schema_pass": false,
           "raw_jaw_lock_clean": true,
@@ -1717,6 +2079,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.12 INT=speech_warm_empathetic CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự\" EYE=13.7,1.0|13.7,1.0|p:0.42,f:0.62@1.30 LID=0.00,0.00|slow_blink|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=41.6,0.0,0.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1748,6 +2113,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.65 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, tay trái đưa ra trước bẻ ngửa cổ tay ra \" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.21 TORSO=0.0,0.0,0.0@1.21 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=forward_offer|0.12,-0.10,0.38|el:38|pm:fwd|w:0.00|wr:-25,0|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.27|spd:1.21,h:0.64 RA=head_salute|0.10,0.22,0.16|el:66|pm:down|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.27|spd:1.21,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1779,6 +2147,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.64 POSTURE=stand\nB1 DUR=2.22 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân t\" EYE=0.0,1.2|0.0,1.2|p:0.44,f:0.65@1.25 LID=0.00,0.00|open|b:0.32,s:0.00@1.15 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=4.0,0.0,12,0,0,0,12,0,0.00,0.00,0;sw:35,0@1.30 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.37|spd:1.30,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.37|spd:1.30,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1812,17 +2183,28 @@
       }
     },
     {
-      "key": "2b",
-      "hf_id": "Qwen/Qwen3.5-2B",
-      "label": "2B Q4_K_M (Full55-v3)",
+      "model_id": "2b",
+      "short_key": "2b",
+      "base_hf_id": "Qwen/Qwen3.5-2B",
+      "short_label": "Qwen3.5-2B (Q4_K_M Real-Time)",
+      "display_name": "Qwen/Qwen3.5-2B — Real-Time Sweet-Spot (Q4_K_M GGUF)",
+      "run_host": "Local RTX 3050",
+      "hw_short": "Local RTX 3050",
+      "is_local_runnable": true,
       "is_full55": true,
       "vram_mib": 1261.7,
+      "vram_gb": 1.23,
       "mean_decode_tps": 86.4,
       "mean_wall_ms": 7232.6,
-      "strict_schema_pct": 100.0,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 8759.7,
+      "max_vrm_eye_deg": 7.67,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam\" EYE=-2.3,2.8|-2.3,2.8|p:0.68,f:0.58@1.09 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@0.87 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.59,0.59,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.87 HEAD=-0.4,1.0,-5.0,0.22@0.87 TORSO=-3.0,0.0,0.0@0.87 LEGS=0.6,0.0,0,0,20,20,0,0,0.00,0.00,0@0.87 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.73|spd:0.70,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.91|spd:0.87,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1851,6 +2233,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-2.0,0.7|-2.0,0.7|p:0.44,f:0.58@1.39 LID=0.00,0.00|open|b:0.35,s:0.00@1.11 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.57,0.57,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.11 HEAD=-0.4,0.2,3.0,0.22@1.11 TORSO=4.0,0.0,0.0@1.11 LEGS=1.6,0.0,0,0,0,0,0,0,0.00,0.00,0@1.11 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.93|spd:0.89,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.17|spd:1.11,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1879,6 +2264,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1907,6 +2295,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1935,6 +2326,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.7,4.5|8.7,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1963,6 +2357,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.3,2.0|-0.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:38|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -1991,6 +2388,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=4.1,2.0|4.1,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2019,6 +2419,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.24 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng \" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=5.0,0.0,0.0,0.20@1.38 TORSO=0.0,26.0,0.0@1.38 LEGS=-2.7,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:-26,0,0@1.38 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.45|spd:1.38,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.45|spd:1.38,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2049,6 +2452,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.58 POSTURE=stand\nB1 DUR=1.43 INT=speech_natural_explain CLS=\"quay đầu sang trái\" EYE=10.5,1.2|10.5,1.2|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=34.0,0.0,0.0,0.20@1.58 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB2 DUR=1.54 INT=speech_present_guide CLS=\"quay đầu sang phải\" EYE=-38.0,2.0|-38.0,2.0|p:0.42,f:0.65@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-39.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64\nB3 DUR=1.57 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=0.0,1.2|0.0,1.2|p:0.40,f:0.65@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.20 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.05|spd:1.00,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2079,6 +2485,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.13 INT=speech_present_guide CLS=\"Mình quay đầu sang trái mỉm cười nhẹ\" EYE=10.5,1.0|10.5,1.0|p:0.40,f:0.65@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=34.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2110,6 +2519,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.65 POSTURE=stand\nB1 DUR=2.24 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và\" EYE=-6.3,1.5|-6.3,1.5|p:0.42,f:0.62@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=pensive_focus|br:0.32,0.25,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.12,0.12,0.00,0.28,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=-4.0,1.5,3.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=temple_hair|0.02,0.22,0.18|el:28|pm:fwd|w:0.00|fg:0.86,0.96,0.96,0.96,0.00;hk:0.0;sp:10;op:0.85;wv:0.00@1.05|spd:1.00,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2141,6 +2553,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.64 POSTURE=stand\nB1 DUR=2.30 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân t\" EYE=0.0,1.0|0.0,1.0|p:0.42,f:0.62@1.20 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.00 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,62,0,0,0,18,0,0.00,0.00,0;sw:34,0@1.37 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.44|spd:1.37,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.44|spd:1.37,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2174,17 +2589,28 @@
       }
     },
     {
-      "key": "0.8b",
-      "hf_id": "Qwen/Qwen3.5-0.8B",
-      "label": "0.8B Q5_K_M (Full55-v3)",
+      "model_id": "0.8b",
+      "short_key": "0.8b",
+      "base_hf_id": "Qwen/Qwen3.5-0.8B",
+      "short_label": "Qwen3.5-0.8B (Q5_K_M Ultra-Edge)",
+      "display_name": "Qwen/Qwen3.5-0.8B — Ultra-Edge Sub-1B (Q5_K_M GGUF)",
+      "run_host": "Local RTX 3050",
+      "hw_short": "Local RTX 3050",
+      "is_local_runnable": true,
       "is_full55": true,
       "vram_mib": 567.8,
+      "vram_gb": 0.55,
       "mean_decode_tps": 133.8,
       "mean_wall_ms": 4700.5,
-      "strict_schema_pct": 100.0,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
+      "mean_3d_jerk": 11065.2,
+      "max_vrm_eye_deg": 4.21,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=-0.3,2.7|-0.3,2.7|p:0.68,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.2,0.9,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2213,6 +2639,9 @@
           }
         },
         "S2_en_persona_context_subtext": {
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.3,0.2|-0.3,0.2|p:0.44,f:0.58@0.79 LID=0.00,0.00|open|b:0.35,s:0.00@0.63 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.63 HEAD=-0.1,0.1,3.0,0.22@0.63 TORSO=4.0,0.0,0.0@0.63 LEGS=1.5,0.0,0,0,0,0,0,0,0.00,0.00,0@0.63 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.53|spd:0.50,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.66|spd:0.63,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2241,6 +2670,9 @@
           }
         },
         "S3_vi_vsign30_cheek_fast": {
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2269,6 +2701,9 @@
           }
         },
         "S4_vi_half_asym_lids_splay": {
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2297,6 +2732,9 @@
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.4,4.5|8.4,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2325,6 +2763,9 @@
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.3,2.0|-0.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:38|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2353,6 +2794,9 @@
           }
         },
         "S7_vi_silent_listening_jaw0": {
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=4.0,2.0|4.0,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2381,6 +2825,9 @@
           }
         },
         "F8_vi_planted_hip_torso_left": {
+          "user_text": "Giơ hai tay sang ngang đồng thời xoay hông và cả thân trên sang bên trái nhưng mặt vẫn nhìn thẳng về trước",
+          "reply_text": "Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng thân trên sang trái và vẫn nhìn thẳng vào bạn đây.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng \" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=37.4,1.5,0.0,0.12@1.18 TORSO=0.0,26.0,0.0@1.18 LEGS=2.2,0.0,0,0,0,0,0,0,0.00,0.00,0;pv:24,0,0@1.18 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.24|spd:1.18,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.24|spd:1.18,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2411,6 +2858,9 @@
           }
         },
         "F9_vi_3step_sequential_chain": {
+          "user_text": "Quay đầu sang trái sau đó quay sang phải rồi giơ cao tay phải tạo chữ V",
+          "reply_text": "Mình quay đầu sang trái, chuyển sang phải rồi giơ cao chữ V thật dứt khoát theo đúng 3 nhịp liên tiếp nhé!",
+          "dur_sec": 4.5,
           "raw_dsl": "MOOD=curious_focused ENERGY=0.58 POSTURE=stand\nB1 DUR=1.47 INT=speech_natural_explain CLS=\"Quay đầu sang trái\" EYE=0.0,1.0|0.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,20.0,0.20@1.35 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB2 DUR=1.47 INT=speech_natural_explain CLS=\"quay đầu sang phải\" EYE=0.0,1.0|0.0,1.0|p:0.40,f:0.62@1.30 LID=0.00,0.00|open|b:0.28,s:0.00@1.15 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.35 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64\nB3 DUR=1.57 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.47 TORSO=0.0,0.0,0.0@1.47 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=head_salute|0.10,0.22,0.16|el:68|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.54|spd:1.47,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2441,6 +2891,9 @@
           }
         },
         "F10_vi_crossturn_pose_release": {
+          "user_text": "Quay đầu sang trái và mỉm cười nhẹ",
+          "reply_text": "Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhiên không giữ thế tay câu trước.",
+          "dur_sec": 2.1,
           "raw_dsl": "MOOD=calm_attentive ENERGY=0.56 POSTURE=stand\nB1 DUR=2.04 INT=speech_warm_empathetic CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự nhi\" EYE=6.0,1.5|6.0,1.5|p:0.42,f:0.60@1.25 LID=0.00,0.00|open|b:0.35,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=37.5,0.0,20.0,0.25@1.48 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2472,6 +2925,9 @@
           }
         },
         "F11_vi_shrug_wrist_vulcan_micro": {
+          "user_text": "Nhún cao vai trái, tay trái đưa ra trước bẻ ngửa cổ tay ra hiệu dừng, đồng thời tay phải chào kiểu Vulcan tách khe giữa ngón giữa và ngón áp út",
+          "reply_text": "Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bàn tay phải tách chuẩn khe chữ V kiểu Vulcan rồi đây!",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.65 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.15 HEAD=0.0,0.0,0.0,0.20@1.47 TORSO=0.0,0.0,0.0@1.47 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.54|spd:1.47,h:0.64 RA=overhead_reach|0.12,0.62,0.18|el:18|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.54|spd:1.47,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2503,6 +2959,9 @@
           }
         },
         "F12_vi_lowerbody_high_knee_lift": {
+          "user_text": "Nhấc chân trái co cao gối lên phía trước giữ thăng bằng, hai tay buông lỏng tự nhiên dọc thân",
+          "reply_text": "Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân trái lên thật vững vàng rồi nè.",
+          "dur_sec": 2.2,
           "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=stand\nB1 DUR=2.34 INT=speech_present_guide CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân\" EYE=0.0,1.5|0.0,1.5|p:0.42,f:0.65@1.25 LID=0.00,0.00|open|b:0.28,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,0.0,0.0,0.20@1.47 TORSO=0.0,0.0,0.0@1.47 LEGS=0.0,0.0,62,0,0,0,18,0,0.00,0.00,0;sw:34,0@1.47 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.54|spd:1.47,h:0.64 RA=low_open_hip|0.16,-0.30,0.18|el:28|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.54|spd:1.47,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
@@ -2536,195 +2995,331 @@
       }
     },
     {
-      "key": "2b_400k_baseline",
-      "hf_id": "Qwen/Qwen3.5-2B",
-      "label": "2B Q4_K_M (400K)",
-      "is_full55": false,
-      "vram_mib": 1261.7,
-      "mean_decode_tps": 84.4,
-      "mean_wall_ms": 7394.2,
-      "strict_schema_pct": 100.0,
+      "model_id": "122b_a100",
+      "base_hf_id": "cyankiwi/Qwen3.5-122B-A10B-AWQ-4bit",
+      "short_key": "122b_a100",
+      "short_label": "Qwen3.5-122B-A10B (MoE Teacher)",
+      "display_name": "Qwen/Qwen3.5-122B-A10B — Flagship MoE Teacher (AWQ-4bit LoRA)",
+      "tier": "Flagship Teacher (80 GB A100 HBM2e)",
+      "run_host": "Colab A100 80GB -> Downloaded Local 3D",
+      "hw_short": "Colab A100 80GB",
+      "is_local_runnable": false,
+      "is_400k": true,
+      "vram_mib": 78726.0,
+      "vram_gb": 76.88,
+      "mean_decode_tps": 284.0,
+      "mean_wall_ms": 43087.3,
+      "schema_pass_pct": 100.0,
       "raw_jaw_clean_pct": 100.0,
       "scenarios": {
         "S1_vi_persona_context_subtext": {
-          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam\" EYE=-0.2,3.5|-0.2,3.5|p:0.68,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.2,1.3,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
+          "user_text": "Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!",
+          "reply_text": "Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "full_400k_prompt": "[TURN=14 | TEMPO=0.40 | DUR_HINT=1.64s]\n[PERSONA]: mornye_calm_kuudere (Mornye — điềm tĩnh, thanh lịch, tiết chế cử động tay, biểu cảm sâu qua ánh mắt)\n[CONTEXT]: Lần gặp lại đầu tiên sau chuyến đi công tác xa\n[MOOD]: cheerful_joy\nUSER: Nghe mình kể nè, Tin vui cực lớn nè: việc cân bằng giữa sức khỏe và đam mê đạt kết quả xuất sắc tuyệt đối rồi!\nSPEAKER_REPLY: Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê thắng lớn mà mình cũng vui lây muốn nhón chân nhảy lên cùng cậu đây! Nhìn nét mặt cậu là mình hiểu ngay ấy.",
+          "dur_sec": 2.2,
+          "unmodified_gen": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_cheerful_joy CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam mê\" EYE=-0.6,3.0|-0.6,3.0|p:0.68,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.2,1.0,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
+          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=1.64 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=-0.6,3.0|-0.6,3.0|p:0.68,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.2,1.0,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,20,20,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 84.6,
-          "wall_ms": 6434.5,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 378.17,
-            "rms_major_jerk_deg_s3": 7895.6,
-            "max_vrm1_eye_deg": 0.11,
+          "grounded_dsl": "MOOD=cheerful_joy ENERGY=0.40 POSTURE=stand\nB1 DUR=2.20 INT=speech_natural_explain CLS=\"Đỉnh thật sự luôn! Nghe tin việc cân bằng giữa sức khỏe và đam m\" EYE=-0.6,3.0|-0.6,3.0|p:0.40,f:0.58@1.49 LID=1.00,1.00|happy_arch|b:1.35,s:0.00@1.19 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.75,0.75,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.19 HEAD=-0.2,1.0,-5.0,0.22@1.19 TORSO=-3.0,0.0,0.0@1.19 LEGS=0.0,0.0,0,0,36,36,0,0,0.00,0.00,0@1.19 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.00|spd:0.95,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.60|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.25|spd:1.19,h:0.64",
+          "grounding_tags": [
+            "tiptoe_36deg"
+          ],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 378.4,
+            "rms_major_jerk_deg_s3": 7882.1,
+            "max_vrm1_eye_deg": 0.34,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.3136,
+            "jaw_max": 0.3105,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.4,
             "pupil_max": 0.68,
             "pupil_mean": 0.672,
-            "min_hand_gap_cm": 38.74,
+            "min_hand_gap_cm": 38.76,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 253.3
+            "onnx_latency_ms": 279.4
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.2,
-            "rfoot_world_yaw_deg": 0.15,
-            "chest_world_yaw_deg": 0.48
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 347.56,
+            "rms_major_jerk_deg_s3": 7180.6,
+            "max_vrm1_eye_deg": 0.34,
+            "white_sclera_pct": 0.0,
+            "jaw_min": 0.0,
+            "jaw_max": 0.3095,
+            "mouth_stuck_open_pct": 0.0,
+            "pupil_min": 0.4,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 38.7,
+            "bilateral_collision_pct": 0.0,
+            "onnx_latency_ms": 326.8
           }
         },
         "S2_en_persona_context_subtext": {
-          "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.2,1.3|-0.2,1.3|p:0.44,f:0.58@1.09 LID=0.00,0.00|open|b:0.35,s:0.00@0.87 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.50,0.50,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.87 HEAD=-0.2,0.5,3.0,0.22@0.87 TORSO=4.0,0.0,0.0@0.87 LEGS=-1.9,0.0,0,0,0,0,0,0,0.00,0.00,0@0.87 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.73|spd:0.70,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.91|spd:0.87,h:0.64",
+          "user_text": "Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!",
+          "reply_text": "Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "full_400k_prompt": "[TURN=10 | TEMPO=0.58 | DUR_HINT=1.85s]\nUSER: Listen to this—Thinking about presenting picking out a surprise gift for family live in front of everyone has my hands shaking!\nSPEAKER_REPLY: Slow the pace down; let's anchor on just the very first step of picking out a surprise gift for family together and the rest will flow. Tell me more whenever you feel ready.",
+          "dur_sec": 2.2,
+          "unmodified_gen": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of \" EYE=-0.3,0.5|-0.3,0.5|p:0.44,f:0.58@0.79 LID=0.00,0.00|open|b:0.35,s:0.00@0.63 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.63 HEAD=-0.1,0.2,3.0,0.22@0.63 TORSO=4.0,0.0,0.0@0.63 LEGS=1.1,0.0,0,0,0,0,0,0,0.00,0.00,0@0.63 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.53|spd:0.50,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.66|spd:0.63,h:0.64",
+          "raw_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=1.85 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.3,0.5|-0.3,0.5|p:0.44,f:0.58@0.79 LID=0.00,0.00|open|b:0.35,s:0.00@0.63 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.63 HEAD=-0.1,0.2,3.0,0.22@0.63 TORSO=4.0,0.0,0.0@0.63 LEGS=1.1,0.0,0,0,0,0,0,0,0.00,0.00,0@0.63 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.53|spd:0.50,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.66|spd:0.63,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 85.2,
-          "wall_ms": 6321.4,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 185.7,
-            "rms_major_jerk_deg_s3": 4596.2,
-            "max_vrm1_eye_deg": 0.11,
+          "grounded_dsl": "MOOD=calm_attentive ENERGY=0.58 POSTURE=stand\nB1 DUR=2.20 INT=speech_warm_empathetic CLS=\"Slow the pace down; let's anchor on just the very first step of\" EYE=-0.3,0.5|-0.3,0.5|p:0.40,f:0.58@0.79 LID=0.00,0.00|open|b:0.35,s:0.00@0.63 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@0.63 HEAD=-0.1,0.2,3.0,0.22@0.63 TORSO=4.0,0.0,0.0@0.63 LEGS=1.1,0.0,0,0,0,0,0,0,0.00,0.00,0@0.63 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.53|spd:0.50,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:up|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.15|spd:1.12,h:0.64",
+          "grounding_tags": [],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 142.55,
+            "rms_major_jerk_deg_s3": 3036.8,
+            "max_vrm1_eye_deg": 0.17,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.3032,
+            "jaw_max": 0.303,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.4,
             "pupil_max": 0.44,
-            "pupil_mean": 0.439,
-            "min_hand_gap_cm": 37.8,
+            "pupil_mean": 0.438,
+            "min_hand_gap_cm": 37.48,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 250.3
+            "onnx_latency_ms": 336.6
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.28,
-            "rfoot_world_yaw_deg": -0.17,
-            "chest_world_yaw_deg": -0.16
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 205.67,
+            "rms_major_jerk_deg_s3": 5514.4,
+            "max_vrm1_eye_deg": 0.17,
+            "white_sclera_pct": 0.0,
+            "jaw_min": 0.0,
+            "jaw_max": 0.3031,
+            "mouth_stuck_open_pct": 0.0,
+            "pupil_min": 0.4,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 38.05,
+            "bilateral_collision_pct": 0.0,
+            "onnx_latency_ms": 316.8
           }
         },
         "S3_vi_vsign30_cheek_fast": {
-          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
+          "user_text": "Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "full_400k_prompt": "[TURN=9 | TEMPO=0.91 | DUR_HINT=2.00s]\nUSER: Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, giơ chữ V bằng ngón trỏ và giữa, ba ngón kia nắm kín, kết hợp mở mắt sáng rõ tự nhiên và nhíu nhẹ đầu mày ân cần chia sẻ nhé!\nSPEAKER_REPLY: Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Mình tin cảm nhận của cậu hoàn toàn đúng đấy.",
+          "dur_sec": 2.2,
+          "unmodified_gen": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt \" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
+          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 85.1,
-          "wall_ms": 6341.2,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 660.68,
-            "rms_major_jerk_deg_s3": 14901.0,
-            "max_vrm1_eye_deg": 0.17,
+          "grounded_dsl": "MOOD=cheerful_joy ENERGY=0.91 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.40,f:0.65@2.60 LID=0.00,0.00|open|b:0.28,s:0.00@2.35 FACE=empathetic_sad|br:0.56,0.00,0.00,0.12,0.12|ck:0.25,0.25,0.00,0.00|mo:0.24,0.24,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:fwd|w:0.00|fg:0.95,0.00,0.00,1.00,1.00;hk:0.0;sp:28;op:0.94;wv:0.00@2.47|spd:2.45,h:0.76",
+          "grounding_tags": [
+            "raised_active_arm",
+            "fingers_peace_v_30j",
+            "arm_spd=2.45x"
+          ],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 660.85,
+            "rms_major_jerk_deg_s3": 14895.5,
+            "max_vrm1_eye_deg": 0.11,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.3097,
+            "jaw_max": 0.3056,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.4,
             "pupil_max": 0.44,
             "pupil_mean": 0.439,
-            "min_hand_gap_cm": 19.33,
+            "min_hand_gap_cm": 19.27,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 273.0
+            "onnx_latency_ms": 291.9
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.23,
-            "rfoot_world_yaw_deg": -0.3,
-            "chest_world_yaw_deg": 0.81
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 742.5,
+            "rms_major_jerk_deg_s3": 18756.9,
+            "max_vrm1_eye_deg": 0.11,
+            "white_sclera_pct": 0.0,
+            "jaw_min": 0.0,
+            "jaw_max": 0.3052,
+            "mouth_stuck_open_pct": 0.0,
+            "pupil_min": 0.4,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 16.64,
+            "bilateral_collision_pct": 0.0,
+            "onnx_latency_ms": 315.2
           }
         },
         "S4_vi_half_asym_lids_splay": {
-          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,0.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
+          "user_text": "Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!",
+          "reply_text": "Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "full_400k_prompt": "[TURN=9 | TEMPO=0.90 | DUR_HINT=2.00s]\nUSER: Nói nhỏ nhé, Hãy đưa cả hai cánh tay áp nhẹ lên gò má thật nhanh và dứt khoát, xòe căng rộng cả 5 ngón tay, kết hợp mắt nhắm mắt mở nửa kín nửa hờ bất đối xứng và cười rạng rỡ tươi tắn nhé!\nSPEAKER_REPLY: Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt và tốc độ ngay đây! Cứ thoải mái chia sẻ tiếp với mình nhé.",
+          "dur_sec": 2.2,
+          "unmodified_gen": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt \" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
+          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.00 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.44,f:0.65@2.60 LID=0.65,0.06|half_asym|b:0.28,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 83.5,
-          "wall_ms": 6416.8,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 660.73,
-            "rms_major_jerk_deg_s3": 14905.8,
-            "max_vrm1_eye_deg": 0.17,
+          "grounded_dsl": "MOOD=cheerful_joy ENERGY=0.90 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình thực hiện chuẩn xác từng khớp ngón tay, biểu cảm gương mặt\" EYE=-0.2,1.5|-0.2,1.5|p:0.40,f:0.65@2.60 LID=0.68,0.06|half_asym|b:0.20,s:0.00@2.35 FACE=joy_bright|br:0.12,0.00,0.00,0.28,0.28|ck:0.66,0.66,0.00,0.00|mo:0.86,0.86,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@2.35 HEAD=0.0,1.5,-4.0,0.18@2.20 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.05,0.00,0.00,0.00,0.00;hk:0.0;sp:-3;op:0.15;wv:0.00@2.47|spd:2.35,h:0.76",
+          "grounding_tags": [
+            "half_asym_lids",
+            "arm_spd=2.45x"
+          ],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 660.89,
+            "rms_major_jerk_deg_s3": 14891.9,
+            "max_vrm1_eye_deg": 0.11,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.316,
+            "jaw_max": 0.3147,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.4,
             "pupil_max": 0.44,
             "pupil_mean": 0.439,
-            "min_hand_gap_cm": 19.06,
+            "min_hand_gap_cm": 18.99,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 248.9
+            "onnx_latency_ms": 277.4
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.12,
-            "rfoot_world_yaw_deg": -0.59,
-            "chest_world_yaw_deg": 0.34
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 640.02,
+            "rms_major_jerk_deg_s3": 14410.7,
+            "max_vrm1_eye_deg": 0.11,
+            "white_sclera_pct": 0.0,
+            "jaw_min": 0.0,
+            "jaw_max": 0.3146,
+            "mouth_stuck_open_pct": 0.0,
+            "pupil_min": 0.4,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 18.97,
+            "bilateral_collision_pct": 0.0,
+            "onnx_latency_ms": 308.0
           }
         },
         "S5_en_diff_speed_ocular_micro": {
+          "user_text": "You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.",
+          "reply_text": "Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "full_400k_prompt": "[TURN=24 | TEMPO=0.63 | DUR_HINT=2.23s]\nUSER: You know what, Precision micro-control: rotate eyeballs left 8.5° and up 4.5° (pupil dilation 0.22, wide-open startled eyelids) at @0.38x speed, while moving right arm cupping the cheek tenderly at @2.29x to splay all five fingers wide open.\nSPEAKER_REPLY: Locking independent ocular saccade velocity, pupil aperture, eyelid state, and all 30 finger phalanx angles precisely. Let's just take it one gentle beat at a time.",
+          "dur_sec": 2.23,
+          "unmodified_gen": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.7,4.5|8.7,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "raw_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.7,4.5|8.7,4.5|p:0.22,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 84.9,
-          "wall_ms": 6327.3,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 450.53,
-            "rms_major_jerk_deg_s3": 10275.6,
+          "grounded_dsl": "MOOD=attentive_precise ENERGY=0.63 POSTURE=stand\nB1 DUR=2.23 INT=speech_present_guide CLS=\"Locking independent ocular saccade velocity, pupil aperture, eye\" EYE=8.7,4.5|8.7,4.5|p:0.40,f:0.75@0.38 LID=0.00,0.00|wide|b:0.25,s:0.00@0.38 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=2.1,1.3,0.0,0.16@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=cheek_touch|0.02,0.12,0.18|el:20|pm:in|w:0.00|fg:0.00,0.00,0.00,0.00,0.00;hk:0.0;sp:31;op:0.05;wv:0.00@2.40|spd:2.29,h:0.78",
+          "grounding_tags": [],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 450.31,
+            "rms_major_jerk_deg_s3": 10245.8,
             "max_vrm1_eye_deg": 4.33,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.3084,
+            "jaw_max": 0.3056,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.22,
             "pupil_max": 0.4,
             "pupil_mean": 0.235,
-            "min_hand_gap_cm": 36.78,
+            "min_hand_gap_cm": 36.74,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 315.5
+            "onnx_latency_ms": 337.0
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.35,
-            "rfoot_world_yaw_deg": 0.22,
-            "chest_world_yaw_deg": -0.06
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 450.27,
+            "rms_major_jerk_deg_s3": 10243.9,
+            "max_vrm1_eye_deg": 4.33,
+            "white_sclera_pct": 0.0,
+            "jaw_min": 0.0,
+            "jaw_max": 0.3059,
+            "mouth_stuck_open_pct": 0.0,
+            "pupil_min": 0.4,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 36.74,
+            "bilateral_collision_pct": 0.0,
+            "onnx_latency_ms": 329.3
           }
         },
         "S6_vi_multiturn_retry_lamlai": {
-          "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.3,2.0|-0.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
+          "user_text": "Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!",
+          "reply_text": "Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "full_400k_prompt": "[TURN=17 | TEMPO=0.64 | DUR_HINT=2.21s]\n[PERSONA]: confident_charismatic_leader (Tự tin, bản lĩnh, tư thế đĩnh đạc và ánh mắt trực diện dứt khoát)\n[CONTEXT]: Multi-turn stateful follow-up\n[MOOD]: attentive_precise\n[PREV_TURN]: USER vừa yêu cầu đưa tay phải giơ chỉ cao hướng lên trên, kết hợp giơ thẳng ngón cái nút like, nắm gọn 4 ngón kia và mở mắt sáng rõ tự nhiên.\nUSER: Này cậu ơi, Làm lại đi, lúc nãy cơ thể chưa thực hiện đúng động tác đó kìa!\nSPEAKER_REPLY: Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây nhé! Cứ từ tốn từng chút một cùng mình thôi.",
+          "dur_sec": 2.21,
+          "unmodified_gen": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây \" EYE=-0.2,2.0|-0.2,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
+          "raw_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.2,2.0|-0.2,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 85.1,
-          "wall_ms": 6329.6,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 488.83,
-            "rms_major_jerk_deg_s3": 13301.1,
-            "max_vrm1_eye_deg": 0.17,
+          "grounded_dsl": "MOOD=attentive_precise ENERGY=0.64 POSTURE=stand\nB1 DUR=2.21 INT=speech_present_guide CLS=\"Mình làm lại thật chuẩn từng khớp ngón tay và biểu cảm ngay đây\" EYE=-0.2,2.0|-0.2,2.0|p:0.40,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=skeptical_brow|br:0.12,0.58,0.58,0.12,0.12|ck:0.25,0.25,0.00,0.35|mo:0.04,0.04,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=0.0,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=point_up|0.12,0.44,0.22|el:42|pm:fwd|w:0.00|fg:0.00,0.96,0.96,0.97,0.97;hk:0.0;sp:2;op:0.02;wv:0.00@1.31|spd:1.25,h:0.78",
+          "grounding_tags": [
+            "arm_spd=0.32x"
+          ],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 489.63,
+            "rms_major_jerk_deg_s3": 13294.5,
+            "max_vrm1_eye_deg": 0.11,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.3038,
+            "jaw_max": 0.3033,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.4,
             "pupil_max": 0.45,
             "pupil_mean": 0.449,
             "min_hand_gap_cm": 36.16,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 277.3
+            "onnx_latency_ms": 296.8
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -1.19,
-            "rfoot_world_yaw_deg": -0.26,
-            "chest_world_yaw_deg": 0.98
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 489.53,
+            "rms_major_jerk_deg_s3": 13293.4,
+            "max_vrm1_eye_deg": 0.11,
+            "white_sclera_pct": 0.0,
+            "jaw_min": 0.0,
+            "jaw_max": 0.3032,
+            "mouth_stuck_open_pct": 0.0,
+            "pupil_min": 0.4,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 36.16,
+            "bilateral_collision_pct": 0.0,
+            "onnx_latency_ms": 300.4
           }
         },
         "S7_vi_silent_listening_jaw0": {
-          "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=4.0,2.0|4.0,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
+          "user_text": "Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.",
+          "reply_text": "",
+          "full_400k_prompt": "[TURN=1 | TEMPO=0.37 | DUR_HINT=2.06s]\n[PERSONA]: mirai_warm_bright (Mirai — ấm áp, tươi sáng, tinh tế và giàu sự đồng cảm)\n[CONTEXT]: Buổi tối tâm sự riêng tư sau một ngày dài\n[MOOD]: curious_focused\nUSER: Nói nhỏ nhé, Nghe thật kỹ manh mối về bài toán đồng bộ chuyển động và giọng nói, nghiêng đầu suy ngẫm trong im lặng trước nhé.\nSPEAKER_REPLY: ",
+          "dur_sec": 2.2,
+          "unmodified_gen": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=3.8,2.0|3.8,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
+          "raw_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.06 INT=listening_idle_calm CLS=\"[listen]\" EYE=3.8,2.0|3.8,2.0|p:0.50,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,13.5,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@0.86|spd:0.82,h:0.64",
           "strict_schema_pass": true,
           "raw_jaw_lock_clean": true,
+          "decode_tps": 284.0,
+          "prompt_ms": 0.0,
+          "wall_ms": 43087.3,
           "num_beats": 1,
-          "decode_tps": 84.5,
-          "wall_ms": 6209.0,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 257.94,
-            "rms_major_jerk_deg_s3": 4962.4,
-            "max_vrm1_eye_deg": 2.19,
+          "grounded_dsl": "MOOD=curious_focused ENERGY=0.37 POSTURE=stand\nB1 DUR=2.20 INT=listening_idle_calm CLS=\"[listen]\" EYE=3.8,2.0|3.8,2.0|p:0.40,f:0.78@1.10 LID=0.00,0.00|open|b:0.25,s:0.00@0.95 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,0@0.90 HEAD=-4.0,1.5,-16.0,0.15@0.95 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.79|spd:0.75,h:0.64 RA=chin_think|-0.06,0.08,0.19|el:18|pm:in|w:0.00|fg:0.86,0.00,0.96,0.97,0.97;hk:0.0;sp:4;op:0.86;wv:0.00@1.15|spd:1.12,h:0.64",
+          "grounding_tags": [
+            "head_tilt_R"
+          ],
+          "qa_3d_raw_ungrounded": {
+            "rms_major_acc_deg_s2": 257.2,
+            "rms_major_jerk_deg_s3": 4917.1,
+            "max_vrm1_eye_deg": 2.08,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
             "jaw_max": 0.0,
@@ -2734,168 +3329,42 @@
             "pupil_mean": 0.497,
             "min_hand_gap_cm": 33.64,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 269.3
+            "onnx_latency_ms": 281.5
           },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.08,
-            "rfoot_world_yaw_deg": 0.57,
-            "chest_world_yaw_deg": -0.58
-          }
-        },
-        "F8_vi_planted_hip_torso_left": {
-          "raw_dsl": "MOOD=confident_bold ENERGY=0.66 POSTURE=side_bounce\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Mình giữ chắc hai bàn chân hướng thẳng trên sàn, xoay hông cùng \" EYE=-7.8,2.0|-7.8,2.0|p:0.44,f:0.65@1.35 LID=0.00,0.00|open|b:0.30,s:0.00@1.20 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.20 HEAD=-8.0,1.5,4.0,0.20@1.17 TORSO=0.0,20.0,0.0@1.17 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.62,0.88,0.88,0.88,0.88;hk:0.9;sp:18;op:0.42;wv:0.00@1.23|spd:1.17,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.62,0.88,0.88,0.88,0.88;hk:0.9;sp:18;op:0.42;wv:0.00@1.23|spd:1.17,h:0.64",
-          "strict_schema_pass": true,
-          "raw_jaw_lock_clean": true,
-          "num_beats": 1,
-          "decode_tps": 84.7,
-          "wall_ms": 6373.1,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 376.93,
-            "rms_major_jerk_deg_s3": 8909.3,
-            "max_vrm1_eye_deg": 3.97,
+          "qa_3d_metrics": {
+            "rms_major_acc_deg_s2": 319.46,
+            "rms_major_jerk_deg_s3": 6679.9,
+            "max_vrm1_eye_deg": 2.08,
             "white_sclera_pct": 0.0,
             "jaw_min": 0.0,
-            "jaw_max": 0.3062,
+            "jaw_max": 0.0,
             "mouth_stuck_open_pct": 0.0,
             "pupil_min": 0.4,
-            "pupil_max": 0.44,
-            "pupil_mean": 0.439,
-            "min_hand_gap_cm": 42.45,
+            "pupil_max": 0.4,
+            "pupil_mean": 0.4,
+            "min_hand_gap_cm": 33.52,
             "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 304.2
-          },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": 2.54,
-            "rfoot_world_yaw_deg": 1.9,
-            "chest_world_yaw_deg": 25.26,
-            "planted_feet_ok": false,
-            "hip_torso_rotated_ok": true
-          }
-        },
-        "F9_vi_3step_sequential_chain": {
-          "raw_dsl": "MOOD=curious_focused ENERGY=0.62 POSTURE=stand\nB1 DUR=1.50 INT=speech_present_guide CLS=\"Quay đầu sang trái\" EYE=7.3,2.0|7.3,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=3.4,1.5,-4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=arms_crossed|-0.26,0.04,0.14|el:28|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.31|spd:1.25,h:0.64\nB2 DUR=1.50 INT=speech_natural_explain CLS=\"quay đầu sang phải\" EYE=-7.8,2.0|-7.8,2.0|p:0.45,f:0.68@1.35 LID=0.00,0.00|open|b:0.25,s:0.00@1.30 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.25 HEAD=-3.0,-2.0,4.0,0.20@1.05 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.89|spd:0.85,h:0.64 RA=chin_think|-0.18,0.04,0.18|el:18|pm:fwd|w:0.00|fg:0.38,0.44,0.48,0.52,0.56;hk:0.0;sp:6;op:0.34;wv:0.00@1.31|spd:1.25,h:0.64\nB3 DUR=1.50 INT=speech_present_guide CLS=\"giơ cao tay phải tạo chữ V\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@1.25 LID=0.00,0.00|open|b:0.25,s:0.00@1.10 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,1.5,0.0,0.18@1.39 TORSO=0.0,0.0,0.0@1.00 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=high_wave|0.24,0.36,0.18|el:64|pm:fwd|w:0.00|fg:0.88,0.00,0.00,0.97,0.97;hk:0.0;sp:30;op:0.92;wv:0.00@1.46|spd:1.39,h:0.64",
-          "strict_schema_pass": true,
-          "raw_jaw_lock_clean": true,
-          "num_beats": 3,
-          "decode_tps": 84.3,
-          "wall_ms": 18682.7,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 541.8,
-            "rms_major_jerk_deg_s3": 15031.7,
-            "max_vrm1_eye_deg": 3.97,
-            "white_sclera_pct": 0.0,
-            "jaw_min": 0.0,
-            "jaw_max": 0.3011,
-            "mouth_stuck_open_pct": 0.0,
-            "pupil_min": 0.4,
-            "pupil_max": 0.45,
-            "pupil_mean": 0.445,
-            "min_hand_gap_cm": 17.93,
-            "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 497.7
-          },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": 0.89,
-            "rfoot_world_yaw_deg": -1.19,
-            "chest_world_yaw_deg": -0.4,
-            "multibeat_count": 3,
-            "multibeat_chain_ok": true
-          }
-        },
-        "F10_vi_crossturn_pose_release": {
-          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.60 POSTURE=stand\nB1 DUR=2.10 INT=speech_present_guide CLS=\"Mình quay đầu sang trái mỉm cười nhẹ, hai tay đã thả lỏng tự n\" EYE=7.3,-2.0|7.3,-2.0|p:0.44,f:0.65@1.29 LID=0.00,0.00|open|b:0.30,s:0.00@1.09 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.53,0.53,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.09 HEAD=8.0,-3.0,4.0,0.22@1.09 TORSO=0.0,14.0,0.0@1.09 LEGS=-2.2,0.0,0,0,0,0,0,0,0.00,0.00,0@1.09 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.93|spd:0.87,h:0.64 RA=side_t_pose|0.47,0.01,0.04|el:18|pm:down|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.14|spd:1.09,h:0.64",
-          "strict_schema_pass": true,
-          "raw_jaw_lock_clean": true,
-          "num_beats": 1,
-          "decode_tps": 83.6,
-          "wall_ms": 6454.6,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 263.09,
-            "rms_major_jerk_deg_s3": 6245.8,
-            "max_vrm1_eye_deg": 3.76,
-            "white_sclera_pct": 0.0,
-            "jaw_min": 0.0,
-            "jaw_max": 0.2999,
-            "mouth_stuck_open_pct": 0.0,
-            "pupil_min": 0.4,
-            "pupil_max": 0.44,
-            "pupil_mean": 0.439,
-            "min_hand_gap_cm": 39.56,
-            "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 307.9
-          },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": 1.68,
-            "rfoot_world_yaw_deg": 1.02,
-            "chest_world_yaw_deg": 16.96,
-            "left_arm_anchor": "relaxed_side",
-            "right_arm_anchor": "side_t_pose",
-            "crossturn_arms_released_ok": false
-          }
-        },
-        "F11_vi_shrug_wrist_vulcan_micro": {
-          "raw_dsl": "MOOD=cheerful_joy ENERGY=0.65 POSTURE=stand\nB1 DUR=2.20 INT=speech_present_guide CLS=\"Vai trái mình nhún cao, cổ tay trái dựng đứng ra hiệu dừng và bà\" EYE=-0.3,1.5|-0.3,1.5|p:0.44,f:0.65@1.21 LID=0.00,0.00|open|b:0.30,s:0.00@1.05 FACE=surprised_wide|br:0.12,0.00,0.00,0.68,0.68|ck:0.25,0.25,0.00,0.00|mo:0.38,0.38,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.05 HEAD=0.0,1.5,0.0,0.18@1.05 TORSO=-4.5,0.0,0.0@1.05 LEGS=0.0,0.0,0,0,0,0,0,0,0.00,0.00,0@1.00 LA=forward_point|0.08,0.04,0.46|el:44|pm:fwd|w:0.00|fg:0.88,0.98,0.98,0.98,0.98;hk:0.0;sp:0;op:0.84;wv:0.00@1.10|spd:1.05,h:0.76 RA=cheek_touch|0.02,0.10,0.18|el:44|pm:fwd|w:0.00|fg:0.88,0.98,0.98,0.98,0.98;hk:0.0;sp:0;op:0.84;wv:0.00@1.10|spd:1.05,h:0.76",
-          "strict_schema_pass": true,
-          "raw_jaw_lock_clean": true,
-          "num_beats": 1,
-          "decode_tps": 84.0,
-          "wall_ms": 6428.5,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 816.37,
-            "rms_major_jerk_deg_s3": 28300.6,
-            "max_vrm1_eye_deg": 0.17,
-            "white_sclera_pct": 0.0,
-            "jaw_min": 0.0,
-            "jaw_max": 0.3086,
-            "mouth_stuck_open_pct": 0.0,
-            "pupil_min": 0.4,
-            "pupil_max": 0.44,
-            "pupil_mean": 0.439,
-            "min_hand_gap_cm": 27.09,
-            "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 283.8
-          },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": 0.3,
-            "rfoot_world_yaw_deg": -0.11,
-            "chest_world_yaw_deg": 0.11,
-            "shrug_deg": 0.0,
-            "wrist_flex_deg": 0.0,
-            "has_vulcan_splay4": false
-          }
-        },
-        "F12_vi_lowerbody_high_knee_lift": {
-          "raw_dsl": "MOOD=confident_bold ENERGY=0.64 POSTURE=stand\nB1 DUR=2.20 INT=speech_natural_explain CLS=\"Mình dồn nhẹ trọng tâm sang chân phải và nhấc cao đầu gối chân\" EYE=-0.3,2.0|-0.3,2.0|p:0.44,f:0.72@1.35 LID=0.00,0.00|open|b:0.35,s:0.00@1.10 FACE=gentle_smile|br:0.12,0.00,0.00,0.12,0.12|ck:0.34,0.34,0.00,0.00|mo:0.54,0.54,0.00,0.00,0.00,0.00,0.00|jw:0.00,0.00,1@1.10 HEAD=0.0,1.5,-4.0,0.20@1.38 TORSO=0.0,0.0,0.0@1.10 LEGS=-0.7,0.0,0,0,20,20,0,0,0.00,0.00,0@1.38 LA=relaxed_side|0.05,-0.44,0.03|el:12|pm:in|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@0.95|spd:0.90,h:0.64 RA=forward_offer|0.12,-0.10,0.38|el:38|pm:fwd|w:0.00|fg:0.18,0.16,0.18,0.20,0.22;hk:0.0;sp:9;op:0.22;wv:0.00@1.45|spd:1.38,h:0.64",
-          "strict_schema_pass": true,
-          "raw_jaw_lock_clean": true,
-          "num_beats": 1,
-          "decode_tps": 83.7,
-          "wall_ms": 6411.9,
-          "qa_3d_raw": {
-            "rms_major_acc_deg_s2": 361.26,
-            "rms_major_jerk_deg_s3": 11624.3,
-            "max_vrm1_eye_deg": 0.17,
-            "white_sclera_pct": 0.0,
-            "jaw_min": 0.0,
-            "jaw_max": 0.3074,
-            "mouth_stuck_open_pct": 0.0,
-            "pupil_min": 0.4,
-            "pupil_max": 0.44,
-            "pupil_mean": 0.439,
-            "min_hand_gap_cm": 38.02,
-            "bilateral_collision_pct": 0.0,
-            "onnx_latency_ms": 303.0
-          },
-          "full55_checks": {
-            "lfoot_world_yaw_deg": -0.34,
-            "rfoot_world_yaw_deg": -0.25,
-            "chest_world_yaw_deg": -0.47,
-            "hip_swing_l_deg": 0.0,
-            "knee_l_deg": 0.0,
-            "foot_lift_l_cm": 0.0
+            "onnx_latency_ms": 292.0
           }
         }
-      }
+      },
+      "mean_3d_jerk_raw": 9880.5,
+      "mean_3d_jerk": 10868.5,
+      "max_vrm_eye_deg": 4.33,
+      "white_sclera_pct": 0.0,
+      "mouth_stuck_open_pct": 0.0,
+      "min_hand_gap_cm": 16.64,
+      "collision_pct": 0.0,
+      "mean_onnx8l_ms": 300.1,
+      "val400k_raw_e2e": 0.91,
+      "val400k_ce": 0.0245,
+      "val400k_mpjpe_cm": 3.762,
+      "val400k_finger10_pct": 98.0,
+      "val400k_eye_deg": 0.83,
+      "indomain400k_raw_e2e": 0.9547,
+      "oodhard400k_raw_e2e": 0.8698,
+      "oodhard400k_ce": 0.0641,
+      "is_full55": false
     }
   ]
 }

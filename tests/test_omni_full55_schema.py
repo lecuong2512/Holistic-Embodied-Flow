@@ -1,4 +1,4 @@
-"""Unit tests for HEF-Omni-Full55-v3 55-bone schema, 144D->381D compiler, and safety invariants."""
+"""Unit tests for HEF 55-bone schema, 144D->381D compiler, and safety invariants."""
 
 from __future__ import annotations
 

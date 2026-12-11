@@ -1,6 +1,6 @@
 {
   "model_id": "google/gemma-4-E2B-it",
-  "role_tier": "Wave1_StreamB_Local_Priority4_RTX3050_CrossFamily_Edge (Gemma-4-E2B Full55-v3 -> Q3_K_S)",
+  "role_tier": "Wave1_StreamB_Local_Priority4_RTX3050_CrossFamily_Edge (Gemma-4-E2B 55-Bone -> Q3_K_S)",
   "pure_bf16_training": true,
   "lora_r": 24,
   "trainable_lora_M": 36.237,
@@ -10,7 +10,7 @@
   "best_sft_epoch": 1,
   "early_stopped_at_epoch": 2,
   "elapsed_sec": 16705.6,
-  "lora_checkpoint": "google__gemma-4-E2B-it_omni_400k_lora.pt",
+  "lora_checkpoint": "google__gemma-4-E2B-it_hef_director_lora.pt",
   "ZeroShot_Epoch0_ValOOD3D": {
     "E2E_3D_Composite_Score": 0.6714,
     "Val_CE": 0.3173,
@@ -251,5 +251,5 @@
     "ram_used_gb": 6.74,
     "ram_total_gb": 83.47
   },
-  "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+  "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
 }

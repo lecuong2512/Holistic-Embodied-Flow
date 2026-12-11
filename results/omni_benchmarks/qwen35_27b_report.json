@@ -1,6 +1,6 @@
 {
   "model_id": "Qwen/Qwen3.5-27B",
-  "role_tier": "Wave2_HigherTier2_Workstation_32GB (Qwen3.5-27B NF4+BF16 Full55-v3)",
+  "role_tier": "Wave2_HigherTier2_Workstation_32GB (Qwen3.5-27B NF4+BF16 55-Bone)",
   "pure_bf16_training": false,
   "lora_r": 24,
   "trainable_lora_M": 163.185,
@@ -10,7 +10,7 @@
   "best_sft_epoch": 1,
   "early_stopped_at_epoch": null,
   "elapsed_sec": 23306.8,
-  "lora_checkpoint": "Qwen__Qwen3.5-27B_omni_400k_lora.pt",
+  "lora_checkpoint": "Qwen__Qwen3.5-27B_hef_director_lora.pt",
   "ZeroShot_Epoch0_ValOOD3D": {
     "E2E_3D_Composite_Score": 0.7236,
     "Val_CE": 0.4241,
@@ -211,5 +211,5 @@
     "ram_used_gb": 8.73,
     "ram_total_gb": 83.47
   },
-  "corpus_version": "HEF-Omni-Full55-v3 (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
+  "corpus_version": "HEF-55Bone (55/55 VRM Bones + MultiStep + CrossTurnRelease + 400K Replay)"
 }
