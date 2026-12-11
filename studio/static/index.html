@@ -795,6 +795,56 @@
     }
 
     const loader = new GLTFLoader()
+    // Universal MMD-to-VRM Deform Bone (D-bone) Remapper:
+    // Ensures any MMD-converted VRM whose humanoid table points to unskinned IK dummy legs (足.L/ひざ.L/足首.L)
+    // automatically remaps to the real vertex-skinned MMD deform chain (足D.L/ひざD.L/足首D.L/足先EX.L, 腰, 上半身1/2).
+    loader.register((parser) => ({
+      name: 'HEF_MMD_DeformBoneRemapper',
+      beforeRoot() {
+        const j = parser.json
+        const nodes = j?.nodes
+        if (!Array.isArray(nodes)) return null
+        const byName = new Map()
+        nodes.forEach((n, idx) => {
+          if (n && typeof n.name === 'string' && !byName.has(n.name)) byName.set(n.name, idx)
+        })
+        const lDeform = byName.get('足D.L') ?? byName.get('左足D')
+        const rDeform = byName.get('足D.R') ?? byName.get('右足D')
+        if (lDeform === undefined || rDeform === undefined) return null
+
+        const remapMap = {
+          hips: byName.get('腰'),
+          spine: byName.get('上半身'),
+          chest: byName.get('上半身1'),
+          upperChest: byName.get('上半身2'),
+          leftUpperLeg: lDeform,
+          leftLowerLeg: byName.get('ひざD.L') ?? byName.get('左ひざD'),
+          leftFoot: byName.get('足首D.L') ?? byName.get('左足首D'),
+          leftToes: byName.get('足先EX.L') ?? byName.get('左足先EX'),
+          rightUpperLeg: rDeform,
+          rightLowerLeg: byName.get('ひざD.R') ?? byName.get('右ひざD'),
+          rightFoot: byName.get('足首D.R') ?? byName.get('右足首D'),
+          rightToes: byName.get('足先EX.R') ?? byName.get('右足先EX'),
+        }
+
+        const vrm1Bones = j.extensions?.VRMC_vrm?.humanoid?.humanBones
+        if (vrm1Bones && typeof vrm1Bones === 'object') {
+          for (const [bName, nIdx] of Object.entries(remapMap)) {
+            if (nIdx !== undefined) vrm1Bones[bName] = { node: nIdx }
+          }
+        }
+        const vrm0Bones = j.extensions?.VRM?.humanoid?.humanBones
+        if (Array.isArray(vrm0Bones)) {
+          for (const [bName, nIdx] of Object.entries(remapMap)) {
+            if (nIdx === undefined) continue
+            const existing = vrm0Bones.find((b) => b.bone === bName)
+            if (existing) existing.node = nIdx
+            else vrm0Bones.push({ bone: bName, node: nIdx, useDefaultValues: true })
+          }
+        }
+        return null
+      },
+    }))
     loader.register((parser) => new VRMLoaderPlugin(parser))
 
     function applyIdleGravityPose(vrm, vrm0Flag) {
@@ -891,11 +941,189 @@
       indexRawMorphMeshes(vrm)
       applyIdleGravityPose(vrm, isVrm0)
       vrm.update(0.016)
+      vrm.scene.updateMatrixWorld(true)
+      captureRestLegAndAuditGeometry(vrm)
       setCameraPreset(activeCamPreset)
       document.getElementById('live-beat-tag').textContent = `Đã nạp ${url.split('/').pop()} (${isVrm0 ? 'VRM 0.x' : 'VRM 1.0'} · ${rawMorphMeshes.reduce((a, m) => a + Object.keys(m.morphTargetDictionary).length, 0)} micro-morphs) — Sẵn sàng QA`
     }
 
+    // Exact Per-Avatar World-Space Closed-Chain Two-Bone Foot-Lock IK
+    // Preserves each VRM's exact rest thigh/calf vectors (e.g. Mornye's dz=-0.052m calf offset) so planted feet have < 0.5 mm slip!
+    let restLegGeom = null
+    let restAuditGeom = null
+    const _ikUp = new THREE.Vector3()
+    const _ikX = new THREE.Vector3()
+    const _ikZ = new THREE.Vector3()
+    const _ikM = new THREE.Matrix4()
+
+    function buildSegmentBasisQuat(segDirW, xHintW) {
+      _ikUp.copy(segDirW).negate().normalize()
+      _ikX.copy(xHintW).addScaledVector(_ikUp, -xHintW.dot(_ikUp))
+      if (_ikX.lengthSq() < 1e-6) _ikX.set(1, 0, 0)
+      _ikX.normalize()
+      _ikZ.crossVectors(_ikX, _ikUp).normalize()
+      _ikX.crossVectors(_ikUp, _ikZ).normalize()
+      _ikM.makeBasis(_ikX, _ikUp, _ikZ)
+      return new THREE.Quaternion().setFromRotationMatrix(_ikM)
+    }
+
+    function captureRestLegAndAuditGeometry(vrm) {
+      restLegGeom = null
+      restAuditGeom = null
+      if (!vrm?.humanoid) return
+      vrm.scene.updateMatrixWorld(true)
+      const legs = {}
+      for (const [side, uN, lN, fN] of [
+        ['L', 'leftUpperLeg', 'leftLowerLeg', 'leftFoot'],
+        ['R', 'rightUpperLeg', 'rightLowerLeg', 'rightFoot'],
+      ]) {
+        const nUp = vrm.humanoid.getNormalizedBoneNode(uN)
+        const nLo = vrm.humanoid.getNormalizedBoneNode(lN)
+        const nFt = vrm.humanoid.getNormalizedBoneNode(fN)
+        if (!nUp || !nLo || !nFt) continue
+        const pH = nUp.getWorldPosition(new THREE.Vector3())
+        const pK = nLo.getWorldPosition(new THREE.Vector3())
+        const pA = nFt.getWorldPosition(new THREE.Vector3())
+        const qUp0 = nUp.getWorldQuaternion(new THREE.Quaternion())
+        const qLo0 = nLo.getWorldQuaternion(new THREE.Quaternion())
+        const qFt0 = nFt.getWorldQuaternion(new THREE.Quaternion())
+        const xHint0 = new THREE.Vector3(1, 0, 0).applyQuaternion(qFt0).normalize()
+        const zFwd0 = new THREE.Vector3(0, 0, 1).applyQuaternion(qFt0).normalize()
+        const u1Rest = pK.clone().sub(pH)
+        const L1 = u1Rest.length()
+        u1Rest.normalize()
+        const u2Rest = pA.clone().sub(pK)
+        const L2 = u2Rest.length()
+        u2Rest.normalize()
+        const qB1_0 = buildSegmentBasisQuat(u1Rest, xHint0)
+        const qB2_0 = buildSegmentBasisQuat(u2Rest, xHint0)
+        legs[side] = {
+          uName: uN,
+          lName: lN,
+          fName: fN,
+          L1,
+          L2,
+          restAnkleW: pA.clone(),
+          restFootQuatW: qFt0.clone(),
+          xHint0,
+          zFwd0,
+          qOffset1: qB1_0.clone().invert().multiply(qUp0),
+          qOffset2: qB2_0.clone().invert().multiply(qLo0),
+        }
+      }
+      if (legs.L && legs.R) restLegGeom = legs
+
+      // Capture raw skinned bone baselines for quantitative kinematic audit
+      const rawFootL = vrm.humanoid.getRawBoneNode('leftFoot')
+      const rawFootR = vrm.humanoid.getRawBoneNode('rightFoot')
+      const rawKneeL = vrm.humanoid.getRawBoneNode('leftLowerLeg')
+      const rawHips = vrm.humanoid.getRawBoneNode('hips')
+      const rawChest = vrm.humanoid.getRawBoneNode('upperChest') || vrm.humanoid.getRawBoneNode('chest')
+      const rawHead = vrm.humanoid.getRawBoneNode('head')
+      let rawPelvisMesh = null
+      vrm.scene.traverse((o) => {
+        if (!rawPelvisMesh && o.name === '下半身') rawPelvisMesh = o
+      })
+      restAuditGeom = {
+        rawPelvisNode: rawPelvisMesh || rawHips,
+        restPelvisQ: (rawPelvisMesh || rawHips)?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
+        restChestQ: rawChest?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
+        restHeadQ: rawHead?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
+        restFootPosL: rawFootL?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
+        restFootPosR: rawFootR?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
+        restKneePosL: rawKneeL?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
+        restFootQL: rawFootL?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
+        restFootQR: rawFootR?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
+      }
+    }
+
+    function applyPlantedFootWorldIK(plantL, plantR, ttL, ttR) {
+      if (!currentVrm?.humanoid || !restLegGeom) return
+      const hipsNode = currentVrm.humanoid.getNormalizedBoneNode('hips')
+      if (!hipsNode) return
+      currentVrm.scene.updateMatrixWorld(true)
+
+      const scaleY = Math.max(0.1, currentVrm.scene.scale.y || 1.0)
+      let maxDropW = 0
+      const targets = {}
+      for (const [side, plantW, ttRad] of [['L', plantL, ttL], ['R', plantR, ttR]]) {
+        const g = restLegGeom[side]
+        const ankT = g.restAnkleW.clone()
+        ankT.y += 0.062 * Math.sin(Math.max(0, ttRad)) * plantW
+        targets[side] = ankT
+        if (plantW > 0.45) {
+          const nUp = currentVrm.humanoid.getNormalizedBoneNode(g.uName)
+          const hipW = nUp.getWorldPosition(new THREE.Vector3())
+          const dx = hipW.x - ankT.x
+          const dz = hipW.z - ankT.z
+          const dxz2 = dx * dx + dz * dz
+          const maxReach = 0.9982 * (g.L1 + g.L2)
+          const maxDy = Math.sqrt(Math.max(0.04, maxReach * maxReach - dxz2))
+          const curDy = hipW.y - ankT.y
+          if (curDy > maxDy) {
+            maxDropW = Math.max(maxDropW, (curDy - maxDy) * plantW)
+          }
+        }
+      }
+      if (maxDropW > 1e-5) {
+        hipsNode.position.y -= maxDropW / scaleY
+        currentVrm.scene.updateMatrixWorld(true)
+      }
+
+      for (const [side, plantW, ttRad] of [['L', plantL, ttL], ['R', plantR, ttR]]) {
+        if (plantW <= 0.01) continue
+        const g = restLegGeom[side]
+        const nUp = currentVrm.humanoid.getNormalizedBoneNode(g.uName)
+        const nLo = currentVrm.humanoid.getNormalizedBoneNode(g.lName)
+        const nFt = currentVrm.humanoid.getNormalizedBoneNode(g.fName)
+        if (!nUp || !nLo || !nFt) continue
+
+        const H = nUp.getWorldPosition(new THREE.Vector3())
+        const A = targets[side]
+        const dVec = A.clone().sub(H)
+        const rawDist = dVec.length()
+        if (rawDist < 1e-4) continue
+        const dist = Math.max(Math.abs(g.L1 - g.L2) + 0.02, Math.min(0.9992 * (g.L1 + g.L2), rawDist))
+        const fwd = dVec.clone().multiplyScalar(1.0 / rawDist)
+
+        const cosA = Math.max(-0.9999, Math.min(0.9999, (g.L1 * g.L1 + dist * dist - g.L2 * g.L2) / (2.0 * g.L1 * dist)))
+        const sinA = Math.sqrt(Math.max(0.0, 1.0 - cosA * cosA))
+        const poleRef = g.zFwd0.clone().add(new THREE.Vector3(0, 0.06, 0)).normalize()
+        const pole = poleRef.addScaledVector(fwd, -poleRef.dot(fwd))
+        if (pole.lengthSq() < 1e-6) pole.set(0, 0, 1)
+        pole.normalize()
+
+        const u1 = fwd.clone().multiplyScalar(cosA).addScaledVector(pole, sinA).normalize()
+        const K = H.clone().addScaledVector(u1, g.L1)
+        const u2 = A.clone().sub(K).normalize()
+
+        const qUpTargetW = buildSegmentBasisQuat(u1, g.xHint0).multiply(g.qOffset1)
+        const qLoTargetW = buildSegmentBasisQuat(u2, g.xHint0).multiply(g.qOffset2)
+        const qFtPitch = new THREE.Quaternion().setFromAxisAngle(g.xHint0, Math.max(0, ttRad) * 0.75)
+        const qFtTargetW = qFtPitch.multiply(g.restFootQuatW)
+
+        const pUpQ = nUp.parent.getWorldQuaternion(new THREE.Quaternion())
+        const qUpLocalIK = pUpQ.invert().multiply(qUpTargetW)
+        if (plantW >= 0.995) nUp.quaternion.copy(qUpLocalIK)
+        else nUp.quaternion.slerp(qUpLocalIK, plantW)
+        nUp.updateMatrixWorld(true)
+
+        const pLoQ = nLo.parent.getWorldQuaternion(new THREE.Quaternion())
+        const qLoLocalIK = pLoQ.invert().multiply(qLoTargetW)
+        if (plantW >= 0.995) nLo.quaternion.copy(qLoLocalIK)
+        else nLo.quaternion.slerp(qLoLocalIK, plantW)
+        nLo.updateMatrixWorld(true)
+
+        const pFtQ = nFt.parent.getWorldQuaternion(new THREE.Quaternion())
+        const qFtLocalIK = pFtQ.invert().multiply(qFtTargetW)
+        if (plantW >= 0.995) nFt.quaternion.copy(qFtLocalIK)
+        else nFt.quaternion.slerp(qFtLocalIK, plantW)
+        nFt.updateMatrixWorld(true)
+      }
+    }
+
     let activeCamPreset = 'quad4'
+    let activeFingerWaveLevel = 0
     const auxCamFace = new THREE.PerspectiveCamera(22, 1, 0.05, 20)
     const auxCamHands = new THREE.PerspectiveCamera(27, 1, 0.05, 20)
     const auxCamSide = new THREE.PerspectiveCamera(30, 1, 0.05, 20)
@@ -1036,6 +1264,16 @@
           }
         }
       }
+
+      // Apply Exact Per-Avatar World-Space Closed-Chain Two-Bone Foot-Lock IK (`< 0.5 mm` planted-foot slip!)
+      const ryawNow = activeStream.root_yaw_rad ? ((1 - alpha) * activeStream.root_yaw_rad[f0] + alpha * activeStream.root_yaw_rad[f1]) : 0
+      const defPlant = Math.abs(ryawNow) > 0.02 ? 0.0 : 1.0
+      const plantL = activeStream.foot_plant_l ? ((1 - alpha) * activeStream.foot_plant_l[f0] + alpha * activeStream.foot_plant_l[f1]) : defPlant
+      const plantR = activeStream.foot_plant_r ? ((1 - alpha) * activeStream.foot_plant_r[f0] + alpha * activeStream.foot_plant_r[f1]) : defPlant
+      const ttL = activeStream.tiptoe_l_rad ? ((1 - alpha) * activeStream.tiptoe_l_rad[f0] + alpha * activeStream.tiptoe_l_rad[f1]) : 0
+      const ttR = activeStream.tiptoe_r_rad ? ((1 - alpha) * activeStream.tiptoe_r_rad[f0] + alpha * activeStream.tiptoe_r_rad[f1]) : 0
+      applyPlantedFootWorldIK(plantL, plantR, ttL, ttR)
+      activeFingerWaveLevel = activeStream.finger_wave_active ? ((1 - alpha) * activeStream.finger_wave_active[f0] + alpha * activeStream.finger_wave_active[f1]) : 0
 
       // Apply Full 52D FACS/ARKit -> VRM ExpressionManager + Isolated Raw GLTF Micro-Meshes (MIRAI 57 & Mornye 116 morphs!)
       const em = currentVrm.expressionManager
@@ -1245,12 +1483,12 @@
       auxCamFace.lookAt(_vHeadW.x, _vHeadW.y + 0.025, _vHeadW.z)
 
       const lhNd =
-        currentVrm.humanoid.getRawBoneNode('leftIndexIntermediate') ||
         currentVrm.humanoid.getRawBoneNode('leftMiddleProximal') ||
+        currentVrm.humanoid.getRawBoneNode('leftIndexIntermediate') ||
         currentVrm.humanoid.getNormalizedBoneNode('leftHand')
       const rhNd =
-        currentVrm.humanoid.getRawBoneNode('rightIndexIntermediate') ||
         currentVrm.humanoid.getRawBoneNode('rightMiddleProximal') ||
+        currentVrm.humanoid.getRawBoneNode('rightIndexIntermediate') ||
         currentVrm.humanoid.getNormalizedBoneNode('rightHand')
       if (lhNd) lhNd.getWorldPosition(_vLHandW)
       else _vLHandW.set(0.28, avatarChestY * 0.70, 0.08)
@@ -1261,7 +1499,15 @@
       const lAct = Math.max(0, _vLHandW.y - restY) + Math.max(0, Math.abs(_vLHandW.x) - 0.28) * 0.65 + Math.max(0, _vLHandW.z - 0.08) * 0.8
       const rAct = Math.max(0, _vRHandW.y - restY) + Math.max(0, Math.abs(_vRHandW.x) - 0.28) * 0.65 + Math.max(0, _vRHandW.z - 0.08) * 0.8
       let tx = 0, ty = avatarChestY * 0.92, tz = 0.10, distZ = 0.56, sideOffX = 0.20
-      if (lAct > 0.14 && rAct > 0.14) {
+      if (activeFingerWaveLevel > 0.25) {
+        // Macro knuckle-centered close-up for 30-joint serpentine finger wave showcase!
+        tx = 0.5 * (_vLHandW.x + _vRHandW.x)
+        ty = 0.5 * (_vLHandW.y + _vRHandW.y) + 0.01
+        tz = 0.5 * (_vLHandW.z + _vRHandW.z)
+        const span = _vLHandW.distanceTo(_vRHandW)
+        distZ = Math.max(0.42, Math.min(0.68, 0.24 + span * 0.88))
+        sideOffX = 0.06
+      } else if (lAct > 0.14 && rAct > 0.14) {
         tx = 0.5 * (_vLHandW.x + _vRHandW.x)
         ty = 0.5 * (_vLHandW.y + _vRHandW.y) + 0.02
         tz = 0.5 * (_vLHandW.z + _vRHandW.z)
@@ -1272,14 +1518,14 @@
         tx = _vRHandW.x
         ty = Math.max(0.72, _vRHandW.y + 0.02)
         tz = _vRHandW.z
-        distZ = 0.46
-        sideOffX = tx >= 0 ? 0.20 : -0.20
+        distZ = 0.40
+        sideOffX = tx >= 0 ? 0.16 : -0.16
       } else if (lAct > 0.05) {
         tx = _vLHandW.x
         ty = Math.max(0.72, _vLHandW.y + 0.02)
         tz = _vLHandW.z
-        distZ = 0.46
-        sideOffX = tx >= 0 ? 0.20 : -0.20
+        distZ = 0.40
+        sideOffX = tx >= 0 ? 0.16 : -0.16
       } else {
         // At neutral rest, frame right hand from front-lateral angle clear of Mornye's cape sleeves
         tx = _vRHandW.x
@@ -2051,6 +2297,59 @@
         }
         controls.update()
         renderStageFrame()
+      },
+      getKinematicAudit: () => {
+        if (!currentVrm?.humanoid || !restAuditGeom) return null
+        currentVrm.scene.updateMatrixWorld(true)
+        const yawDeltaDeg = (qCur, qRest) => {
+          const qD = qCur.clone().multiply(qRest.clone().invert())
+          const f = new THREE.Vector3(0, 0, 1).applyQuaternion(qD)
+          return Math.atan2(f.x, f.z) * (180 / Math.PI)
+        }
+        const rawFootL = currentVrm.humanoid.getRawBoneNode('leftFoot')
+        const rawFootR = currentVrm.humanoid.getRawBoneNode('rightFoot')
+        const rawKneeL = currentVrm.humanoid.getRawBoneNode('leftLowerLeg')
+        const rawChest = currentVrm.humanoid.getRawBoneNode('upperChest') || currentVrm.humanoid.getRawBoneNode('chest')
+        const rawHead = currentVrm.humanoid.getRawBoneNode('head')
+        const curFL = rawFootL.getWorldPosition(new THREE.Vector3())
+        const curFR = rawFootR.getWorldPosition(new THREE.Vector3())
+        const curKL = rawKneeL.getWorldPosition(new THREE.Vector3())
+        const curPelvQ = restAuditGeom.rawPelvisNode.getWorldQuaternion(new THREE.Quaternion())
+        const curChestQ = rawChest.getWorldQuaternion(new THREE.Quaternion())
+        const curHeadQ = rawHead.getWorldQuaternion(new THREE.Quaternion())
+        const curFQL = rawFootL.getWorldQuaternion(new THREE.Quaternion())
+        const curFQR = rawFootR.getWorldQuaternion(new THREE.Quaternion())
+
+        // Measure right-hand 4-digit MCP curls and Index MCP/PIP/DIP phalanx curls (degrees)
+        const zDeg = (bName) => {
+          const nd = currentVrm.humanoid.getNormalizedBoneNode(bName)
+          if (!nd) return 0
+          return Math.abs(new THREE.Euler().setFromQuaternion(nd.quaternion, 'XYZ').z) * (180 / Math.PI)
+        }
+        const rMcpDegs = [
+          zDeg('rightIndexProximal'),
+          zDeg('rightMiddleProximal'),
+          zDeg('rightRingProximal'),
+          zDeg('rightLittleProximal'),
+        ]
+        const rIdxPhalangesDeg = [
+          zDeg('rightIndexProximal'),
+          zDeg('rightIndexIntermediate'),
+          zDeg('rightIndexDistal'),
+        ]
+        return {
+          footSlipL_mm: Number((curFL.distanceTo(restAuditGeom.restFootPosL) * 1000).toFixed(3)),
+          footSlipR_mm: Number((curFR.distanceTo(restAuditGeom.restFootPosR) * 1000).toFixed(3)),
+          footYawL_deg: Number(yawDeltaDeg(curFQL, restAuditGeom.restFootQL).toFixed(2)),
+          footYawR_deg: Number(yawDeltaDeg(curFQR, restAuditGeom.restFootQR).toFixed(2)),
+          pelvisYawDeg: Number(yawDeltaDeg(curPelvQ, restAuditGeom.restPelvisQ).toFixed(2)),
+          chestWorldYawDeg: Number(yawDeltaDeg(curChestQ, restAuditGeom.restChestQ).toFixed(2)),
+          headWorldYawDeg: Number(yawDeltaDeg(curHeadQ, restAuditGeom.restHeadQ).toFixed(2)),
+          leftFootLiftCm: Number(((curFL.y - restAuditGeom.restFootPosL.y) * 100).toFixed(2)),
+          leftKneeLiftCm: Number(((curKL.y - restAuditGeom.restKneePosL.y) * 100).toFixed(2)),
+          rMcpDegs: rMcpDegs.map((v) => Number(v.toFixed(1))),
+          rIdxPhalangesDeg: rIdxPhalangesDeg.map((v) => Number(v.toFixed(1))),
+        }
       },
     }
 

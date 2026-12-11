@@ -1077,11 +1077,17 @@ def compile_omni_plan_to_144d_and_381d(
         base_lfc = (1.0 - wl_fg) * prev_lf_c[None, :] + wl_fg * targ_lfc[None, :]
         base_rfc = (1.0 - wr_fg) * prev_rf_c[None, :] + wr_fg * targ_rfc[None, :]
         if la.fingers.wave_amp > 0.01:
-            ph = np.arange(5, dtype=np.float32)[None, :] * 0.65
-            base_lfc = np.clip(base_lfc + la.fingers.wave_amp * 0.35 * np.sin(bt[:, None] * 9.0 - ph), 0.0, 1.0)
+            w_omega = 5.5 * float(np.clip(la.fingers.speed, 0.75, 1.55))
+            ph_d = (4.0 - np.arange(5, dtype=np.float32))[None, :] * 0.78 + 0.95
+            env_w = np.sin(np.pi * np.clip(u, 0.0, 1.0))[:, None]
+            env_w = np.clip(env_w * 3.0, 0.0, 1.0)
+            base_lfc = np.clip(base_lfc + env_w * la.fingers.wave_amp * 0.40 * np.sin(bt[:, None] * w_omega - ph_d), 0.03, 0.92)
         if ra.fingers.wave_amp > 0.01:
-            ph = np.arange(5, dtype=np.float32)[None, :] * 0.65
-            base_rfc = np.clip(base_rfc + ra.fingers.wave_amp * 0.35 * np.sin(bt[:, None] * 9.0 - ph), 0.0, 1.0)
+            w_omega = 5.5 * float(np.clip(ra.fingers.speed, 0.75, 1.55))
+            ph_d = (4.0 - np.arange(5, dtype=np.float32))[None, :] * 0.78
+            env_w = np.sin(np.pi * np.clip(u, 0.0, 1.0))[:, None]
+            env_w = np.clip(env_w * 3.0, 0.0, 1.0)
+            base_rfc = np.clip(base_rfc + env_w * ra.fingers.wave_amp * 0.40 * np.sin(bt[:, None] * w_omega - ph_d), 0.03, 0.92)
         lf_curls[s0:s1] = base_lfc
         rf_curls[s0:s1] = base_rfc
         prev_lf_c, prev_rf_c = lf_curls[s1 - 1].copy(), rf_curls[s1 - 1].copy()
@@ -1363,16 +1369,20 @@ def compile_omni_plan_to_144d_and_381d(
     # Assemble 52-Bone Local Rotation Matrices [T, 52, 3, 3]
     mats = np.broadcast_to(np.eye(3, dtype=np.float32), (T, 52, 3, 3)).copy()
 
-    # Spine (1, 2, 3) with independent Upper-Chest Arch & Upper-Chest Twist Isolation!
+    # Spine (1, 2, 3) with Pelvis-Yaw World Decoupling, Upper-Chest Arch & Upper-Chest Twist Isolation!
+    # Subtracting pelvis yaw across the lumbar/thoracic chain guarantees isolated hip rotation (torso_twist=0)
+    # keeps upper chest, shoulders & head facing 0 deg forward without whole-body spin!
     bow_rad = np.deg2rad(body_traj[:, 4])
     tw_rad = np.deg2rad(body_traj[:, 5])
+    pelv_yaw_only_rad = np.deg2rad(body_traj[:, 18])
+    net_tw_rad = tw_rad - pelv_yaw_only_rad
     ln_rad = np.deg2rad(-body_traj[:, 6])
     ch_arch_rad = np.deg2rad(-body_ext[:, 2])
     up_tw_rad = np.deg2rad(body_ext[:, 3])
     breathe = 0.018 * np.sin(t_sec * 1.6).astype(np.float32)
-    mats[:, 1] = _euler_xyz_to_mat_np(bow_rad * 0.30 - ch_arch_rad * 0.15 + breathe * 0.3, tw_rad * 0.30, ln_rad * 0.30)
-    mats[:, 2] = _euler_xyz_to_mat_np(bow_rad * 0.36 + ch_arch_rad * 0.40 + breathe * 0.4, tw_rad * 0.36 + up_tw_rad * 0.40, ln_rad * 0.36)
-    mats[:, 3] = _euler_xyz_to_mat_np(bow_rad * 0.34 + ch_arch_rad * 0.60 + breathe * 0.4, tw_rad * 0.34 + up_tw_rad * 0.60, ln_rad * 0.34)
+    mats[:, 1] = _euler_xyz_to_mat_np(bow_rad * 0.30 - ch_arch_rad * 0.15 + breathe * 0.3, net_tw_rad * 0.30, ln_rad * 0.30)
+    mats[:, 2] = _euler_xyz_to_mat_np(bow_rad * 0.36 + ch_arch_rad * 0.40 + breathe * 0.4, net_tw_rad * 0.36 + up_tw_rad * 0.40, ln_rad * 0.36)
+    mats[:, 3] = _euler_xyz_to_mat_np(bow_rad * 0.34 + ch_arch_rad * 0.60 + breathe * 0.4, net_tw_rad * 0.34 + up_tw_rad * 0.60, ln_rad * 0.34)
 
     # Neck (4) vs Head (5) with independent Neck Crane/Retract & Neck Yaw!
     hy_rad = np.deg2rad(body_traj[:, 0])
@@ -1410,7 +1420,7 @@ def compile_omni_plan_to_144d_and_381d(
 
     pelv_tilt_rad = np.deg2rad(body_ext[:, 0])
     pelv_roll_rad = np.deg2rad(body_ext[:, 1]) + hip_sh_m * 0.6
-    pelv_yaw_rad = np.deg2rad(body_traj[:, 18]) + tw_rad * 0.15
+    pelv_yaw_rad = pelv_yaw_only_rad
     abd_l_rad = np.deg2rad(body_ext[:, 6])
     abd_r_rad = np.deg2rad(body_ext[:, 7])
     hrot_l_rad = np.deg2rad(body_ext[:, 8])
@@ -1463,15 +1473,25 @@ def compile_omni_plan_to_144d_and_381d(
         mats[:, base_idx + 1] = _euler_xyz_to_mat_np(z_t, sgn * th_c * 0.55 * pip_w, -sgn * th_c * 0.45 * pip_w)
         mats[:, base_idx + 2] = _euler_xyz_to_mat_np(z_t, sgn * th_c * 0.45 * dip_w, -sgn * th_c * 0.30 * dip_w)
 
-        # 4 Fingers (Index d=1, Middle d=2, Ring d=3, Little d=4)
+        # 4 Fingers (Index d=1, Middle d=2, Ring d=3, Little d=4) with 2D Proximal-to-Distal Traveling Wave (MCP->PIP->DIP)
+        wv_a = f_m[:, 3]
+        wv_spd = np.clip(f_m[:, 4], 0.75, 1.55)
+        hand_ph0 = 0.95 if is_left_h else 0.0
         for d in range(1, 5):
             j0 = base_idx + d * 3
             cd = f_c[:, d]
-            mcp_bend = -sgn * cd * mcp_w * 1.38
-            pip_bend = -sgn * cd * pip_w * 1.62
-            dip_bend = -sgn * cd * dip_w * 1.15
-            sp_uni = -sgn * sp_rad * splay_weights[d - 1] * (1.0 - 0.82 * cd)
-            sp_ind = -sgn * s4_r[:, d - 1] * (1.0 - 0.82 * cd)
+            if float(np.max(wv_a)) > 0.02:
+                ph_base = t_sec * 5.5 * wv_spd - (4.0 - float(d)) * 0.78 - hand_ph0
+                cd_mcp = np.where(wv_a > 0.02, np.clip(0.42 + wv_a * 0.42 * np.sin(ph_base), 0.04, 0.88), cd)
+                cd_pip = np.where(wv_a > 0.02, np.clip(0.44 + wv_a * 0.44 * np.sin(ph_base - 0.54), 0.04, 0.90), cd)
+                cd_dip = np.where(wv_a > 0.02, np.clip(0.40 + wv_a * 0.44 * np.sin(ph_base - 1.08), 0.04, 0.88), cd)
+            else:
+                cd_mcp = cd_pip = cd_dip = cd
+            mcp_bend = -sgn * cd_mcp * mcp_w * 1.38
+            pip_bend = -sgn * cd_pip * pip_w * 1.62
+            dip_bend = -sgn * cd_dip * dip_w * 1.15
+            sp_uni = -sgn * sp_rad * splay_weights[d - 1] * (1.0 - 0.82 * cd_mcp)
+            sp_ind = -sgn * s4_r[:, d - 1] * (1.0 - 0.82 * cd_mcp)
             sp_d = np.where(s4_act > 0.5, sp_ind, sp_uni)
             mats[:, j0 + 0] = _euler_xyz_to_mat_np(z_t, sp_d, mcp_bend)
             mats[:, j0 + 1] = _euler_xyz_to_mat_np(z_t, z_t, pip_bend)

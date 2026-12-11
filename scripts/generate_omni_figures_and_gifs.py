@@ -352,13 +352,13 @@ def main() -> None:
         return
 
     gif_jobs = [
-        (ARTIFACT_DIR / "hef_mornye_qwen35_27b.mp4", VID_DIR / "mornye_27b_workstation_4view.gif", 2.0, 6.0),
-        (ARTIFACT_DIR / "hef_mornye_qwen35_4b_slim.mp4", VID_DIR / "mornye_4b_rtx3050_4view.gif", 2.0, 6.0),
-        (ARTIFACT_DIR / "hef_mornye_gemma4_e2b.mp4", VID_DIR / "mornye_gemma4_e2b_4view.gif", 2.0, 6.0),
-        (ARTIFACT_DIR / "hef_mornye_flow_dit_8l.mp4", VID_DIR / "mornye_flowdit_8l_4view.gif", 1.0, 6.0),
+        (ARTIFACT_DIR / "hef_mornye_qwen35_27b.mp4", VID_DIR / "mornye_27b_workstation_4view.gif", 3.2, 7.5),
+        (ARTIFACT_DIR / "hef_mornye_qwen35_4b_slim.mp4", VID_DIR / "mornye_4b_rtx3050_4view.gif", 8.8, 7.5),
+        (ARTIFACT_DIR / "hef_mornye_gemma4_e2b.mp4", VID_DIR / "mornye_gemma4_e2b_4view.gif", 3.2, 7.5),
+        (ARTIFACT_DIR / "hef_mornye_flow_dit_8l.mp4", VID_DIR / "mornye_flowdit_8l_4view.gif", 0.8, 7.5),
     ]
     for src, dst, ss, dur in gif_jobs:
-        make_gif(src, dst, start_s=ss, dur_s=dur, fps=10, width=680)
+        make_gif(src, dst, start_s=ss, dur_s=dur, fps=12, width=680)
 
     img_copies = [
         (ARTIFACT_DIR / "hef_mornye_qwen35_27b_keyframe.jpg", VID_DIR / "keyframe_mornye_27b.jpg"),

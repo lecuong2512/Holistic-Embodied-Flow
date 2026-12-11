@@ -809,6 +809,15 @@ def validate_and_ground_omni_plan(
     if not want_left_arm and not want_right_arm and _contains_any(
         u_low,
         (
+            "lượn sóng ngón tay", "lượn sóng từng ngón", "lượn sóng bàn tay", "ngón tay lượn sóng",
+            "uốn lượn ngón tay", "múa ngón tay", "sóng ngón tay", "finger wave", "wave fingers", "ripple fingers",
+        ),
+    ):
+        want_left_arm = True
+        want_right_arm = True
+    if not want_left_arm and not want_right_arm and _contains_any(
+        u_low,
+        (
             "giơ tay", "đưa tay", "nâng tay", "hạ tay", "hạ xuống", "buông tay", "buông xuống", "thả xuống",
             "vẫy tay", "vẫy chào", "chữ v", "peace", "v-sign", "sang ngang", "ngang vai",
             "móc câu", "móng vuốt", "nắm tay", "nắm đấm", "xòe tay", "ngón cái", "like",
@@ -1143,13 +1152,23 @@ def validate_and_ground_omni_plan(
                 a.fingers.hook_split = -0.95  # MCP 90 deg while PIP + DIP stay straight!
                 a.fingers.splay_deg = 4.0
         tags.append("fingers_tabletop_mcp(hk=-0.95)")
-    elif _contains_any(u_low, ("lượn sóng từng ngón", "gợn sóng", "gõ nhịp từng ngón", "ngón tay lượn sóng")):
+    elif _contains_any(u_low, (
+        "lượn sóng từng ngón", "lượn sóng ngón tay", "lượn sóng bàn tay", "ngón tay lượn sóng",
+        "uốn lượn ngón tay", "múa ngón tay", "sóng ngón tay", "gợn sóng", "gõ nhịp từng ngón",
+        "finger wave", "wave fingers", "ripple fingers",
+    )):
         for b in active_beats:
             for a in _target_arms(b):
-                a.fingers.curls = (0.25, 0.35, 0.35, 0.35, 0.35)
-                a.fingers.wave_amp = 0.92
-                a.fingers.splay_deg = 14.0
-        tags.append("finger_wave")
+                if a.anchor in ("relaxed_side", "low_open_hip", "waist_center"):
+                    a.anchor = "forward_offer"
+                    a.pos_xyz = (0.20, 0.02, 0.34)
+                    a.elbow_deg = 32.0
+                    a.palm_dir = "fwd"
+                a.fingers.curls = (0.28, 0.42, 0.42, 0.42, 0.42)
+                a.fingers.wave_amp = 0.96
+                a.fingers.splay_deg = 16.0
+                a.fingers.speed = max(a.fingers.speed, 1.15)
+        tags.append("finger_wave_30joint")
     elif _contains_any(u_low, ("nắm chặt", "nắm đấm", "nắm bàn tay")) and not _contains_any(u_low, ("mở hai ngón", "ngón trỏ", "ngón cái")):
         for b in active_beats:
             for a in _target_arms(b):
@@ -1374,22 +1393,33 @@ def validate_and_ground_omni_plan(
             b.body.hip_shift_cm = 3.0
         tags.append("leg_abduct_R_28deg")
 
-    if _contains_any(u_low, ("nhấc chân trái", "đá chân trái", "co gối trái", "co cao gối trái", "nâng chân trái")):
+    if _contains_any(u_low, ("nhấc chân trái", "đá chân trái", "co gối trái", "co cao gối trái", "nâng chân trái", "giơ chân trái")):
         is_kick = "đá" in u_low
         for b in active_beats:
-            b.body.hip_swing_l_deg = 42.0 if is_kick else 34.0
-            b.body.knee_l_deg = 14.0 if is_kick else 62.0
-            b.body.foot_lift_l_cm = 18.0
-            b.body.hip_shift_cm = -2.8
+            b.body.hip_swing_l_deg = 42.0 if is_kick else 36.0
+            b.body.knee_l_deg = 14.0 if is_kick else 66.0
+            b.body.foot_lift_l_cm = 20.0
+            b.body.hip_shift_cm = -3.0
         tags.append("leg_kick_L" if is_kick else "knee_lift_L")
-    elif _contains_any(u_low, ("nhấc chân phải", "đá chân phải", "co gối phải", "co cao gối phải", "nâng chân phải")):
+    elif _contains_any(u_low, ("nhấc chân phải", "đá chân phải", "co gối phải", "co cao gối phải", "nâng chân phải", "giơ chân phải")):
         is_kick = "đá" in u_low
         for b in active_beats:
-            b.body.hip_swing_r_deg = 42.0 if is_kick else 34.0
-            b.body.knee_r_deg = 14.0 if is_kick else 62.0
-            b.body.foot_lift_r_cm = 18.0
-            b.body.hip_shift_cm = 2.8
+            b.body.hip_swing_r_deg = 42.0 if is_kick else 36.0
+            b.body.knee_r_deg = 14.0 if is_kick else 66.0
+            b.body.foot_lift_r_cm = 20.0
+            b.body.hip_shift_cm = 3.0
         tags.append("leg_kick_R" if is_kick else "knee_lift_R")
+    elif _contains_any(u_low, (
+        "nhấc chân", "nhấc cao chân", "nâng chân", "giơ chân", "co chân", "co cao gối", "co gối lên",
+        "đá chân", "lift leg", "raise leg", "lift your leg", "high knee", "raise knee",
+    )) and not _contains_any(u_low, ("hai chân", "2 chân", "kiễng", "nhón", "mũi chân", "ngón chân")):
+        is_kick = "đá" in u_low or "kick" in u_low
+        for b in active_beats:
+            b.body.hip_swing_l_deg = 42.0 if is_kick else 36.0
+            b.body.knee_l_deg = 14.0 if is_kick else 66.0
+            b.body.foot_lift_l_cm = 20.0
+            b.body.hip_shift_cm = -3.0
+        tags.append("leg_kick_L_default" if is_kick else "knee_lift_L_default")
 
     if _contains_any(u_low, ("xoay mũi chân ra ngoài", "mở hai mũi chân chữ v")):
         for b in active_beats:
@@ -1442,14 +1472,19 @@ def validate_and_ground_omni_plan(
         tags.append(f"planted_pelvis_yaw_{pyaw_v:+.0f}deg+torso_twist_{tw_v:+.0f}deg")
     elif hip_rot_m:
         h_dir = _extract_lr_direction(hip_rot_m.group(0), default="left")
-        pyaw_v = 0.0 if h_dir == "center" else (28.0 if h_dir == "left" else -28.0)
-        sh_v = 0.0 if h_dir == "center" else (2.6 if h_dir == "left" else -2.6)
+        pyaw_v = 0.0 if h_dir == "center" else (30.0 if h_dir == "left" else -30.0)
+        sh_v = 0.0 if h_dir == "center" else (3.8 if h_dir == "left" else -3.8)
+        proll_v = 0.0 if h_dir == "center" else (6.0 if h_dir == "left" else -6.0)
         for b in active_beats:
             b.body.pelvis_yaw_deg = pyaw_v
-            b.body.step_dyaw_deg = 0.0  # Planted feet!
+            b.body.pelvis_roll_deg = proll_v
+            b.body.torso_twist = 0.0        # Isolate hip rotation: keep upper chest & shoulders facing 0 deg forward!
+            b.body.upper_twist_deg = 0.0
+            b.body.head_yaw = 0.0
+            b.body.step_dyaw_deg = 0.0      # Planted feet!
             b.body.hip_shift_cm = sh_v
             b.body.leg_speed = max(b.body.leg_speed, 1.12 * global_speed_mul)
-        tags.append(f"planted_pelvis_yaw_{pyaw_v:+.0f}deg")
+        tags.append(f"isolated_planted_pelvis_yaw_{pyaw_v:+.0f}deg")
     elif whole_body_rot_m:
         wb_dir = _extract_lr_direction(whole_body_rot_m.group(0), default="left")
         dyaw_v = 0.0 if wb_dir == "center" else (34.0 if wb_dir == "left" else -34.0)
@@ -1781,17 +1816,53 @@ def compile_omni_plan_to_vrm_stream(
     step_dz_m = sem_cond[:, 139] * 0.50
     root_yaw_rad = np.deg2rad(sem_cond[:, 140] * 60.0)
     pelvis_yaw_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 142] * 42.0)).astype(np.float32), sigma=2.0)
+    torso_bow_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 121] * 45.0)).astype(np.float32), sigma=2.0)
     torso_twist_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 122] * 45.0)).astype(np.float32), sigma=2.0)
+    torso_lean_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 123] * 28.0)).astype(np.float32), sigma=2.0)
+    chest_arch_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 126] * 26.0)).astype(np.float32), sigma=2.0)
+    upper_twist_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 127] * 30.0)).astype(np.float32), sigma=2.0)
+    head_yaw_cmd_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 116] * 60.0)).astype(np.float32), sigma=2.0)
+    head_pitch_cmd_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 117] * 45.0)).astype(np.float32), sigma=2.0)
+    head_roll_cmd_rad = _gauss_smooth_time((np.deg2rad(sem_cond[:, 118] * 30.0)).astype(np.float32), sigma=2.0)
+
+    # Smooth per-frame planted-foot contact mask [0..1] for Exact World-Space Foot-Lock IK in Three.js
+    # (1.0 when foot stays grounded with 0 mm slide; ramps smoothly to 0.0 when lifting knee/foot or stepping!)
+    knee_l_deg_arr = sem_cond[:, 132] * 90.0
+    knee_r_deg_arr = sem_cond[:, 133] * 90.0
+    fl_l_cm_arr = sem_cond[:, 136] * 25.0
+    fl_r_cm_arr = sem_cond[:, 137] * 25.0
+    hip_abd_l_arr = sem_cond[:, 105] * 45.0
+    hip_abd_r_arr = sem_cond[:, 106] * 45.0
+    hip_sw_l_arr = sem_cond[:, 109] * 70.0
+    hip_sw_r_arr = sem_cond[:, 110] * 70.0
+    stepping_mask = (np.abs(step_dx_m) > 0.02) | (np.abs(step_dz_m) > 0.02) | (np.abs(root_yaw_rad) > 0.02)
+    l_air = stepping_mask | (fl_l_cm_arr > 0.8) | (knee_l_deg_arr > 5.0) | (np.abs(hip_sw_l_arr) > 3.0) | (np.abs(hip_abd_l_arr) > 3.0)
+    r_air = stepping_mask | (fl_r_cm_arr > 0.8) | (knee_r_deg_arr > 5.0) | (np.abs(hip_sw_r_arr) > 3.0) | (np.abs(hip_abd_r_arr) > 3.0)
+    foot_plant_l = _gauss_smooth_time((~l_air).astype(np.float32), sigma=1.6)
+    foot_plant_r = _gauss_smooth_time((~r_air).astype(np.float32), sigma=1.6)
+    # Keep 100% locked where continuously planted, and 0% when clearly airborne!
+    foot_plant_l = np.where(~l_air & (foot_plant_l > 0.96), 1.0, np.where(l_air & (foot_plant_l < 0.04), 0.0, foot_plant_l)).astype(np.float32)
+    foot_plant_r = np.where(~r_air & (foot_plant_r > 0.96), 1.0, np.where(r_air & (foot_plant_r < 0.04), 0.0, foot_plant_r)).astype(np.float32)
+
+    # Preserve full analytical 3-DOF open-chain leg lift amplitude on airborne legs (avoid 22% neural damping on F12!)
+    ref_mats_leg = rot6d_to_matrix_torch(torch.from_numpy(ref_hol[:, :312]).reshape(T, 52, 6)).numpy()
+    for f in range(T):
+        if foot_plant_l[f] < 0.5:
+            local_mats[f, 14:18] = ref_mats_leg[f, 14:18]
+        if foot_plant_r[f] < 0.5:
+            local_mats[f, 18:22] = ref_mats_leg[f, 18:22]
 
     root_x = _gauss_smooth_time((hip_shift_m + step_dx_m).astype(np.float32), sigma=2.4)
     root_y = _gauss_smooth_time((-squat_drop_m + tiptoe_lift_m).astype(np.float32), sigma=2.4)
     root_z = _gauss_smooth_time(step_dz_m.astype(np.float32), sigma=2.4)
     root_yaw_rad = _gauss_smooth_time(root_yaw_rad.astype(np.float32), sigma=2.4)
 
-    # Closed-Chain Planted-Foot Pelvis Rotation & 2-Bone Leg IK:
-    # When rotating hips (`pelvis_yaw_rad != 0`) or twisting torso while standing (`step_dx/dz/dyaw == 0`, `foot_lift == 0`),
-    # rotate Pelvis (0) around +Y while solving closed-chain counter-rotation on Left/Right Thighs (14, 18), Calves (15, 19),
-    # and Feet (16, 20) so BOTH FEET STAY 100% PLANTED AT 0° FORWARD ON THE FLOOR!
+    # Exact Pelvis-to-Spine World-Yaw Decoupling + Closed-Chain Planted-Foot Pelvis Rotation:
+    # 1. Rotates Pelvis (0) around +Y (`pelvis_yaw_rad`) while subtracting `pelvis_yaw_rad` from Spine/Chest/UpperChest (1..3)
+    #    so isolated hip rotation (torso_twist=0) NEVER rotates the upper body/shoulders/head!
+    # 2. On combined hip+torso turns (F8), keeps upper-body world yaw = torso_twist + upper_twist (no double-counting) and
+    #    prevents head from swinging blindly sideways when face-forward is intended.
+    # 3. Solves closed-chain counter-rotation on Left/Right Thighs (14, 18), Calves (15, 19), and Feet (16, 20).
     if float(np.max(np.abs(pelvis_yaw_rad))) > 1e-3 or float(np.max(np.abs(hip_shift_m))) > 1e-3:
         l_th_L = float(np.linalg.norm(offs[15]))
         l_ca_L = float(np.linalg.norm(offs[16]))
@@ -1800,23 +1871,41 @@ def compile_omni_plan_to_vrm_stream(
         ank_L0 = (offs[0] + offs[14] + offs[15] + offs[16]).astype(np.float32)
         ank_R0 = (offs[0] + offs[18] + offs[19] + offs[20]).astype(np.float32)
         z_fwd = np.array([0.0, 0.0, 1.0], dtype=np.float32)
-        fl_l_cm = sem_cond[:, 136] * 25.0
-        fl_r_cm = sem_cond[:, 137] * 25.0
 
         for f in range(T):
             if abs(float(step_dx_m[f])) > 0.02 or abs(float(step_dz_m[f])) > 0.02 or abs(float(root_yaw_rad[f])) > 0.02:
                 continue
-            if float(fl_l_cm[f]) > 0.5 or float(fl_r_cm[f]) > 0.5:
+            if float(fl_l_cm_arr[f]) > 0.5 or float(fl_r_cm_arr[f]) > 0.5:
                 continue
-            # Do not overwrite open-chain leg abduction / kick / hip-turnout maneuvers!
             if float(np.max(np.abs(sem_cond[f, 105:111]))) > 0.04:
                 continue
             if abs(float(pelvis_yaw_rad[f])) <= 1e-3:
                 continue
-            py_f = float(pelvis_yaw_rad[f]) + float(torso_twist_rad[f]) * 0.12
-            pr_f = float(hip_shift_m[f]) * 0.45
+            py_f = float(pelvis_yaw_rad[f])
+            pr_f = float(hip_shift_m[f]) * 0.55
             r_pelv = R_scipy.from_euler("xyz", [0.0, py_f, pr_f]).as_matrix().astype(np.float32)
             local_mats[f, 0] = r_pelv
+
+            # Enforce exact Spine (1, 2, 3) world-yaw decoupling even after 22% neural FlowDiT blending
+            net_tw_f = float(torso_twist_rad[f]) - py_f
+            up_tw_f = float(upper_twist_rad[f])
+            bow_f = float(torso_bow_rad[f])
+            ln_f = float(-torso_lean_rad[f])
+            ch_arch_f = float(-chest_arch_rad[f])
+            br_f = 0.018 * math.sin(float(t_sec[f]) * 1.6)
+            local_mats[f, 1] = R_scipy.from_euler("xyz", [bow_f * 0.30 - ch_arch_f * 0.15 + br_f * 0.3, net_tw_f * 0.30, ln_f * 0.30 - pr_f * 0.45]).as_matrix().astype(np.float32)
+            local_mats[f, 2] = R_scipy.from_euler("xyz", [bow_f * 0.36 + ch_arch_f * 0.40 + br_f * 0.4, net_tw_f * 0.36 + up_tw_f * 0.40, ln_f * 0.36 - pr_f * 0.35]).as_matrix().astype(np.float32)
+            local_mats[f, 3] = R_scipy.from_euler("xyz", [bow_f * 0.34 + ch_arch_f * 0.60 + br_f * 0.4, net_tw_f * 0.34 + up_tw_f * 0.60, ln_f * 0.34 - pr_f * 0.20]).as_matrix().astype(np.float32)
+
+            # Forward-gaze stabilization on combined hip+torso turns when raw head yaw did not counter-rotate
+            chest_wy_f = float(torso_twist_rad[f]) + up_tw_f
+            hy_f = float(head_yaw_cmd_rad[f])
+            if abs(chest_wy_f) > math.radians(12.0) and abs(py_f) > math.radians(8.0) and (hy_f * chest_wy_f >= 0.0):
+                hy_eff = float(np.clip(-0.92 * chest_wy_f, -math.radians(58.0), math.radians(58.0)))
+                hp_f = float(head_pitch_cmd_rad[f])
+                hr_f = float(-head_roll_cmd_rad[f])
+                local_mats[f, 4] = R_scipy.from_euler("xyz", [hp_f * 0.35, hy_eff * 0.35, hr_f * 0.35]).as_matrix().astype(np.float32)
+                local_mats[f, 5] = R_scipy.from_euler("xyz", [hp_f * 0.65, hy_eff * 0.65, hr_f * 0.65]).as_matrix().astype(np.float32)
 
             # Ensure pelvis height allows both planted ankles to stay strictly within 99.6% leg reach (zero knee hyperextension)
             for idx_th, l_th, l_ca, ank0, tt_r in (
@@ -1870,7 +1959,8 @@ def compile_omni_plan_to_vrm_stream(
                 local_mats[f, idx_ft] = w_ca.T @ w_ft
 
     # Calibrated VRM 1.0 30-Joint Finger Phalanges (Left 22..36, Right 37..51)
-    # Supports per-digit curls + `hook_split` (MCP vs PIP+DIP) + `splay_deg` + automatic crisp V-sign splay + `thumb_opp`!
+    # Supports per-digit curls + `hook_split` + `splay_deg` + V-splay + `thumb_opp`
+    # + Virtuoso 2D Proximal-to-Distal Traveling Wave (`MCP -> PIP -> DIP`, inter-digit cascade, fan breathing)!
     thumb_ry_w = (0.52, 0.64, 0.44)
     thumb_rz_w = (-0.28, -0.24, -0.18)
     finger_rz_max = (1.48, 1.68, 1.15)
@@ -1878,9 +1968,13 @@ def compile_omni_plan_to_vrm_stream(
     v_offs = (-0.29, 0.27, 0.0, 0.0)
     z_arr = np.zeros(T, dtype=np.float32)
 
-    for is_left_h, b_off, s_off, s4_rad_h, s4_act_h in (
-        (True, 22, 24, lf_s4_rad_arr, lf_s4_act_arr),
-        (False, 37, 44, rf_s4_rad_arr, rf_s4_act_arr),
+    l_wv_amp_sm = _gauss_smooth_time(sem_cond[:, 40].astype(np.float32), sigma=2.2)
+    r_wv_amp_sm = _gauss_smooth_time(sem_cond[:, 60].astype(np.float32), sigma=2.2)
+    finger_wave_active = np.clip(np.maximum(l_wv_amp_sm, r_wv_amp_sm), 0.0, 1.0)
+
+    for is_left_h, b_off, s_off, s4_rad_h, s4_act_h, wv_amp_h in (
+        (True, 22, 24, lf_s4_rad_arr, lf_s4_act_arr, l_wv_amp_sm),
+        (False, 37, 44, rf_s4_rad_arr, rf_s4_act_arr, r_wv_amp_sm),
     ):
         sgn = 1.0 if is_left_h else -1.0
         mcp_curls = sem_cond[:, s_off : s_off + 5]       # [T, 5] already scaled by mcp_scale!
@@ -1888,8 +1982,11 @@ def compile_omni_plan_to_vrm_stream(
         sp_rad = sem_cond[:, s_off + 10]                 # [T] radians
         dp_split = sem_cond[:, s_off + 14]               # [T] independent DIP vs PIP split (-1..+1)
         opp = sem_cond[:, s_off + 15]                    # [T] 0..1
+        fg_spd_h = np.clip(sem_cond[:, s_off + 17] * 3.0, 0.75, 1.55)
         pip_only_w = np.clip(1.0 - np.maximum(0.0, dp_split), 0.0, 1.0)
         dip_only_w = np.clip(1.0 + np.minimum(0.0, dp_split), 0.0, 1.0)
+        has_wave = float(np.max(wv_amp_h)) > 0.02
+        hand_ph0 = 0.95 if is_left_h else 0.0
 
         # Detect V-sign pattern (Index & Middle extended < 0.28, Ring & Little curled > 0.72)
         raw_c_idx = np.maximum(mcp_curls[:, 1], pip_curls[:, 1])
@@ -1900,24 +1997,41 @@ def compile_omni_plan_to_vrm_stream(
             (np.minimum(raw_c_rng, raw_c_lit) - 0.65) * 4.0, 0.0, 1.0
         )
 
-        # Thumb (ph = 0, 1, 2)
+        # Thumb (ph = 0, 1, 2) with proximal-to-distal wave ripple when wave_amp > 0
         c_th_m = np.maximum(mcp_curls[:, 0], pip_curls[:, 0])
         th_eff = np.clip(0.55 * c_th_m + 0.45 * opp, 0.0, 1.0)
         for ph in range(3):
             c_ph = mcp_curls[:, 0] if ph == 0 else (pip_curls[:, 0] * (pip_only_w if ph == 1 else dip_only_w))
+            if has_wave:
+                ph_th = t_sec * 5.5 * fg_spd_h - 4.0 * 0.78 - hand_ph0 - ph * 0.48
+                w_th_c = np.clip(0.32 + 0.30 * np.sin(ph_th), 0.04, 0.74)
+                c_ph = (1.0 - wv_amp_h) * c_ph + wv_amp_h * w_th_c
             ry = sgn * (th_eff * thumb_ry_w[ph])
             rz = sgn * (c_ph * thumb_rz_w[ph])
             local_mats[:, b_off + ph] = R_scipy.from_euler("xyz", np.stack([z_arr, ry, rz], axis=-1)).as_matrix()
 
-        # 4 Fingers (Index..Little)
+        # 4 Fingers (Index..Little) with 2D Proximal-to-Distal Traveling Wave (`MCP -> PIP -> DIP`) & Dynamic Fan Splay
         for fi_4 in range(4):
             d_i = fi_4 + 1
             jb = b_off + d_i * 3
             c_mcp = mcp_curls[:, d_i]
             c_pip = pip_curls[:, d_i] * pip_only_w
             c_dip = pip_curls[:, d_i] * dip_only_w
+            if has_wave:
+                # Little (d=4) -> Ring (3) -> Middle (2) -> Index (1), MCP leads PIP by +0.54 rad, PIP leads DIP by +0.54 rad
+                ph_d = t_sec * 5.5 * fg_spd_h - (4.0 - float(d_i)) * 0.78 - hand_ph0
+                w_mcp = np.clip(0.42 + 0.42 * np.sin(ph_d), 0.03, 0.86)
+                w_pip = np.clip(0.45 + 0.44 * np.sin(ph_d - 0.54), 0.03, 0.89)
+                w_dip = np.clip(0.40 + 0.44 * np.sin(ph_d - 1.08), 0.03, 0.86)
+                c_mcp = (1.0 - wv_amp_h) * c_mcp + wv_amp_h * w_mcp
+                c_pip = (1.0 - wv_amp_h) * c_pip + wv_amp_h * w_pip
+                c_dip = (1.0 - wv_amp_h) * c_dip + wv_amp_h * w_dip
             c_any = np.maximum(c_mcp, np.maximum(c_pip, c_dip))
             sp_fan = (sp_rad / 0.56) * fan_offs[fi_4] * (1.0 - 0.85 * c_any)
+            if has_wave:
+                # Dynamic blooming fan splay at each finger's extension crest!
+                sp_bloom = fan_offs[fi_4] * 1.15 * np.clip(1.0 - c_mcp * 1.15, 0.0, 1.0)
+                sp_fan = (1.0 - wv_amp_h) * sp_fan + wv_amp_h * sp_bloom
             sp_base = np.where(s4_act_h > 0.5, s4_rad_h[:, fi_4] * (1.0 - 0.75 * c_any), sp_fan)
             sp_v = v_gate * v_offs[fi_4]
             sp_tot = sgn * ((1.0 - v_gate) * sp_base + sp_v)
@@ -2009,11 +2123,26 @@ def compile_omni_plan_to_vrm_stream(
         r_u_s, r_f_s = _solve_2bone_ik_with_swivel(r_sh_all[f], r_wr_all[f], l1_len, l2_len, "R", float(r_el_deg_sm[f]), w_chest_all[f])
         local_mats[f, 7], local_mats[f, 8], local_mats[f, 9] = _solve_vrm_swing_twist_arm_local("L", w_clav_l_all[f], l_u_s, l_f_s, l_pn_all[f])
         local_mats[f, 11], local_mats[f, 12], local_mats[f, 13] = _solve_vrm_swing_twist_arm_local("R", w_clav_r_all[f], r_u_s, r_f_s, r_pn_all[f])
-        if abs(float(l_wflex_rad[f])) > 1e-3 or abs(float(l_wdev_rad[f])) > 1e-3:
-            r_wl_ext = R_scipy.from_euler("xyz", [0.0, float(l_wdev_rad[f]), -float(l_wflex_rad[f])]).as_matrix().astype(np.float32)
+        l_wf_tot = float(l_wflex_rad[f])
+        l_wd_tot = float(l_wdev_rad[f])
+        if float(l_wv_amp_sm[f]) > 0.05:
+            l_wspd = float(np.clip(sem_cond[f, 41] * 3.0, 0.75, 1.55))
+            l_wph = float(t_sec[f]) * 5.5 * l_wspd - 0.95 + 0.55
+            l_wf_tot += float(l_wv_amp_sm[f]) * math.radians(11.0) * math.sin(l_wph)
+            l_wd_tot += float(l_wv_amp_sm[f]) * math.radians(5.5) * math.cos(l_wph)
+        if abs(l_wf_tot) > 1e-3 or abs(l_wd_tot) > 1e-3:
+            r_wl_ext = R_scipy.from_euler("xyz", [0.0, l_wd_tot, -l_wf_tot]).as_matrix().astype(np.float32)
             local_mats[f, 9] = local_mats[f, 9] @ r_wl_ext
-        if abs(float(r_wflex_rad[f])) > 1e-3 or abs(float(r_wdev_rad[f])) > 1e-3:
-            r_wr_ext = R_scipy.from_euler("xyz", [0.0, -float(r_wdev_rad[f]), float(r_wflex_rad[f])]).as_matrix().astype(np.float32)
+
+        r_wf_tot = float(r_wflex_rad[f])
+        r_wd_tot = float(r_wdev_rad[f])
+        if float(r_wv_amp_sm[f]) > 0.05:
+            r_wspd = float(np.clip(sem_cond[f, 61] * 3.0, 0.75, 1.55))
+            r_wph = float(t_sec[f]) * 5.5 * r_wspd + 0.55
+            r_wf_tot += float(r_wv_amp_sm[f]) * math.radians(11.0) * math.sin(r_wph)
+            r_wd_tot += float(r_wv_amp_sm[f]) * math.radians(5.5) * math.cos(r_wph)
+        if abs(r_wf_tot) > 1e-3 or abs(r_wd_tot) > 1e-3:
+            r_wr_ext = R_scipy.from_euler("xyz", [0.0, -r_wd_tot, r_wf_tot]).as_matrix().astype(np.float32)
             local_mats[f, 13] = local_mats[f, 13] @ r_wr_ext
 
     # Pass 3: Post-IK C2 Orthonormal Rot6D Smoothing on the 22 Major Body/Head/Arm/Leg Bones
@@ -2104,6 +2233,11 @@ def compile_omni_plan_to_vrm_stream(
         "root_shift_y_m": np.round(root_y, 4).tolist(),
         "root_shift_z_m": np.round(root_z, 4).tolist(),
         "root_yaw_rad": np.round(root_yaw_rad, 4).tolist(),
+        "foot_plant_l": np.round(foot_plant_l, 4).tolist(),
+        "foot_plant_r": np.round(foot_plant_r, 4).tolist(),
+        "tiptoe_l_rad": np.round(tiptoe_l_rad, 4).tolist(),
+        "tiptoe_r_rad": np.round(tiptoe_r_rad, 4).tolist(),
+        "finger_wave_active": np.round(finger_wave_active, 4).tolist(),
         "face_52": np.round(face_52, 4).tolist(),
         "face_bones_9": np.round(face_9, 4).tolist(),
         "min_hand_dist_cm": min_hand_cm_arr,
@@ -2288,6 +2422,54 @@ OMNI_MICRO_ORGAN_PRESETS: list[dict[str, str]] = [
                                 speed=1.30,
                             ),
                         ),
+                    ),
+                ],
+            )
+        ),
+    },
+    {
+        "id": "omni_05_peak_finger_wave_hip_knee",
+        "label": "M5: Peak 30-Khớp Lượn sóng ngón tay + Xoay hông độc lập + Co cao gối",
+        "user_text": "Đưa hai bàn tay ra trước ngực lượn sóng từng đốt ngón tay mềm mại, sau đó xoay hông độc lập sang trái giữ nguyên thân trên và hai chân bám sàn, rồi nhấc cao đầu gối chân trái lên",
+        "reply_text": "Mình thực hiện chuỗi lượn sóng 30 khớp ngón tay mềm mại, xoay hông giữ chân bám sàn tuyệt đối và nâng cao đầu gối 3 bậc tự do đây!",
+        "dsl": serialize_omni_dsl(
+            OmniTurnPlan(
+                mood="cheerful_joy",
+                energy=0.72,
+                posture="stand",
+                beats=[
+                    OmniBeat(
+                        dur_sec=2.60,
+                        intent="speech_present_guide",
+                        clause="Lượn sóng mềm mại 30 khớp ngón tay MCP->PIP->DIP",
+                        ocular=OcularMicroSpec(l_yaw_deg=0.0, l_pitch_deg=-3.5, r_yaw_deg=0.0, r_pitch_deg=-3.5, pupil_dilate=0.52, focus=0.72, speed=1.30),
+                        eyelid=EyelidMicroSpec(lid_l=0.0, lid_r=0.0, mode="open", blink_hz=0.30, sole_phase=0.0, speed=1.20),
+                        face=FaceMicroSpec(preset="gentle_smile", smile_l=0.66, smile_r=0.66, cheek_sl=0.42, cheek_sr=0.42, speech_active=True, speed=1.15),
+                        body=HeadTorsoLegMicroSpec(head_yaw=0.0, head_pitch=4.0, head_roll=-3.0, torso_twist=0.0, pelvis_yaw_deg=0.0),
+                        left_arm=ArmMicroSpec(anchor="forward_offer", pos_xyz=(0.10, 0.04, 0.36), elbow_deg=32.0, palm_dir="fwd", speed=1.10, hold_ratio=0.80, fingers=FingerMicroSpec(curls=(0.28, 0.42, 0.42, 0.42, 0.42), wave_amp=0.96, splay_deg=16.0, speed=1.15)),
+                        right_arm=ArmMicroSpec(anchor="forward_offer", pos_xyz=(0.10, 0.04, 0.36), elbow_deg=32.0, palm_dir="fwd", speed=1.10, hold_ratio=0.80, fingers=FingerMicroSpec(curls=(0.28, 0.42, 0.42, 0.42, 0.42), wave_amp=0.96, splay_deg=16.0, speed=1.15)),
+                    ),
+                    OmniBeat(
+                        dur_sec=2.20,
+                        intent="speech_confident_proud",
+                        clause="Xoay hông độc lập giữ thân trên và hai chân bám sàn",
+                        ocular=OcularMicroSpec(l_yaw_deg=0.0, l_pitch_deg=0.0, r_yaw_deg=0.0, r_pitch_deg=0.0, pupil_dilate=0.46, focus=0.70, speed=1.25),
+                        eyelid=EyelidMicroSpec(lid_l=0.0, lid_r=0.0, mode="open", blink_hz=0.28, sole_phase=0.0, speed=1.15),
+                        face=FaceMicroSpec(preset="gentle_smile", smile_l=0.58, smile_r=0.58, speech_active=True, speed=1.10),
+                        body=HeadTorsoLegMicroSpec(head_yaw=0.0, torso_twist=0.0, pelvis_yaw_deg=30.0, pelvis_roll_deg=6.0, hip_shift_cm=3.8, leg_speed=1.10),
+                        left_arm=ArmMicroSpec(anchor="hip_akimbo", pos_xyz=(0.20, -0.22, 0.05), elbow_deg=52.0, palm_dir="in", speed=1.15),
+                        right_arm=ArmMicroSpec(anchor="hip_akimbo", pos_xyz=(0.20, -0.22, 0.05), elbow_deg=52.0, palm_dir="in", speed=1.15),
+                    ),
+                    OmniBeat(
+                        dur_sec=2.20,
+                        intent="speech_cheerful_happy",
+                        clause="Nhấc cao đầu gối chân trái 3-DOF giữ chân phải trụ vững",
+                        ocular=OcularMicroSpec(l_yaw_deg=0.0, l_pitch_deg=1.0, r_yaw_deg=0.0, r_pitch_deg=1.0, pupil_dilate=0.48, focus=0.68, speed=1.20),
+                        eyelid=EyelidMicroSpec(lid_l=0.0, lid_r=0.0, mode="open", blink_hz=0.28, sole_phase=0.0, speed=1.15),
+                        face=FaceMicroSpec(preset="gentle_smile", smile_l=0.62, smile_r=0.62, speech_active=True, speed=1.10),
+                        body=HeadTorsoLegMicroSpec(head_yaw=0.0, torso_twist=0.0, pelvis_yaw_deg=0.0, hip_shift_cm=-3.2, hip_swing_l_deg=38.0, knee_l_deg=68.0, foot_lift_l_cm=20.0, leg_speed=1.20),
+                        left_arm=ArmMicroSpec(anchor="relaxed_side", pos_xyz=(0.06, -0.44, 0.04), elbow_deg=12.0, palm_dir="in", speed=1.15),
+                        right_arm=ArmMicroSpec(anchor="relaxed_side", pos_xyz=(0.06, -0.44, 0.04), elbow_deg=12.0, palm_dir="in", speed=1.15),
                     ),
                 ],
             )
