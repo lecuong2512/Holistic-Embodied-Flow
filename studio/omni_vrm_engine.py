@@ -1577,10 +1577,15 @@ def compile_omni_plan_to_vrm_stream(
         b_post.right_arm.wave_osc *= 0.25
         beats_all.append(b_post)
     else:
-        b_post = OmniBeat(dur_sec=1.10, intent="listening_idle_calm", clause="[settle]")
+        b_post = OmniBeat(dur_sec=1.40, intent="listening_idle_calm", clause="[settle]")
         b_post.face.speech_active = False
         b_post.face.jaw_open = 0.0
         b_post.ocular.pupil_dilate = 0.40
+        b_post.body.leg_speed = 1.05
+        b_post.body.torso_speed = 1.00
+        b_post.body.head_speed = 1.00
+        b_post.left_arm.speed = 1.00
+        b_post.right_arm.speed = 1.00
         beats_all.append(b_post)
 
     wrapped_plan = OmniTurnPlan(mood=plan.mood, energy=plan.energy, posture=plan.posture, beats=beats_all)
@@ -1617,10 +1622,15 @@ def compile_omni_plan_to_vrm_stream(
             extra_bd += f" | HÔNG_CHÂN_TRỤ({b.body.pelvis_yaw_deg:+.0f}°)/THÂN({b.body.torso_twist:+.0f}°)"
         elif abs(b.body.step_dyaw_deg) >= 3.0:
             extra_bd += f" | XOAY_TOÀN_THÂN({b.body.step_dyaw_deg:+.0f}°)"
-        lbl = (
-            f"B{bi+1}:{b.intent} | EYE({b.ocular.l_yaw_deg:.0f}°,{b.ocular.r_yaw_deg:.0f}° p:{b.ocular.pupil_dilate:.2f}@{b.ocular.speed:.1f}x)"
-            f"{extra_bd} | LA({b.left_arm.anchor}@{b.left_arm.speed:.1f}x) RA({b.right_arm.anchor}@{b.right_arm.speed:.1f}x)"
-        )
+        if b.clause == "[listen]":
+            lbl = "NEUTRAL START · Tư thế đứng mặc định (relaxed_side · 0°)"
+        elif b.clause == "[settle]":
+            lbl = "SETTLE · Trở về tư thế đứng mặc định (relaxed_side)"
+        else:
+            lbl = (
+                f"B{bi+1}:{b.intent} | EYE({b.ocular.l_yaw_deg:.0f}°,{b.ocular.r_yaw_deg:.0f}° p:{b.ocular.pupil_dilate:.2f}@{b.ocular.speed:.1f}x)"
+                f"{extra_bd} | LA({b.left_arm.anchor}@{b.left_arm.speed:.1f}x) RA({b.right_arm.anchor}@{b.right_arm.speed:.1f}x)"
+            )
         for fi in range(s0, s1):
             beat_labels[fi] = lbl
 
@@ -1721,6 +1731,11 @@ def compile_omni_plan_to_vrm_stream(
 
     # Re-orthogonalize 52-bone local matrices `[T, 52, 3, 3]`
     local_mats = rot6d_to_matrix_torch(torch.from_numpy(blend_r6).reshape(T, 52, 6)).numpy()
+    if listen_prefix_sec > 0.15 and T > 14:
+        # Ensure frame 0..pin_pre has exact upright torso/pelvis before Pass-1 arm IK so neutral relaxed_side has 0.0 cm FlowDiT tilt!
+        _pin_pre = min(T - 8, max(2, int(round(listen_prefix_sec * fps * 0.55))))
+        local_mats[:_pin_pre, :6] = np.eye(3, dtype=np.float32)
+        local_mats[:_pin_pre, 14:22] = np.eye(3, dtype=np.float32)
 
     # Upgrade Arms (6..13) with Zero-Shoulder-Fold VRM Swing-Twist + 4-Segment Hand Anti-Collision,
     # and upgrade 30 Finger Phalanges (22..51) with VRM 1.0 calibrated curl + hook_split + V-splay + thumb opposition!
@@ -1790,8 +1805,8 @@ def compile_omni_plan_to_vrm_stream(
             continue
         u_w = np.linspace(0.0, 1.0, s1_w - s0_w, dtype=np.float32)
         b_dur_w = max(0.35, (s1_w - s0_w) / float(fps))
-        wl_w = _min_jerk_profile(u_w, b_wf.left_arm.speed, b_wf.left_arm.hold_ratio, beat_dur_sec=b_dur_w, base_sec=0.50)
-        wr_w = _min_jerk_profile(u_w, b_wf.right_arm.speed, b_wf.right_arm.hold_ratio, beat_dur_sec=b_dur_w, base_sec=0.50)
+        wl_w = _min_jerk_profile(u_w, b_wf.left_arm.speed, b_wf.left_arm.hold_ratio, beat_dur_sec=b_dur_w, base_sec=0.92)
+        wr_w = _min_jerk_profile(u_w, b_wf.right_arm.speed, b_wf.right_arm.hold_ratio, beat_dur_sec=b_dur_w, base_sec=0.92)
         l_wflex_deg_arr[s0_w:s1_w] = (1.0 - wl_w) * prev_lwf + wl_w * float(b_wf.left_arm.wrist_flex_deg)
         r_wflex_deg_arr[s0_w:s1_w] = (1.0 - wr_w) * prev_rwf + wr_w * float(b_wf.right_arm.wrist_flex_deg)
         prev_lwf, prev_rwf = float(l_wflex_deg_arr[s1_w - 1]), float(r_wflex_deg_arr[s1_w - 1])
@@ -2003,7 +2018,7 @@ def compile_omni_plan_to_vrm_stream(
         for ph in range(3):
             c_ph = mcp_curls[:, 0] if ph == 0 else (pip_curls[:, 0] * (pip_only_w if ph == 1 else dip_only_w))
             if has_wave:
-                ph_th = t_sec * 5.5 * fg_spd_h - 4.0 * 0.78 - hand_ph0 - ph * 0.48
+                ph_th = t_sec * 4.1 * fg_spd_h - 4.0 * 0.78 - hand_ph0 - ph * 0.48
                 w_th_c = np.clip(0.32 + 0.30 * np.sin(ph_th), 0.04, 0.74)
                 c_ph = (1.0 - wv_amp_h) * c_ph + wv_amp_h * w_th_c
             ry = sgn * (th_eff * thumb_ry_w[ph])
@@ -2019,7 +2034,7 @@ def compile_omni_plan_to_vrm_stream(
             c_dip = pip_curls[:, d_i] * dip_only_w
             if has_wave:
                 # Little (d=4) -> Ring (3) -> Middle (2) -> Index (1), MCP leads PIP by +0.54 rad, PIP leads DIP by +0.54 rad
-                ph_d = t_sec * 5.5 * fg_spd_h - (4.0 - float(d_i)) * 0.78 - hand_ph0
+                ph_d = t_sec * 4.1 * fg_spd_h - (4.0 - float(d_i)) * 0.78 - hand_ph0
                 w_mcp = np.clip(0.42 + 0.42 * np.sin(ph_d), 0.03, 0.86)
                 w_pip = np.clip(0.45 + 0.44 * np.sin(ph_d - 0.54), 0.03, 0.89)
                 w_dip = np.clip(0.40 + 0.44 * np.sin(ph_d - 1.08), 0.03, 0.86)
@@ -2127,7 +2142,7 @@ def compile_omni_plan_to_vrm_stream(
         l_wd_tot = float(l_wdev_rad[f])
         if float(l_wv_amp_sm[f]) > 0.05:
             l_wspd = float(np.clip(sem_cond[f, 41] * 3.0, 0.75, 1.55))
-            l_wph = float(t_sec[f]) * 5.5 * l_wspd - 0.95 + 0.55
+            l_wph = float(t_sec[f]) * 4.1 * l_wspd - 0.95 + 0.55
             l_wf_tot += float(l_wv_amp_sm[f]) * math.radians(11.0) * math.sin(l_wph)
             l_wd_tot += float(l_wv_amp_sm[f]) * math.radians(5.5) * math.cos(l_wph)
         if abs(l_wf_tot) > 1e-3 or abs(l_wd_tot) > 1e-3:
@@ -2138,7 +2153,7 @@ def compile_omni_plan_to_vrm_stream(
         r_wd_tot = float(r_wdev_rad[f])
         if float(r_wv_amp_sm[f]) > 0.05:
             r_wspd = float(np.clip(sem_cond[f, 61] * 3.0, 0.75, 1.55))
-            r_wph = float(t_sec[f]) * 5.5 * r_wspd + 0.55
+            r_wph = float(t_sec[f]) * 4.1 * r_wspd + 0.55
             r_wf_tot += float(r_wv_amp_sm[f]) * math.radians(11.0) * math.sin(r_wph)
             r_wd_tot += float(r_wv_amp_sm[f]) * math.radians(5.5) * math.cos(r_wph)
         if abs(r_wf_tot) > 1e-3 or abs(r_wd_tot) > 1e-3:
@@ -2159,6 +2174,42 @@ def compile_omni_plan_to_vrm_stream(
 
     # Smooth eye gaze radians gently (`sigma=1.25` preserves fast saccades while removing micro-jitter!)
     eyeball_sm = _gauss_smooth_time(ref_hol[:, 375:381].copy(), sigma=1.25)
+
+    # Exact Neutral Standing Prefix Pinning (eliminates backward Gaussian & bidirectional FlowDiT bleed into t=0.00s..0.48s!)
+    if listen_prefix_sec > 0.15 and T > 14:
+        pin_n = min(T - 8, max(2, int(round(listen_prefix_sec * fps * 0.62))))
+        ramp_n = min(7, max(2, pre_frames - pin_n)) if pre_frames > pin_n else 6
+        neutral_52 = local_mats[0].copy()
+        neutral_52[:6] = np.eye(3, dtype=np.float32)
+        neutral_52[14:22] = np.eye(3, dtype=np.float32)
+        for fi in range(min(T, pin_n + ramp_n)):
+            if fi < pin_n:
+                wp = 1.0
+            else:
+                s_p = float(fi - pin_n + 1) / float(ramp_n + 1)
+                wp = 1.0 - (s_p * s_p * (3.0 - 2.0 * s_p))
+            if wp >= 0.999:
+                local_mats[fi] = neutral_52
+            else:
+                r6_n = np.concatenate([neutral_52[:, :, 0], neutral_52[:, :, 1]], axis=-1).astype(np.float64)
+                r6_c = np.concatenate([local_mats[fi, :, :, 0], local_mats[fi, :, :, 1]], axis=-1).astype(np.float64)
+                r6_b = wp * r6_n + (1.0 - wp) * r6_c
+                u1 = r6_b[:, 0:3]
+                u1 /= np.maximum(1e-8, np.linalg.norm(u1, axis=-1, keepdims=True))
+                u2 = r6_b[:, 3:6] - np.sum(u1 * r6_b[:, 3:6], axis=-1, keepdims=True) * u1
+                u2 /= np.maximum(1e-8, np.linalg.norm(u2, axis=-1, keepdims=True))
+                u3 = np.cross(u1, u2)
+                local_mats[fi] = np.stack([u1, u2, u3], axis=-1).astype(np.float32)
+            root_x[fi] *= (1.0 - wp)
+            root_y[fi] *= (1.0 - wp)
+            root_z[fi] *= (1.0 - wp)
+            root_yaw_rad[fi] *= (1.0 - wp)
+            foot_plant_l[fi] = float(foot_plant_l[fi] * (1.0 - wp) + wp)
+            foot_plant_r[fi] = float(foot_plant_r[fi] * (1.0 - wp) + wp)
+            finger_wave_active[fi] *= (1.0 - wp)
+            eyeball_sm[fi] *= (1.0 - wp)
+            face_52[fi, :12] *= (1.0 - wp)
+            face_52[fi, 23:48] *= (1.0 - wp)
 
     # FK52 8x8 Bilateral Phalanx Clearance Guarantee (`min_hand_to_hand_cm >= 5.0 cm`)
     root_xyz = np.stack([root_x, root_y, root_z], axis=-1).astype(np.float32)

@@ -799,13 +799,21 @@ def _min_jerk_profile(
     speed: float,
     hold_ratio: float = 0.50,
     beat_dur_sec: float = 1.60,
-    base_sec: float = 0.50,
+    base_sec: float = 0.96,
 ) -> np.ndarray:
     """Physical-second minimum-jerk s-curve transition controlled explicitly by `speed` (`0.2..3.0`):
-    At `speed = 1.0x`, an arm raise completes in `base_sec = 0.50s` regardless of whether the beat speech lasts 2s or 10s!
-    At `speed = 0.30x` ('từ từ / rất chậm'), it glides smoothly over `1.67s`; at `speed = 2.45x` ('rất nhanh'), it snaps in `0.20s`."""
-    phys_rise_sec = float(base_sec) / max(0.20, float(speed))
-    max_frac = max(0.22, 1.0 - float(hold_ratio) * 0.30) if float(speed) >= 0.65 else 0.94
+    Mildly elevated conversational speeds (`1.0..1.75x`) are smoothly damped so normal turns glide over
+    natural human transition times (`~0.85..1.15s`), while explicit slow (`0.30x`) and snap (`>=2.2x`)
+    commands preserve full biomechanical dynamic range."""
+    spd = max(0.20, float(speed))
+    if spd <= 1.0:
+        eff_spd = spd
+    elif spd <= 1.75:
+        eff_spd = 1.0 + 0.45 * (spd - 1.0)
+    else:
+        eff_spd = 1.3375 + 0.85 * (spd - 1.75)
+    phys_rise_sec = float(base_sec) / eff_spd
+    max_frac = max(0.45, 1.0 - float(hold_ratio) * 0.22) if eff_spd >= 0.65 else 0.94
     rise_frac = float(np.clip(phys_rise_sec / max(0.35, float(beat_dur_sec)), 0.04, max_frac))
     w = np.ones_like(u, dtype=np.float32)
     m_rise = u < rise_frac
@@ -1031,8 +1039,8 @@ def compile_omni_plan_to_144d_and_381d(
         cur_r_xyz = np.array([-rox, ruy, rfz], dtype=np.float32)  # -X = Right outward
 
         b_dur_s = max(0.35, (s1 - s0) / float(fps))
-        wl_arm = _min_jerk_profile(u, la.speed, la.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.50)[:, None]
-        wr_arm = _min_jerk_profile(u, ra.speed, ra.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.50)[:, None]
+        wl_arm = _min_jerk_profile(u, la.speed, la.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.98)[:, None]
+        wr_arm = _min_jerk_profile(u, ra.speed, ra.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.98)[:, None]
         l_targ_sh[s0:s1] = (1.0 - wl_arm) * prev_l_xyz[None, :] + wl_arm * cur_l_xyz[None, :]
         r_targ_sh[s0:s1] = (1.0 - wr_arm) * prev_r_xyz[None, :] + wr_arm * cur_r_xyz[None, :]
         prev_l_xyz, prev_r_xyz = l_targ_sh[s1 - 1].copy(), r_targ_sh[s1 - 1].copy()
@@ -1070,20 +1078,20 @@ def compile_omni_plan_to_144d_and_381d(
             palm_mask[s0:s1, 1] = 1.0
 
         # 2. 30-Joint Finger Micro-Articulation + Per-Hand Finger Speed
-        wl_fg = _min_jerk_profile(u, la.fingers.speed, la.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.34)[:, None]
-        wr_fg = _min_jerk_profile(u, ra.fingers.speed, ra.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.34)[:, None]
+        wl_fg = _min_jerk_profile(u, la.fingers.speed, la.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.56)[:, None]
+        wr_fg = _min_jerk_profile(u, ra.fingers.speed, ra.hold_ratio, beat_dur_sec=b_dur_s, base_sec=0.56)[:, None]
         targ_lfc = np.array(la.fingers.curls, dtype=np.float32)
         targ_rfc = np.array(ra.fingers.curls, dtype=np.float32)
         base_lfc = (1.0 - wl_fg) * prev_lf_c[None, :] + wl_fg * targ_lfc[None, :]
         base_rfc = (1.0 - wr_fg) * prev_rf_c[None, :] + wr_fg * targ_rfc[None, :]
         if la.fingers.wave_amp > 0.01:
-            w_omega = 5.5 * float(np.clip(la.fingers.speed, 0.75, 1.55))
+            w_omega = 4.1 * float(np.clip(la.fingers.speed, 0.75, 1.55))
             ph_d = (4.0 - np.arange(5, dtype=np.float32))[None, :] * 0.78 + 0.95
             env_w = np.sin(np.pi * np.clip(u, 0.0, 1.0))[:, None]
             env_w = np.clip(env_w * 3.0, 0.0, 1.0)
             base_lfc = np.clip(base_lfc + env_w * la.fingers.wave_amp * 0.40 * np.sin(bt[:, None] * w_omega - ph_d), 0.03, 0.92)
         if ra.fingers.wave_amp > 0.01:
-            w_omega = 5.5 * float(np.clip(ra.fingers.speed, 0.75, 1.55))
+            w_omega = 4.1 * float(np.clip(ra.fingers.speed, 0.75, 1.55))
             ph_d = (4.0 - np.arange(5, dtype=np.float32))[None, :] * 0.78
             env_w = np.sin(np.pi * np.clip(u, 0.0, 1.0))[:, None]
             env_w = np.clip(env_w * 3.0, 0.0, 1.0)
@@ -1240,9 +1248,9 @@ def compile_omni_plan_to_144d_and_381d(
 
         # 5. Head, Spine/Torso & Lower-Body Legs + Independent Organ Speeds + Full-55 Extended DoFs
         bd = b.body
-        wh = _min_jerk_profile(u, bd.head_speed, 0.55, beat_dur_sec=b_dur_s, base_sec=0.42)
-        wt = _min_jerk_profile(u, bd.torso_speed, 0.60, beat_dur_sec=b_dur_s, base_sec=0.48)
-        wl = _min_jerk_profile(u, bd.leg_speed, 0.60, beat_dur_sec=b_dur_s, base_sec=0.48)
+        wh = _min_jerk_profile(u, bd.head_speed, 0.55, beat_dur_sec=b_dur_s, base_sec=0.76)
+        wt = _min_jerk_profile(u, bd.torso_speed, 0.60, beat_dur_sec=b_dur_s, base_sec=0.95)
+        wl = _min_jerk_profile(u, bd.leg_speed, 0.60, beat_dur_sec=b_dur_s, base_sec=1.08)
         cur_bd = np.array([
             bd.head_yaw, bd.head_pitch, bd.head_roll, bd.head_nod,
             bd.torso_bow, bd.torso_twist, bd.torso_lean,

@@ -126,7 +126,7 @@
     }
     .stage-column {
       display: grid;
-      grid-template-rows: 1fr 120px;
+      grid-template-rows: 1fr 138px;
       height: 100%;
       min-width: 0;
       overflow: hidden;
@@ -196,13 +196,13 @@
       color: #e0f2fe;
     }
     .bottom-dock {
-      height: 120px;
+      height: 138px;
       background: linear-gradient(180deg, #0d1526 0%, #080d19 100%);
-      border-top: 1px solid rgba(56, 189, 248, 0.22);
+      border-top: 1px solid rgba(56, 189, 248, 0.24);
       display: grid;
-      grid-template-columns: 1.28fr 1fr;
+      grid-template-columns: 1.44fr 1fr;
       gap: 14px;
-      padding: 8px 16px 10px;
+      padding: 7px 16px 8px;
       align-items: center;
     }
     .dialogue-dock {
@@ -213,32 +213,80 @@
       height: 100%;
       justify-content: space-between;
     }
+    .dialogue-turn-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+    .turn-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .turn-badge.prompt-badge {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.56);
+      color: #fcd34d;
+    }
+    .turn-badge.reply-badge {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: #7dd3fc;
+    }
+    #live-user-text {
+      font-size: 13px;
+      color: #fef3c7;
+      font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-width: 0;
+      flex: 1;
+    }
     .caption-beat {
       font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--accent);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       font-variant-numeric: tabular-nums;
+      max-width: 58%;
+      flex-shrink: 1;
     }
     #live-caption-text {
-      font-size: 13px;
-      color: var(--text-0);
+      font-size: 12.5px;
+      color: #e2e8f0;
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.3;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      min-width: 0;
+      flex: 1;
     }
     .timeline-row {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
-    #timeline-slider { flex: 1; accent-color: var(--accent); cursor: pointer; height: 4px; }
+    #timeline-slider { flex: 1; min-width: 96px; accent-color: var(--accent); cursor: pointer; height: 4px; }
     .time-readout {
       font-size: 11px;
       color: var(--text-2);
@@ -451,10 +499,17 @@
 
       <footer class="bottom-dock" aria-label="Chú thích hội thoại và chỉ số giải phẫu trực tiếp">
         <div class="dialogue-dock">
-          <div class="caption-beat" id="live-beat-tag">READY · 55-Bone Neutral Gravity Rest (relaxed_side)</div>
-          <div id="live-caption-text">Select any EmbodiedDirector tier or enter a bilingual prompt to inspect coupled 55-bone &amp; 52-FACS motion synthesis.</div>
+          <div class="dialogue-turn-row">
+            <span class="turn-badge prompt-badge">YÊU CẦU</span>
+            <div id="live-user-text">Chọn kịch bản hoặc nhập yêu cầu song ngữ (Việt/Anh) để kiểm chứng 55 xương &amp; 52-FACS.</div>
+          </div>
+          <div class="dialogue-turn-row">
+            <span class="turn-badge reply-badge">MORNYE</span>
+            <div id="live-caption-text">Sẵn sàng ở tư thế đứng mặc định (relaxed_side) · Holistic-Embodied-Flow @ 30 Hz.</div>
+          </div>
           <div class="timeline-row">
             <button type="button" class="btn primary cinema-hide" id="btn-play-pause" style="padding:3px 9px; font-size:11px;">Tạm dừng</button>
+            <span class="caption-beat" id="live-beat-tag">READY · 55-Bone Neutral Gravity Rest (relaxed_side)</span>
             <input type="range" id="timeline-slider" min="0" max="1000" value="0" aria-label="Thanh tua khung hình 30Hz" />
             <select id="speed-select" class="cinema-hide" aria-label="Tốc độ phát" style="width:68px; padding:3px 5px; font-size:11px;">
               <option value="1">1.0x</option>
@@ -849,15 +904,20 @@
 
     function applyIdleGravityPose(vrm, vrm0Flag) {
       if (!vrm?.humanoid) return
-      const sgn = vrm0Flag ? -1 : 1
-      const lUp = vrm.humanoid.getNormalizedBoneNode('leftUpperArm')
-      const rUp = vrm.humanoid.getNormalizedBoneNode('rightUpperArm')
-      const lLo = vrm.humanoid.getNormalizedBoneNode('leftLowerArm')
-      const rLo = vrm.humanoid.getNormalizedBoneNode('rightLowerArm')
-      if (lUp) lUp.quaternion.setFromEuler(new THREE.Euler(0.03 * sgn, 0, -1.27 * sgn))
-      if (rUp) rUp.quaternion.setFromEuler(new THREE.Euler(0.03 * sgn, 0, 1.27 * sgn))
-      if (lLo) lLo.quaternion.setFromEuler(new THREE.Euler(0, 0.14, 0))
-      if (rLo) rLo.quaternion.setFromEuler(new THREE.Euler(0, -0.14, 0))
+      const setCanonQ = (boneName, qx, qy, qz, qw) => {
+        const nd = vrm.humanoid.getNormalizedBoneNode(boneName)
+        if (!nd) return
+        if (vrm0Flag) nd.quaternion.set(-qx, qy, -qz, qw).normalize()
+        else nd.quaternion.set(qx, qy, qz, qw).normalize()
+      }
+      setCanonQ('leftShoulder', 0.0, -0.0052, 0.0, 1.0)
+      setCanonQ('leftUpperArm', 0.0137, 0.0202, -0.6182, 0.7857)
+      setCanonQ('leftLowerArm', -0.005, -0.1202, -0.106, 0.9871)
+      setCanonQ('leftHand', -0.0086, 0.0, 0.0, 1.0)
+      setCanonQ('rightShoulder', 0.0, 0.0052, 0.0, 1.0)
+      setCanonQ('rightUpperArm', 0.0136, -0.0201, 0.6182, 0.7856)
+      setCanonQ('rightLowerArm', -0.005, 0.1201, 0.1057, 0.9871)
+      setCanonQ('rightHand', -0.0086, 0.0, 0.0, 1.0)
     }
 
     async function loadCharacterVrm(url) {
@@ -1017,6 +1077,8 @@
       const rawFootL = vrm.humanoid.getRawBoneNode('leftFoot')
       const rawFootR = vrm.humanoid.getRawBoneNode('rightFoot')
       const rawKneeL = vrm.humanoid.getRawBoneNode('leftLowerLeg')
+      const rawHandL = vrm.humanoid.getRawBoneNode('leftHand') || vrm.humanoid.getNormalizedBoneNode('leftHand')
+      const rawHandR = vrm.humanoid.getRawBoneNode('rightHand') || vrm.humanoid.getNormalizedBoneNode('rightHand')
       const rawHips = vrm.humanoid.getRawBoneNode('hips')
       const rawChest = vrm.humanoid.getRawBoneNode('upperChest') || vrm.humanoid.getRawBoneNode('chest')
       const rawHead = vrm.humanoid.getRawBoneNode('head')
@@ -1032,6 +1094,8 @@
         restFootPosL: rawFootL?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
         restFootPosR: rawFootR?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
         restKneePosL: rawKneeL?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
+        restHandPosL: rawHandL?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
+        restHandPosR: rawHandR?.getWorldPosition(new THREE.Vector3()) || new THREE.Vector3(),
         restFootQL: rawFootL?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
         restFootQR: rawFootR?.getWorldQuaternion(new THREE.Quaternion()) || new THREE.Quaternion(),
       }
@@ -1779,6 +1843,17 @@
       return snap
     }
 
+    function setDialogueTurnText(userTxt, replyTxt) {
+      const uEl = document.getElementById('live-user-text')
+      const rEl = document.getElementById('live-caption-text')
+      if (uEl && typeof userTxt === 'string' && userTxt.trim()) {
+        uEl.textContent = userTxt.trim()
+      }
+      if (rEl && typeof replyTxt === 'string') {
+        rEl.textContent = replyTxt.trim() || '[Chuyển động không lời]'
+      }
+    }
+
     function updateMetricsPanel(data) {
       document.getElementById('dsl-editor').value = data.raw_dsl || data.b1_dsl || ''
       document.getElementById('m-raw-dsl').value = data.raw_dsl || data.b1_dsl || ''
@@ -1846,7 +1921,7 @@
               const feed = document.getElementById('chat-feed')
               lastChatDiv = feed.lastElementChild
               document.getElementById('inp-user').value = ''
-              document.getElementById('live-caption-text').textContent = evt.reply_text
+              setDialogueTurnText(evt.user_text, evt.reply_text)
               document.getElementById('live-beat-tag').textContent = `Đã có lời thoại (${Math.round(evt.api_ms)}ms) -> Local GPU đang sinh nhịp B1...`
             } else if (evt.event === 'b1_ready') {
               b1StartedForTurn = true
@@ -1879,7 +1954,7 @@
                   voiceAudio.src = evt.audio_url
                   voiceAudio.load()
                 }
-                document.getElementById('live-caption-text').textContent = evt.reply_text || '[Chuyển động không lời]'
+                setDialogueTurnText(evt.user_text, evt.reply_text || '[Chuyển động không lời]')
                 playTimeSec = 0
                 isPlaying = true
                 document.getElementById('btn-play-pause').textContent = 'Tạm dừng'
@@ -1955,7 +2030,7 @@
         voiceAudio.load()
       }
 
-      document.getElementById('live-caption-text').textContent = data.reply_text || '[Chuyển động không lời]'
+      setDialogueTurnText(data.user_text || payload.user_text || '[Kịch bản HEF-Omni-DSL]', data.reply_text || '[Chuyển động không lời]')
       updateMetricsPanel(data)
 
       playTimeSec = 0
@@ -2223,7 +2298,7 @@
           voiceAudio.src = data.audio_url
           voiceAudio.load()
         }
-        document.getElementById('live-caption-text').textContent = data.reply_text || ''
+        setDialogueTurnText(data.user_text || '', data.reply_text || '')
         updateMetricsPanel(data)
         playTimeSec = 0
         isPlaying = true
@@ -2277,7 +2352,7 @@
         audioDelaySec = Number(data.audio_delay_sec || 0)
         isPlaying = false
         playTimeSec = 0
-        document.getElementById('live-caption-text').textContent = data.reply_text || ''
+        setDialogueTurnText(data.user_text || '[Kịch bản HEF-Omni]', data.reply_text || '')
         appendChatTurn(data.user_text || '', data.reply_text || '', data.llm_latency_ms || 0)
         updateMetricsPanel(data)
         applyStreamAtTime(0)
@@ -2309,11 +2384,15 @@
         const rawFootL = currentVrm.humanoid.getRawBoneNode('leftFoot')
         const rawFootR = currentVrm.humanoid.getRawBoneNode('rightFoot')
         const rawKneeL = currentVrm.humanoid.getRawBoneNode('leftLowerLeg')
+        const rawHandL = currentVrm.humanoid.getRawBoneNode('leftHand') || currentVrm.humanoid.getNormalizedBoneNode('leftHand')
+        const rawHandR = currentVrm.humanoid.getRawBoneNode('rightHand') || currentVrm.humanoid.getNormalizedBoneNode('rightHand')
         const rawChest = currentVrm.humanoid.getRawBoneNode('upperChest') || currentVrm.humanoid.getRawBoneNode('chest')
         const rawHead = currentVrm.humanoid.getRawBoneNode('head')
         const curFL = rawFootL.getWorldPosition(new THREE.Vector3())
         const curFR = rawFootR.getWorldPosition(new THREE.Vector3())
         const curKL = rawKneeL.getWorldPosition(new THREE.Vector3())
+        const curHL = rawHandL ? rawHandL.getWorldPosition(new THREE.Vector3()) : restAuditGeom.restHandPosL.clone()
+        const curHR = rawHandR ? rawHandR.getWorldPosition(new THREE.Vector3()) : restAuditGeom.restHandPosR.clone()
         const curPelvQ = restAuditGeom.rawPelvisNode.getWorldQuaternion(new THREE.Quaternion())
         const curChestQ = rawChest.getWorldQuaternion(new THREE.Quaternion())
         const curHeadQ = rawHead.getWorldQuaternion(new THREE.Quaternion())
@@ -2347,8 +2426,12 @@
           headWorldYawDeg: Number(yawDeltaDeg(curHeadQ, restAuditGeom.restHeadQ).toFixed(2)),
           leftFootLiftCm: Number(((curFL.y - restAuditGeom.restFootPosL.y) * 100).toFixed(2)),
           leftKneeLiftCm: Number(((curKL.y - restAuditGeom.restKneePosL.y) * 100).toFixed(2)),
+          leftHandMoveCm: Number((curHL.distanceTo(restAuditGeom.restHandPosL) * 100).toFixed(2)),
+          rightHandMoveCm: Number((curHR.distanceTo(restAuditGeom.restHandPosR) * 100).toFixed(2)),
           rMcpDegs: rMcpDegs.map((v) => Number(v.toFixed(1))),
           rIdxPhalangesDeg: rIdxPhalangesDeg.map((v) => Number(v.toFixed(1))),
+          userPromptText: document.getElementById('live-user-text')?.textContent || '',
+          replyCaptionText: document.getElementById('live-caption-text')?.textContent || '',
         }
       },
     }

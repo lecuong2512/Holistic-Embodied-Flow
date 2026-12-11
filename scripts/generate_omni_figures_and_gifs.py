@@ -319,17 +319,17 @@ def generate_fig7_matrix_and_systems() -> None:
     print(f"[FIG] Wrote {out.name} ({out.stat().st_size / 1024:.1f} KB)")
 
 
-def make_gif(src_mp4: Path, dst_gif: Path, start_s: float = 1.5, dur_s: float = 6.0, fps: int = 10, width: int = 680) -> None:
+def make_gif(src_mp4: Path, dst_gif: Path, start_s: float = 0.15, dur_s: float = 7.6, fps: int = 12, width: int = 680) -> None:
     palette = dst_gif.with_suffix(".palette.png")
     vf_base = f"fps={fps},scale={width}:-1:flags=lanczos"
     try:
         subprocess.run(
-            ["ffmpeg", "-y", "-ss", str(start_s), "-t", str(dur_s), "-i", str(src_mp4),
+            ["ffmpeg", "-y", "-threads", "2", "-ss", str(start_s), "-t", str(dur_s), "-i", str(src_mp4),
              "-vf", f"{vf_base},palettegen=max_colors=128:stats_mode=diff", str(palette)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         subprocess.run(
-            ["ffmpeg", "-y", "-ss", str(start_s), "-t", str(dur_s), "-i", str(src_mp4),
+            ["ffmpeg", "-y", "-threads", "2", "-ss", str(start_s), "-t", str(dur_s), "-i", str(src_mp4),
              "-i", str(palette), "-lavfi", f"{vf_base}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3",
              str(dst_gif)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -352,10 +352,10 @@ def main() -> None:
         return
 
     gif_jobs = [
-        (ARTIFACT_DIR / "hef_mornye_qwen35_27b.mp4", VID_DIR / "mornye_27b_workstation_4view.gif", 3.2, 7.5),
-        (ARTIFACT_DIR / "hef_mornye_qwen35_4b_slim.mp4", VID_DIR / "mornye_4b_rtx3050_4view.gif", 8.8, 7.5),
-        (ARTIFACT_DIR / "hef_mornye_gemma4_e2b.mp4", VID_DIR / "mornye_gemma4_e2b_4view.gif", 3.2, 7.5),
-        (ARTIFACT_DIR / "hef_mornye_flow_dit_8l.mp4", VID_DIR / "mornye_flowdit_8l_4view.gif", 0.8, 7.5),
+        (ARTIFACT_DIR / "hef_mornye_qwen35_27b.mp4", VID_DIR / "mornye_27b_workstation_4view.gif", 0.15, 7.6),
+        (ARTIFACT_DIR / "hef_mornye_qwen35_4b_slim.mp4", VID_DIR / "mornye_4b_rtx3050_4view.gif", 9.43, 8.2),
+        (ARTIFACT_DIR / "hef_mornye_gemma4_e2b.mp4", VID_DIR / "mornye_gemma4_e2b_4view.gif", 0.15, 7.6),
+        (ARTIFACT_DIR / "hef_mornye_flow_dit_8l.mp4", VID_DIR / "mornye_flowdit_8l_4view.gif", 0.15, 7.8),
     ]
     for src, dst, ss, dur in gif_jobs:
         make_gif(src, dst, start_s=ss, dur_s=dur, fps=12, width=680)

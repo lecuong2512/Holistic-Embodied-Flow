@@ -2,7 +2,7 @@
 Runs ONLY:
   1. Trained Director LLM (`Qwen/Qwen3.5-4B` + 152 merged Gate-3 LoRA adapters on local RTX 3050)
   2. Trained Motion & Expression Model (`holistic_embodied_flow.onnx` 12.034 MB WebLite 4L + 5-Tier C2 + Bilateral Hand SDF)
-  3. Standalone 3D VRM Character Stage (`MIRAI.vrm`, `Mornye.vrm`, or uploaded `.vrm`)
+  3. Standalone 3D VRM Character Stage (`Mornye.vrm` or any user-uploaded `.vrm`)
 Strictly zero connection to or modification of any MIRAI application."""
 
 from __future__ import annotations
@@ -1673,6 +1673,7 @@ class SynthesizeRequest(BaseModel):
     motion_speed: float = 1.0
     raw_llm_only: bool = False
     persona_key: str = ""
+    hold_end_pose: bool | None = None
 
 
 @app.get("/")
@@ -1741,7 +1742,7 @@ async def api_play_seven_model_scenario(req: PlaySevenModelRequest) -> JSONRespo
     if not sc_entry:
         raise HTTPException(
             status_code=400,
-            detail=f"Model '{m_entry.get('short_label', req.model_id)}' hiện mới có kịch bản S1..S7 (đang hoàn tất nâng cấp Full55-v3 F8..F12 trên Colab A100).",
+            detail=f"Model '{m_entry.get('short_label', req.model_id)}' does not contain scenario '{req.scenario_id}'.",
         )
 
     user_text = sc_entry["user_text"]
@@ -1758,22 +1759,25 @@ async def api_play_seven_model_scenario(req: PlaySevenModelRequest) -> JSONRespo
         w in user_text.lower()
         for w in ("chữ v", "qua đầu", "móc câu", "kiễng", "giữ", "xoay hông", "sang ngang", "vulcan", "co cao gối", "nhún", "bẻ ngửa")
     )
+    n_b_7 = max(1, len(omni_plan.beats))
+    min_active_7 = n_b_7 * (2.05 if n_b_7 >= 2 else 2.55)
+    target_active_7 = max(tts_dur, min_active_7)
     if req.raw_llm_only:
         raw_sum = max(0.4, sum(max(0.4, b.dur_sec) for b in omni_plan.beats))
-        sc_dur = max(1.0, tts_dur) / raw_sum
+        sc_dur = target_active_7 / raw_sum
         for b in omni_plan.beats:
-            b.dur_sec = round(max(0.45, b.dur_sec * sc_dur), 2)
+            b.dur_sec = round(max(1.85, b.dur_sec * sc_dur), 2)
         g_tags = ["RAW_LLM_UNGROUNDED"]
     else:
         omni_plan, g_tags = validate_and_ground_omni_plan(
             omni_plan,
             user_text=user_text,
             reply_text=reply_text,
-            target_dur_sec=tts_dur,
+            target_dur_sec=target_active_7,
             global_speed_mul=max(0.22, min(3.0, float(req.motion_speed))),
         )
     grounded_dsl = serialize_omni_dsl(omni_plan)
-    listen_sec = 0.18
+    listen_sec = 0.68
     stream_3d = await asyncio.to_thread(
         compile_omni_plan_to_vrm_stream, omni_plan, tts_formants, 30, listen_sec, hold_end
     )
@@ -2435,29 +2439,42 @@ async def api_synthesize_motion(req: SynthesizeRequest) -> JSONResponse:
         except Exception as exc:
             raise HTTPException(status_code=400, detail=f"Lỗi cú pháp HEF-Omni-DSL v2: {exc}")
         tts_formants = None
+        n_b = max(1, len(omni_plan.beats))
+        min_active = n_b * (2.05 if n_b >= 2 else 2.55)
         if reply_text and req.enable_tts:
             audio_url, tts_dur, tts_formants = await _synthesize_tts_wav(reply_text)
+            target_active = max(tts_dur, min_active)
             if req.raw_llm_only:
                 raw_sum = max(0.4, sum(max(0.4, b.dur_sec) for b in omni_plan.beats))
-                sc_dur = max(1.0, tts_dur) / raw_sum
+                sc_dur = target_active / raw_sum
                 for b in omni_plan.beats:
-                    b.dur_sec = round(max(0.45, b.dur_sec * sc_dur), 2)
+                    b.dur_sec = round(max(1.85, b.dur_sec * sc_dur), 2)
             else:
-                omni_plan, _ = validate_and_ground_omni_plan(omni_plan, "", reply_text, target_dur_sec=tts_dur, global_speed_mul=eff_motion_speed)
+                omni_plan, _ = validate_and_ground_omni_plan(
+                    omni_plan, "", reply_text, target_dur_sec=target_active, global_speed_mul=eff_motion_speed
+                )
+        else:
+            cur_sum = max(0.4, sum(max(0.4, b.dur_sec) for b in omni_plan.beats))
+            if cur_sum < min_active:
+                sc_dur = min_active / cur_sum
+                for b in omni_plan.beats:
+                    b.dur_sec = round(max(1.85, b.dur_sec * sc_dur), 2)
+        listen_sec = 0.78 if req.include_listen_prefix_sec == 1.6 else max(0.0, float(req.include_listen_prefix_sec))
+        hold_end = False if req.hold_end_pose is False else True
         raw_dsl = serialize_omni_dsl(omni_plan)
-        stream_3d = await asyncio.to_thread(compile_omni_plan_to_vrm_stream, omni_plan, tts_formants, 30, 0.0, True)
+        stream_3d = await asyncio.to_thread(compile_omni_plan_to_vrm_stream, omni_plan, tts_formants, 30, listen_sec, hold_end)
         return JSONResponse(
             {
                 "ok": True,
                 "user_text": user_text,
                 "reply_text": reply_text,
                 "raw_dsl": raw_dsl,
-                "llm_source": f"Custom HEF-Omni-DSL v2 Direct ({stream_3d['metrics'].get('onnx_engine')})",
+                "llm_source": f"Custom HEF-Omni-DSL Direct ({stream_3d['metrics'].get('onnx_engine')})",
                 "llm_latency_ms": 0.0,
                 "decode_tps": 0.0,
                 "prompt_ms": 0.0,
                 "audio_url": audio_url,
-                "audio_delay_sec": 0.0,
+                "audio_delay_sec": listen_sec,
                 "stream": stream_3d,
             }
         )

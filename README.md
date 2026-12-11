@@ -74,7 +74,7 @@ All demonstrations below were captured directly from our redesigned 16:9 Cinema 
 
 ![4-View Cinema Academic Studio on Mornye](results/qa_video/studio_mornye_4view_interactive.png)
 
-*Non-overlapping 3-row academic broadcast layout (`48px` Header · Unobstructed 4-Camera WebGL Canvas · `120px` Bottom Dialogue & 6-cell `tabular-nums` Telemetry Dock with Kuro Games attribution). Supports one-click `?cinema=1` widescreen capture mode and interactive model/scenario switching.*
+*Non-overlapping 3-row academic broadcast layout (`48px` Header · Unobstructed 4-Camera WebGL Canvas · `138px` Bottom Dual-Row `YÊU CẦU` Prompt + `MORNYE` Reply & 6-cell `tabular-nums` Telemetry Dock with Kuro Games attribution). Every showcase scenario begins cleanly from the `100%` neutral standing rest pose (`relaxed_side`, `0°`), transitions smoothly over natural biomechanical durations (`~0.9–1.1 s`), and settles back to neutral between scenarios.*
 
 </details>
 
